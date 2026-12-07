@@ -673,9 +673,13 @@ function createServer(options = {}) {
     const rawProfileId = req.headers['x-escudo-profile'] || parsedUrl.searchParams.get('profile') || 'default';
     let profile = getOrCreateProfile(db, rawProfileId);
 
-    // Se a chamada veio de servico local do PC (DNS ou Sentinela Visual) sem perfil especifico
+    // Se a chamada veio de servico local do PC ou app Android sem perfil especifico
     // e o perfil 'default' nao tem WhatsApp configurado, sincroniza com o perfil ativo que tem Guardiao configurado
-    if (rawProfileId === 'default' && !profile.guardianPhone && (pathname === '/api/blocked-attempt' || pathname === '/api/analyze-screen')) {
+    if (
+      rawProfileId === 'default' &&
+      !profile.guardianPhone &&
+      (pathname === '/api/blocked-attempt' || pathname === '/api/analyze-screen' || pathname === '/api/panic-alert')
+    ) {
       const configuredProfile = Object.values(db.profiles || {}).find((p) => p && p.guardianPhone);
       if (configuredProfile) {
         profile = configuredProfile;
@@ -1430,7 +1434,8 @@ function createServer(options = {}) {
 
       if (pathname === '/api/blocked-attempt' && req.method === 'POST') {
         const body = await readJsonBody(req);
-        const domain = detector.normalizeDomain(body.url || body.domain || '') || 'desconhecido';
+        const rawTarget = String(body.url || body.domain || '').trim();
+        const domain = (rawTarget.includes('.') ? detector.normalizeDomain(rawTarget) : rawTarget.slice(0, 80)) || 'desconhecido';
         const entry = {
           id: crypto.randomUUID(),
           domain,
