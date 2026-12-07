@@ -415,25 +415,38 @@
         </section>
       </section>
 
-      <!-- ABA 5: INSTALAR (3 passos curtos + código de sincronização) -->
+      <!-- ABA 5: INSTALAR (iPhone + Android + PC + sincronização) -->
       <section id="tab-install" class="tab-panel">
         <div class="install-cards">
           <article class="surface-card">
-            <span class="mini-tag">PC — Navegador</span>
-            <h3>Extensão Chrome / Edge</h3>
-            <p class="sub-text">Abra <code>chrome://extensions</code> → ative <strong>Modo do desenvolvedor</strong> → <strong>Carregar sem compactação</strong> → pasta <code>pc-extension</code>.</p>
+            <span class="mini-tag">iPhone / iPad (iOS 14+) — 1 toque</span>
+            <h3>Bloqueio Real no iPhone + WhatsApp</h3>
+            <p class="sub-text">Bloqueia os 736 mil cassinos no <strong>Safari, Chrome, Aba Privada, Wi-Fi e 4G/5G</strong> e avisa o familiar no WhatsApp automaticamente.</p>
+            <div class="btn-row" style="margin:12px 0 10px;">
+              <a id="downloadIosProfileBtn" class="btn btn-primary" href="/api/ios-profile.mobileconfig" style="text-decoration:none; text-align:center;">Ativar Proteção no iPhone (.mobileconfig)</a>
+            </div>
+            <p class="sub-text" style="font-size:12px; line-height:1.5;">
+              <strong>1.</strong> Abra este site no <strong>Safari</strong> do iPhone e toque no botão acima → <strong>Permitir</strong>.<br>
+              <strong>2.</strong> Abra <strong>Ajustes</strong> → <strong>Perfil Baixado</strong> → <strong>Instalar</strong>.<br>
+              <strong>3.</strong> <em>Dica anti-remoção:</em> peça ao familiar para colocar senha em <strong>Ajustes → Tempo de Uso</strong>.
+            </p>
+          </article>
+
+          <article class="surface-card">
+            <span class="mini-tag">Android — 20 segundos</span>
+            <h3>Bloqueio Real no Android + WhatsApp</h3>
+            <p class="sub-text">Cole seu link DNS Seguro abaixo no <strong>Chrome do Android</strong> (<code>⋮ Configurações → Privacidade e segurança → Usar DNS seguro → Escolher outro provedor</code>):</p>
+            <div class="inline-field" style="margin:10px 0;">
+              <input id="mobileDohUrlInput" type="text" readonly>
+              <button id="copyMobileDohBtn" class="btn btn-outline" type="button">Copiar</button>
+            </div>
+            <p class="sub-text" style="font-size:12px;">Para blindagem completa de sistema (VPN local + anti-desinstalação), use o app nativo em <code>mobile-android</code>.</p>
           </article>
 
           <article class="surface-card">
             <span class="mini-tag">PC — Windows (1 clique)</span>
-            <h3>Blindagem automática</h3>
-            <p class="sub-text">Dê duplo clique em <code>Ativar-Blindagem-Completa.bat</code> — configura bloqueio em todos os navegadores, aba anônima, auto-início e Watchdog em 1 minuto.</p>
-          </article>
-
-          <article class="surface-card">
-            <span class="mini-tag">Celular</span>
-            <h3>Android &amp; iPhone</h3>
-            <p class="sub-text">Toque em <strong>Adicionar à tela inicial</strong> para instalar este app e use DNS Privado (NextDNS) com nossa lista. Para APK nativo, abra <code>mobile-android</code> no Android Studio.</p>
+            <h3>Blindagem automática no PC</h3>
+            <p class="sub-text">Dê duplo clique em <code>Ativar-Blindagem-Completa.bat</code> — bloqueia em todos os navegadores, aba anônima, auto-início e Sentinela Visual. Extensão opcional em <code>pc-extension</code>.</p>
           </article>
         </div>
 

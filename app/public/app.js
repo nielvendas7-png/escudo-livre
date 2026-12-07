@@ -210,6 +210,13 @@ function renderState(state) {
   }
 
   // Badges topo
+  const activeProfileId = state.profileId || getProfileId();
+  if ($('downloadIosProfileBtn')) {
+    $('downloadIosProfileBtn').href = `/api/ios-profile.mobileconfig?profile=${encodeURIComponent(activeProfileId)}`;
+  }
+  if ($('mobileDohUrlInput')) {
+    $('mobileDohUrlInput').value = `${window.location.origin}/dns-query/${encodeURIComponent(activeProfileId)}`;
+  }
   $('highRiskBadge').classList.toggle('hidden', !state.highRiskActiveNow);
   const badge = $('shieldBadge');
   const badgeText = $('shieldBadgeText');
@@ -892,7 +899,19 @@ async function init() {
     }
   });
 
-  // Sincronização
+  // Sincronização & DNS Mobile (Android/iPhone)
+  if ($('copyMobileDohBtn')) {
+    $('copyMobileDohBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('mobileDohUrlInput').value);
+        showToast('Link DNS Seguro copiado!');
+      } catch (_err) {
+        $('mobileDohUrlInput').select();
+        showToast('Copie o link selecionado.');
+      }
+    });
+  }
+
   $('copyProfileIdBtn').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText($('currentProfileIdInput').value);

@@ -8,6 +8,7 @@ const crypto = require('crypto');
 const detector = require('../shared/detector.js');
 const builtinBlocklist = require('../shared/blocklist.json');
 const blocklistLoader = require('../shared/blocklist-loader.js');
+const dnsCodec = require('../shared/dns-codec.js');
 const { createWhatsAppBridge } = require('./whatsapp-bridge.js');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -573,6 +574,67 @@ function readJsonBody(req) {
   });
 }
 
+function readBinaryBody(req, maxBytes = 65536) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let total = 0;
+    req.on('data', (chunk) => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        reject(new Error('Pacote DNS muito grande'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
+
+const DOH_UPSTREAMS = [
+  'https://1.1.1.1/dns-query',
+  'https://dns.google/dns-query'
+];
+
+const DOH_ALWAYS_SAFE_SUFFIXES = [
+  'onrender.com',
+  'apple.com',
+  'icloud.com',
+  'mzstatic.com',
+  'whatsapp.com',
+  'whatsapp.net',
+  'cloudflare-dns.com',
+  'dns.google',
+  'googleapis.com',
+  'gstatic.com'
+];
+
+async function forwardDohUpstream(queryBuf) {
+  let lastErr = null;
+  for (const upstreamUrl of DOH_UPSTREAMS) {
+    try {
+      const resp = await fetch(upstreamUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/dns-message',
+          'Accept': 'application/dns-message'
+        },
+        body: queryBuf,
+        signal: AbortSignal.timeout(3000)
+      });
+      if (resp.ok) {
+        const arrBuf = await resp.arrayBuffer();
+        return Buffer.from(arrBuf);
+      }
+      lastErr = new Error(`Upstream HTTP ${resp.status}`);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error('Falha ao consultar DNS upstream');
+}
+
 function createServer(options = {}) {
   const envDataDir = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : null;
   const dataPath =
@@ -582,6 +644,9 @@ function createServer(options = {}) {
   const db = loadDb(dataPath);
   const waAuthDir = options.waAuthDir || path.join(path.dirname(dataPath), 'wa-auth');
   const waBridge = options.waBridge || createWhatsAppBridge({ authDir: waAuthDir });
+  const dohForwarder = options.dohForwarder || forwardDohUpstream;
+  const dohCache = new Map(); // key: "domain:qtype" -> { buf, expiresAt }
+  const dohBlockDedup = new Map(); // key: "profileId:domain" -> timestamp
 
   // Reconecta automaticamente o WhatsApp no boot se o QR Code ja foi escaneado anteriormente
   if (options.autoStartWhatsapp !== false && waBridge.hasSavedSession()) {
@@ -618,6 +683,146 @@ function createServer(options = {}) {
     }
 
     try {
+      // --- DNS-over-HTTPS (RFC 8484) para iPhone (.mobileconfig), Android e Navegadores ---
+      if ((pathname === '/dns-query' || pathname.startsWith('/dns-query/')) && (req.method === 'POST' || req.method === 'GET')) {
+        let queryBuf = null;
+        if (req.method === 'POST') {
+          queryBuf = await readBinaryBody(req);
+        } else {
+          const dnsParam = parsedUrl.searchParams.get('dns') || '';
+          if (dnsParam) {
+            const b64 = dnsParam.replace(/-/g, '+').replace(/_/g, '/');
+            queryBuf = Buffer.from(b64, 'base64');
+          }
+        }
+
+        if (!queryBuf || queryBuf.length < 12) {
+          res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end('Missing or invalid DNS query');
+          return;
+        }
+
+        const pathProfileRaw = pathname.startsWith('/dns-query/') ? decodeURIComponent(pathname.slice('/dns-query/'.length).split('/')[0]) : '';
+        let dohProfile = pathProfileRaw ? getOrCreateProfile(db, pathProfileRaw) : profile;
+        if (!dohProfile.guardianPhone) {
+          const configured = Object.values(db.profiles || {}).find((p) => p && p.guardianPhone);
+          if (configured && (!pathProfileRaw || pathProfileRaw === 'default')) {
+            dohProfile = configured;
+          }
+        }
+
+        const question = dnsCodec.extractDnsQuestion(queryBuf);
+        const domain = question ? question.domain : null;
+        const reqHostOnly = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().split(':')[0].toLowerCase();
+
+        const isSelfOrCore =
+          !domain ||
+          domain === reqHostOnly ||
+          domain.endsWith('.' + reqHostOnly) ||
+          DOH_ALWAYS_SAFE_SUFFIXES.some((s) => domain === s || domain.endsWith('.' + s));
+
+        if (domain && !isSelfOrCore && dohProfile.protectionActive) {
+          const megaSet = getMegaSetWithReports(db, dohProfile);
+          const allowSet = blocklistLoader.getAllowlistSet();
+          const threshold = getEffectiveThreshold(dohProfile);
+          const verdict = detector.analyzeTarget({
+            url: `https://${domain}`,
+            blocklist: megaSet,
+            allowlist: allowSet,
+            threshold
+          });
+
+          if (verdict.blocked) {
+            const nxBuf = dnsCodec.buildNxDomainResponse(queryBuf);
+            res.writeHead(200, {
+              'Content-Type': 'application/dns-message',
+              'Content-Length': nxBuf.length,
+              'Cache-Control': 'max-age=10'
+            });
+            res.end(nxBuf);
+
+            // Registra tentativa e dispara alerta automatico no WhatsApp do Guardiao (dedup 15s por dominio)
+            const dedupKey = `${dohProfile.profileId}:${domain}`;
+            const now = Date.now();
+            const prevTs = dohBlockDedup.get(dedupKey) || 0;
+            if (now - prevTs >= 15000) {
+              dohBlockDedup.set(dedupKey, now);
+              if (dohBlockDedup.size > 1000) dohBlockDedup.clear();
+
+              const attempt = {
+                id: crypto.randomUUID(),
+                domain,
+                score: verdict.score,
+                source: 'celular-doh',
+                timestamp: new Date(now).toISOString()
+              };
+              dohProfile.blockedAttempts.unshift(attempt);
+              dohProfile.blockedAttempts = dohProfile.blockedAttempts.slice(0, 200);
+              saveDb(dataPath, db);
+
+              if (dohProfile.guardianNotifyOnAttempt !== false && now - (dohProfile.lastAttemptAlertAt || 0) >= 5 * 60 * 1000) {
+                dohProfile.lastAttemptAlertAt = now;
+                saveDb(dataPath, db);
+                const who = dohProfile.userName ? `${dohProfile.userName}` : 'A pessoa protegida';
+                const alertText = `🚨 Escudo Livre (Celular): ${who} tentou acessar um site de apostas (${domain}) pelo celular. O acesso foi BLOQUEADO automaticamente. Entre em contato agora com carinho para apoiar.`;
+                dispatchAlert(dohProfile, 'attempt', alertText)
+                  .then(() => saveDb(dataPath, db))
+                  .catch(() => {});
+              }
+            }
+            return;
+          }
+        }
+
+        // Consulta segura: verifica cache rapido (60s) ou encaminha para Cloudflare/Google DoH
+        const cacheKey = question ? `${question.domain}:${question.qtype}` : null;
+        const now = Date.now();
+        if (cacheKey) {
+          const hit = dohCache.get(cacheKey);
+          if (hit && hit.expiresAt > now && hit.buf.length >= 2) {
+            const patched = Buffer.from(hit.buf);
+            patched[0] = queryBuf[0];
+            patched[1] = queryBuf[1];
+            res.writeHead(200, {
+              'Content-Type': 'application/dns-message',
+              'Content-Length': patched.length,
+              'Cache-Control': 'no-store'
+            });
+            res.end(patched);
+            return;
+          }
+        }
+
+        const upstreamResp = await dohForwarder(queryBuf);
+        if (cacheKey && upstreamResp && upstreamResp.length >= 12) {
+          if (dohCache.size >= 2000) dohCache.clear();
+          dohCache.set(cacheKey, { buf: upstreamResp, expiresAt: now + 60000 });
+        }
+        res.writeHead(200, {
+          'Content-Type': 'application/dns-message',
+          'Content-Length': upstreamResp.length,
+          'Cache-Control': 'no-store'
+        });
+        res.end(upstreamResp);
+        return;
+      }
+
+      // --- Perfil Nativo Apple iOS (.mobileconfig) para iPhone / iPad ---
+      if (pathname === '/api/ios-profile.mobileconfig' && req.method === 'GET') {
+        const forwardedHost = String(req.headers['x-forwarded-host'] || req.headers.host || 'localhost:3845').split(',')[0].trim();
+        const xml = dnsCodec.buildIosMobileConfig({
+          host: forwardedHost,
+          profileId: profile.profileId
+        });
+        res.writeHead(200, {
+          'Content-Type': 'application/x-apple-aspen-config; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="escudo-livre-iphone.mobileconfig"',
+          'Cache-Control': 'no-store'
+        });
+        res.end(xml);
+        return;
+      }
+
       // --- API Routes ---
       if (pathname === '/api/health' && req.method === 'GET') {
         return sendJson(res, 200, {

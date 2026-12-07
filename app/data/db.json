@@ -1,6 +1,14 @@
 {
   "version": 2,
-  "communityReports": [],
+  "communityReports": [
+    {
+      "id": "c9fa6176-46f7-45b2-8a77-62597657565b",
+      "domain": "br.melbet.com",
+      "category": "Auto-bloqueado pelo Sentinela Visual",
+      "notes": "Domínio identificado na lista de cassinos/apostas (melbet.com)",
+      "reportedAt": "2026-12-07T11:16:02.085Z"
+    }
+  ],
   "profiles": {
     "default": {
       "profileId": "default",
@@ -27,7 +35,7 @@
       "guardianNotifyOnAttempt": true,
       "guardianNotifyOnPanic": true,
       "guardianNotifyOnUnlock": true,
-      "lastAttemptAlertAt": 0,
+      "lastAttemptAlertAt": 1796642162085,
       "guardianPinHash": null,
       "highRiskSchedule": {
         "enabled": true,
@@ -36,10 +44,37 @@
         "weekendsAllDay": false,
         "strictThreshold": 35
       },
-      "customBlockedDomains": [],
-      "blockedAttempts": [],
+      "customBlockedDomains": [
+        "br.melbet.com"
+      ],
+      "blockedAttempts": [
+        {
+          "id": "1fb89ecf-4782-483f-962f-62ffd61e8d4a",
+          "domain": "br.melbet.com",
+          "source": "sentinela-visual",
+          "score": 100,
+          "timestamp": "2026-12-07T11:16:02.085Z"
+        }
+      ],
       "journal": [],
-      "alertLogs": []
+      "alertLogs": [
+        {
+          "id": "9537f53f-d0da-4166-a4d6-209cc5e5ce0a",
+          "eventType": "panic",
+          "message": "Seu familiar acionou o Botão SOS agora porque está com forte vontade de apostar.",
+          "channels": [],
+          "delivered": false,
+          "timestamp": "2026-12-07T11:16:02.874Z"
+        },
+        {
+          "id": "0dcd0efb-2178-4e28-aeb1-25df19875b46",
+          "eventType": "visual_sentinel_block",
+          "message": "Seu familiar tentou acessar um site de apostas agora (br.melbet.com). O Escudo Livre bloqueou e fechou a tela.",
+          "channels": [],
+          "delivered": false,
+          "timestamp": "2026-12-07T11:16:02.086Z"
+        }
+      ]
     }
   }
 }
