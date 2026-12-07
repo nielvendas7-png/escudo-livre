@@ -1,0 +1,24 @@
+{
+  "updatedAt": "2026-12-06T21:19:06.872Z",
+  "totalDomains": 736007,
+  "sources": [
+    {
+      "name": "HaGeZi Gambling (Wildcard OnlyDomains)",
+      "ok": true,
+      "parsed": 702494,
+      "added": 702427
+    },
+    {
+      "name": "StevenBlack Gambling-Only (Hosts)",
+      "ok": true,
+      "parsed": 6744,
+      "added": 1427
+    },
+    {
+      "name": "Block List Project Gambling",
+      "ok": true,
+      "parsed": 342623,
+      "added": 32057
+    }
+  ]
+}

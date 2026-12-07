@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#146c5e">
+  <meta name="description" content="Escudo Livre — Bloqueio contra cassinos online e apoio imediato.">
+  <title>Escudo Livre</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Camada sutil de textura orgânica -->
+  <div class="bg-texture" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Cabeçalho limpo -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icon.svg" alt="Escudo Livre" class="brand-logo">
+        <h1>Escudo Livre</h1>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="highRiskBadge" class="pill pill-night hidden">Madrugada</div>
+        <div id="shieldBadge" class="pill pill-active">
+          <span class="dot"></span>
+          <span id="shieldBadgeText">Protegido</span>
+        </div>
+        <button id="panicBtnTop" class="btn btn-sos" type="button">SOS</button>
+      </div>
+    </header>
+
+    <!-- Navegação segmentada (1 palavra por aba) -->
+    <nav class="segmented-nav" aria-label="Navegação">
+      <button class="nav-btn active" data-tab="home" type="button">Início</button>
+      <button class="nav-btn" data-tab="detector" type="button">Bloquear</button>
+      <button class="nav-btn" data-tab="guardian" type="button">Proteção</button>
+      <button class="nav-btn" data-tab="journal" type="button">Diário</button>
+      <button class="nav-btn" data-tab="install" type="button">Instalar</button>
+    </nav>
+
+    <main class="main-content">
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- ABA 1: INÍCIO (direto ao ponto) -->
+      <section id="tab-home" class="tab-panel active">
+        <div class="hero-surface">
+          <div class="hero-top">
+            <span class="label-cap">Tempo livre das apostas</span>
+            <button id="openEditGoalBtn" class="link-btn" type="button">Editar meta</button>
+          </div>
+
+          <div class="timer-display" id="soberTimer">
+            <div class="timer-unit"><strong id="tDays">0</strong><span>dias</span></div>
+            <div class="timer-sep">:</div>
+            <div class="timer-unit"><strong id="tHours">00</strong><span>h</span></div>
+            <div class="timer-sep">:</div>
+            <div class="timer-unit"><strong id="tMins">00</strong><span>m</span></div>
+            <div class="timer-sep">:</div>
+            <div class="timer-unit"><strong id="tSecs">00</strong><span>s</span></div>
+          </div>
+
+          <p class="reason-line" id="displayReason">
+            "Quero recuperar minha paz mental, proteger minha família e construir meu futuro longe das apostas."
+          </p>
+
+          <div class="metrics-strip">
+            <div class="metric-item">
+              <span>Economizado</span>
+              <strong id="statSaved">R$ 0,00</strong>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span>Bloqueios</span>
+              <strong id="statBlocked">0</strong>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span>Fissuras vencidas</span>
+              <strong id="statResisted">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botão principal de ajuda imediata -->
+        <button id="panicBtnHero" class="sos-banner" type="button">
+          <div class="sos-icon" aria-hidden="true">!</div>
+          <div class="sos-copy">
+            <strong>Estou com vontade de jogar agora</strong>
+            <span>Abrir respiração de 60s e ajuda imediata</span>
+          </div>
+          <span class="sos-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- Editor de meta (oculto por padrão para manter a tela limpa) -->
+        <section id="editGoalCard" class="surface-card hidden">
+          <div class="card-head">
+            <h3>Minha meta</h3>
+            <button id="closeEditGoalBtn" class="link-btn" type="button">Fechar</button>
+          </div>
+          <form id="profileForm" class="form-stack">
+            <label>
+              <span>Meu motivo para parar</span>
+              <textarea id="inputReason" rows="2" placeholder="Escreva seu motivo pessoal..."></textarea>
+            </label>
+            <div class="form-row">
+              <label>
+                <span>Gasto médio/dia (R$)</span>
+                <input id="inputDailySpend" type="number" min="0" step="5" value="50">
+              </label>
+              <label>
+                <span>Início da jornada</span>
+                <input id="inputSoberDate" type="datetime-local">
+              </label>
+            </div>
+            <button class="btn btn-primary" type="submit">Salvar</button>
+          </form>
+        </section>
+
+        <!-- Barra discreta de apoio humano -->
+        <div class="help-bar">
+          <a href="tel:188" class="help-chip"><strong>CVV</strong> 188 (24h)</a>
+          <a href="https://jogadoresanonimos.com.br" target="_blank" rel="noopener" class="help-chip">Jogadores Anônimos</a>
+          <a href="tel:136" class="help-chip">SUS 136</a>
+          <span id="guardianAutoChip" class="help-chip help-chip-accent hidden">
+            Aviso automático: <strong id="guardianQuickName">Guardião</strong>
+          </span>
+        </div>
+      </section>
+
+      <!-- ABA 2: BLOQUEAR (link único: verificar ou denunciar) -->
+      <section id="tab-detector" class="tab-panel">
+        <section class="surface-card">
+          <div class="card-head">
+            <div>
+              <h3>Bloquear ou verificar cassino</h3>
+              <p class="sub-text"><strong id="statDomains">0</strong> sites na lista + detecção automática de clones novos.</p>
+            </div>
+          </div>
+
+          <form id="analyzeForm" class="form-stack">
+            <label>
+              <span>Cole o link ou endereço do site</span>
+              <input id="analyzeUrl" type="text" placeholder="Ex: tigrinho777.vip ou link do anúncio" required>
+            </label>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit">Analisar link</button>
+              <button id="quickBlockBtn" class="btn btn-danger-soft" type="button">Bloquear agora</button>
+              <button id="sampleClandestineBtn" class="btn btn-ghost" type="button">Exemplo</button>
+            </div>
+
+            <details class="subtle-details">
+              <summary>Analisar texto da página (opcional)</summary>
+              <textarea id="analyzeText" rows="2" placeholder="Cole o texto do anúncio ou site..." style="margin-top:8px;"></textarea>
+            </details>
+          </form>
+
+          <div id="analyzeResult" class="result-box hidden"></div>
+        </section>
+
+        <details class="surface-card accordion-card">
+          <summary>Exportar lista e ver histórico</summary>
+          <div class="accordion-body">
+            <div class="btn-row" style="margin-bottom:14px;">
+              <a class="btn btn-outline" href="/api/blocklist/export?format=hosts" download>Windows (HOSTS)</a>
+              <a class="btn btn-outline" href="/api/blocklist/export?format=adguard" download>Celular (AdGuard/NextDNS)</a>
+              <a class="btn btn-outline" href="/api/blocklist/export?format=plain" download>Lista TXT</a>
+            </div>
+            <div class="two-col">
+              <div>
+                <h4>Últimos bloqueados pela comunidade</h4>
+                <ul id="reportsList" class="clean-list"></ul>
+              </div>
+              <div>
+                <h4>Tentativas interceptadas</h4>
+                <ul id="attemptsList" class="clean-list"></ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ABA 3: PROTEÇÃO (Trava, Guardião e Madrugada de forma enxuta) -->
+      <section id="tab-guardian" class="tab-panel">
+        <section class="surface-card">
+          <div class="card-head">
+            <div>
+              <h3>Trava anti-recaída</h3>
+              <p class="sub-text" id="lockStatusBox">Carregando...</p>
+            </div>
+            <button id="toggleProtectionBtn" class="btn btn-outline" type="button">Pausar</button>
+          </div>
+
+          <form id="guardianForm" class="form-stack">
+            <div class="form-row">
+              <label>
+                <span>Modo de trava</span>
+                <select id="shieldModeSelect">
+                  <option value="cooldown">Trava de Esfriamento (tempo de espera)</option>
+                  <option value="guardian">Modo Guardião (exige PIN de confiança)</option>
+                  <option value="normal">Normal (sem trava)</option>
+                </select>
+              </label>
+
+              <label id="cooldownHoursField">
+                <span>Tempo de espera</span>
+                <select id="cooldownHoursSelect">
+                  <option value="12">12 horas</option>
+                  <option value="24">24 horas</option>
+                  <option value="48">48 horas</option>
+                  <option value="72">72 horas</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                <span>Seu nome (aparece no aviso ao familiar)</span>
+                <input id="userNameInput" type="text" placeholder="Ex: João">
+              </label>
+              <label>
+                <span>Parentesco / vínculo</span>
+                <select id="guardianRelationSelect">
+                  <option value="familiar">Familiar</option>
+                  <option value="marido">Marido</option>
+                  <option value="esposa">Esposa</option>
+                  <option value="filho">Filho(a)</option>
+                  <option value="irmão">Irmão(ã)</option>
+                  <option value="amigo">Amigo(a)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                <span>Nome do Guardião</span>
+                <input id="guardianNameInput" type="text" placeholder="Ex: Maria">
+              </label>
+              <label>
+                <span>WhatsApp do Guardião (com DDD)</span>
+                <input id="guardianPhoneInput" type="tel" placeholder="11999998888">
+              </label>
+            </div>
+
+            <!-- Conector WhatsApp Proprio por QR Code (igual WhatsApp Web — 100% gratis e automatico) -->
+            <div class="subtle-details" style="background:rgba(20,108,94,0.06); border-color:rgba(20,108,94,0.22);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <strong style="font-size:0.9rem; color:var(--brand);">WhatsApp Automático (QR Code — igual WhatsApp Web)</strong>
+                <span id="waAutoStatusPill" class="pill pill-paused" style="font-size:0.74rem; padding:3px 10px;">Desconectado</span>
+              </div>
+
+              <p id="waQrHelpText" class="sub-text" style="font-size:0.82rem; margin-bottom:10px;">
+                Escaneie 1 único QR Code com um WhatsApp (fica salvo mesmo se reiniciar o PC). Depois disso, basta salvar o número do familiar com DDD acima — toda recaída avisa sozinha no WhatsApp!
+              </p>
+
+              <div id="waQrBox" class="hidden" style="text-align:center; padding:12px; background:#fff; border-radius:14px; border:1px solid var(--border); margin-bottom:10px;">
+                <img id="waQrImg" src="" alt="QR Code WhatsApp" style="width:210px; height:210px; border-radius:10px;">
+                <div class="sub-text" style="margin-top:6px; font-size:0.8rem;">
+                  No WhatsApp do celular: <strong>⋮ → Aparelhos conectados → Conectar aparelho</strong>
+                </div>
+              </div>
+
+              <p id="waMessagePreview" class="sub-text" style="font-size:0.8rem; font-style:italic; color:var(--ink); margin-bottom:10px;">
+                "Escudo Livre — Aviso de Apoio: Seu familiar tentou acessar ou pesquisar um site de apostas agora. O acesso foi bloqueado automaticamente."
+              </p>
+
+              <div class="btn-row">
+                <button id="connectWaBtn" class="btn btn-primary" type="button">Conectar WhatsApp (QR Code)</button>
+                <button id="testWaBtnTop" class="btn btn-outline" type="button">Enviar teste no WhatsApp</button>
+                <button id="disconnectWaBtn" class="btn btn-ghost hidden" type="button">Desconectar</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>
+                <span>PIN do Guardião (4+ dígitos)</span>
+                <input id="newGuardianPinInput" type="password" inputmode="numeric" placeholder="Definir PIN">
+              </label>
+              <label>
+                <span>PIN atual (para alterar trava)</span>
+                <input id="currentGuardianPinInput" type="password" inputmode="numeric" placeholder="Se já existir">
+              </label>
+            </div>
+
+            <details class="subtle-details">
+              <summary>Alertas automáticos (E-mail, Telegram ou Discord)</summary>
+              <div class="form-stack" style="margin-top:10px;">
+                <label>
+                  <span>E-mail do Guardião</span>
+                  <input id="guardianEmailInput" type="email" placeholder="guardiao@email.com">
+                </label>
+                <label>
+                  <span>Webhook (Discord / Slack / n8n)</span>
+                  <input id="guardianWebhookInput" type="url" placeholder="https://discord.com/api/webhooks/...">
+                </label>
+                <div class="form-row">
+                  <label>
+                    <span>Telegram Bot Token</span>
+                    <input id="guardianTgTokenInput" type="password" placeholder="123456:ABC...">
+                  </label>
+                  <label>
+                    <span>Telegram Chat ID</span>
+                    <input id="guardianTgChatInput" type="text" placeholder="987654321">
+                  </label>
+                </div>
+                <div class="checks-inline">
+                  <label class="checkbox-row"><input id="notifyPanicCheck" type="checkbox" checked><span>No SOS</span></label>
+                  <label class="checkbox-row"><input id="notifyUnlockCheck" type="checkbox" checked><span>No desbloqueio</span></label>
+                  <label class="checkbox-row"><input id="notifyAttemptCheck" type="checkbox" checked><span>Em bloqueios</span></label>
+                </div>
+                <button id="testAlertBtn" class="btn btn-outline" type="button">Testar alerta agora</button>
+                <ul id="alertLogsList" class="clean-list"></ul>
+              </div>
+            </details>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit">Salvar proteção</button>
+              <button id="requestUnlockBtn" class="btn btn-ghost" type="button">Pedir desbloqueio</button>
+              <button id="cancelUnlockBtn" class="btn btn-primary hidden" type="button">Cancelar desbloqueio</button>
+            </div>
+
+            <div id="guardianPinUnlockGroup" class="hidden">
+              <label>
+                <span>PIN do Guardião para liberar</span>
+                <input id="unlockPinInput" type="password" inputmode="numeric" placeholder="Digite o PIN">
+              </label>
+            </div>
+          </form>
+        </section>
+
+        <section class="surface-card">
+          <div class="card-head">
+            <div>
+              <h3>Modo Madrugada</h3>
+              <p class="sub-text" id="scheduleStatusText">Proteção reforçada nos horários críticos.</p>
+            </div>
+            <label class="checkbox-row" style="margin:0;">
+              <input id="scheduleEnabledCheck" type="checkbox" checked>
+              <span>Ativo</span>
+            </label>
+          </div>
+          <form id="scheduleForm" class="form-stack">
+            <div class="form-row">
+              <label>
+                <span>Das</span>
+                <select id="scheduleStartHour"></select>
+              </label>
+              <label>
+                <span>Até</span>
+                <select id="scheduleEndHour"></select>
+              </label>
+            </div>
+            <div class="btn-row" style="justify-content:space-between; align-items:center;">
+              <label class="checkbox-row" style="margin:0;">
+                <input id="scheduleWeekendsCheck" type="checkbox">
+                <span>Reforçar fins de semana</span>
+              </label>
+              <button class="btn btn-primary" type="submit">Salvar horário</button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <!-- ABA 4: DIÁRIO (rápido e leve) -->
+      <section id="tab-journal" class="tab-panel">
+        <section class="surface-card">
+          <h3>Registrar momento</h3>
+          <form id="journalForm" class="form-stack">
+            <div class="form-row">
+              <label>
+                <span>Sentimento</span>
+                <select id="journalEmotion">
+                  <option value="Ansiedade">Ansiedade</option>
+                  <option value="Tédio">Tédio</option>
+                  <option value="Estresse financeiro">Estresse financeiro</option>
+                  <option value="Solidão">Solidão</option>
+                  <option value="Insônia / Madrugada">Insônia / Madrugada</option>
+                </select>
+              </label>
+              <label>
+                <span>Gatilho</span>
+                <select id="journalTrigger">
+                  <option value="Anúncio / Redes sociais">Anúncio / Redes sociais</option>
+                  <option value="Link no WhatsApp / Telegram">Link no WhatsApp / Telegram</option>
+                  <option value="Dinheiro caiu na conta">Dinheiro caiu na conta</option>
+                  <option value="Hábito no celular">Hábito no celular</option>
+                  <option value="Problema pessoal">Problema pessoal</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>Intensidade: <strong id="intensityVal">3</strong>/5</span>
+              <input id="journalIntensity" type="range" min="1" max="5" value="3">
+            </label>
+
+            <input id="journalNotes" type="text" placeholder="Nota curta: o que ajudou você a segurar? (opcional)">
+
+            <div class="btn-row" style="justify-content:space-between; align-items:center;">
+              <label class="checkbox-row" style="margin:0;">
+                <input id="journalResisted" type="checkbox" checked>
+                <span>Resisti e não apostei</span>
+              </label>
+              <button class="btn btn-primary" type="submit">Salvar</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="surface-card">
+          <h3>Registros recentes</h3>
+          <div id="journalList" class="journal-list"></div>
+        </section>
+      </section>
+
+      <!-- ABA 5: INSTALAR (3 passos curtos + código de sincronização) -->
+      <section id="tab-install" class="tab-panel">
+        <div class="install-cards">
+          <article class="surface-card">
+            <span class="mini-tag">PC — Navegador</span>
+            <h3>Extensão Chrome / Edge</h3>
+            <p class="sub-text">Abra <code>chrome://extensions</code> → ative <strong>Modo do desenvolvedor</strong> → <strong>Carregar sem compactação</strong> → pasta <code>pc-extension</code>.</p>
+          </article>
+
+          <article class="surface-card">
+            <span class="mini-tag">PC — Windows (1 clique)</span>
+            <h3>Blindagem automática</h3>
+            <p class="sub-text">Dê duplo clique em <code>Ativar-Blindagem-Completa.bat</code> — configura bloqueio em todos os navegadores, aba anônima, auto-início e Watchdog em 1 minuto.</p>
+          </article>
+
+          <article class="surface-card">
+            <span class="mini-tag">Celular</span>
+            <h3>Android &amp; iPhone</h3>
+            <p class="sub-text">Toque em <strong>Adicionar à tela inicial</strong> para instalar este app e use DNS Privado (NextDNS) com nossa lista. Para APK nativo, abra <code>mobile-android</code> no Android Studio.</p>
+          </article>
+        </div>
+
+        <section class="surface-card">
+          <h3>Sincronizar PC e Celular</h3>
+          <div class="form-row">
+            <label>
+              <span>Seu código privado</span>
+              <div class="inline-field">
+                <input id="currentProfileIdInput" type="text" readonly>
+                <button id="copyProfileIdBtn" class="btn btn-outline" type="button">Copiar</button>
+              </div>
+            </label>
+            <label>
+              <span>Usar código de outro aparelho</span>
+              <div class="inline-field">
+                <input id="switchProfileIdInput" type="text" placeholder="escudo-...">
+                <button id="switchProfileIdBtn" class="btn btn-primary" type="button">Conectar</button>
+              </div>
+            </label>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- ASSISTENTE DE PRIMEIRA CONFIGURAÇÃO (1 única vez, no momento de lucidez) -->
+  <div id="onboardingModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="label-cap">Configuração única (1 minuto)</span>
+          <h2 id="onboardingTitle">Ativar seu Escudo Livre</h2>
+        </div>
+      </div>
+      <p class="sub-text" style="margin:6px 0 14px;">
+        Faça essa configuração agora, enquanto está lúcido. Depois de ativar, o sistema assume o controle e protege você mesmo nas recaídas.
+      </p>
+
+      <form id="onboardingForm" class="form-stack">
+        <div class="form-row">
+          <label>
+            <span>1. Seu nome</span>
+            <input id="obUserName" type="text" placeholder="Ex: João" required>
+          </label>
+          <label>
+            <span>Parentesco com o Guardião</span>
+            <select id="obGuardianRelation">
+              <option value="familiar">Familiar</option>
+              <option value="marido">Marido</option>
+              <option value="esposa">Esposa</option>
+              <option value="filho">Filho(a)</option>
+              <option value="irmão">Irmão(ã)</option>
+              <option value="amigo">Amigo(a)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            <span>2. Nome do familiar / Guardião</span>
+            <input id="obGuardianName" type="text" placeholder="Ex: Maria (Esposa / Mãe)" required>
+          </label>
+          <label>
+            <span>WhatsApp do familiar (com DDD)</span>
+            <input id="obGuardianPhone" type="tel" placeholder="Ex: 37999998888" required>
+          </label>
+        </div>
+
+        <label>
+          <span>3. Seu motivo para parar de jogar</span>
+          <textarea id="obReason" rows="2" required placeholder="Ex: Proteger minha família, meus filhos e tudo que conquistei."></textarea>
+        </label>
+
+        <input id="obDailySpend" type="hidden" value="50">
+        <input id="obShieldMode" type="hidden" value="guardian">
+
+        <div id="obPinField" class="form-row">
+          <label>
+            <span>4. PIN secreto do Guardião (4+ dígitos)</span>
+            <input id="obGuardianPin" type="password" inputmode="numeric" placeholder="Peça ao familiar digitar" required>
+          </label>
+          <label>
+            <span>Confirmar PIN do Guardião</span>
+            <input id="obGuardianPinConfirm" type="password" inputmode="numeric" placeholder="Repita o PIN" required>
+          </label>
+        </div>
+        <span class="sub-text" style="font-size:0.78rem;">
+          Atenção: depois de salvo, o PIN trava o aplicativo e o bloqueio do Windows permanentemente (sem opção de reset).
+        </span>
+
+        <button class="btn btn-primary" type="submit" style="padding:12px 16px; font-size:0.95rem;">
+          Ativar Escudo e Travar com PIN
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL SOS / RESPIRAÇÃO -->
+  <div id="panicModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="panicTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="label-cap">Pausa de 60 segundos</span>
+          <h2 id="panicTitle">Respire comigo</h2>
+        </div>
+        <button id="closePanicBtn" class="icon-close" type="button" aria-label="Fechar">&times;</button>
+      </div>
+
+      <div class="breath-stage">
+        <div id="breathCircle" class="breath-circle">
+          <span id="breathPhase">Inspire</span>
+          <strong id="breathCount">4</strong>
+        </div>
+        <div class="sub-text">Restam <strong id="panicCountdown">60s</strong></div>
+      </div>
+
+      <div class="reminder-card" style="text-align:left; background:#fffbeb; border-color:rgba(217,119,6,0.32);">
+        <div id="panicStrongTag" style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#b45309; margin-bottom:6px;">
+          PARE E ENXERGUE A REALIDADE
+        </div>
+        <p id="panicStrongMessage" style="font-style:normal; font-weight:700; font-size:0.98rem; color:#451a03; line-height:1.5; margin:0 0 10px;"></p>
+        <p id="panicReasonText" style="font-size:0.84rem; color:#78350f; margin:0; border-top:1px solid rgba(217,119,6,0.2); padding-top:8px;"></p>
+      </div>
+
+      <div id="panicAutoAlertBanner" class="subtle-details hidden" style="margin-bottom:12px; text-align:center; background:rgba(20,108,94,0.09); border-color:rgba(20,108,94,0.28); color:var(--brand); font-size:0.84rem; font-weight:700;">
+        ✓ Guardião avisado automaticamente no WhatsApp
+      </div>
+
+      <div class="panic-actions">
+        <button id="panicVictoryBtn" class="btn btn-primary" type="button">A vontade passou — Registrar vitória</button>
+        <a class="btn btn-ghost" href="tel:188">Ligar CVV (188 — gratuito 24h)</a>
+      </div>
+      <p id="panicHoldNotice" class="sub-text hidden" style="text-align:center; margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <script src="/shared/detector.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

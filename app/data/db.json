@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "communityReports": [],
+  "profiles": {
+    "default": {
+      "profileId": "default",
+      "setupCompleted": false,
+      "userName": "",
+      "createdAt": "2026-12-07T09:53:41.744Z",
+      "soberSince": "2026-12-07T09:53:41.745Z",
+      "dailySpendBRL": 50,
+      "personalReason": "Quero recuperar minha paz mental, proteger minha família e construir meu futuro longe das apostas.",
+      "protectionActive": true,
+      "shieldMode": "cooldown",
+      "cooldownHours": 24,
+      "pendingUnlockAt": null,
+      "unlockedUntil": null,
+      "guardianName": "",
+      "guardianRelation": "familiar",
+      "guardianPhone": "",
+      "guardianWhatsappApiKey": "",
+      "guardianNtfyTopic": "",
+      "guardianEmail": "",
+      "guardianWebhookUrl": "",
+      "guardianTelegramBotToken": "",
+      "guardianTelegramChatId": "",
+      "guardianNotifyOnAttempt": true,
+      "guardianNotifyOnPanic": true,
+      "guardianNotifyOnUnlock": true,
+      "lastAttemptAlertAt": 0,
+      "guardianPinHash": null,
+      "highRiskSchedule": {
+        "enabled": true,
+        "startHour": 22,
+        "endHour": 6,
+        "weekendsAllDay": false,
+        "strictThreshold": 35
+      },
+      "customBlockedDomains": [],
+      "blockedAttempts": [],
+      "journal": [],
+      "alertLogs": []
+    }
+  }
+}

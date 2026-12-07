@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Escudo Livre</title>
+  <style>
+    body {
+      width: 330px;
+      margin: 0;
+      padding: 16px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #eef2ef;
+      color: #132420;
+    }
+    h1 { margin: 0 0 2px; font-size: 1.12rem; }
+    .sub { color: #5b706a; font-size: 0.8rem; margin-bottom: 12px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(20, 44, 38, 0.1);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(15, 35, 30, 0.05);
+    }
+    .alert-box {
+      background: #fffbeb;
+      border: 1px solid rgba(217, 119, 6, 0.4);
+      color: #78350f;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    .alert-box.hidden { display: none; }
+    .row { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; margin: 5px 0; }
+    .badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(20, 108, 94, 0.12);
+      color: #146c5e;
+    }
+    .badge.off { background: rgba(217, 119, 6, 0.16); color: #92400e; }
+    .badge.night { background: rgba(79, 70, 229, 0.14); color: #4f46e5; }
+    .btn {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn-primary { background: #146c5e; color: #fff; }
+    .btn-danger { background: #c93b4b; color: #fff; }
+    .btn-warn { background: #d97706; color: #fff; }
+    .btn-outline { background: #fff; color: #132420; border-color: rgba(20, 44, 38, 0.18); }
+    details {
+      margin-top: 10px;
+      background: #fff;
+      border: 1px solid rgba(20, 44, 38, 0.1);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+    summary { cursor: pointer; font-size: 0.8rem; font-weight: 700; color: #4e635d; }
+    label { display: block; font-size: 0.76rem; color: #4e635d; margin-top: 8px; font-weight: 600; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 4px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(20, 44, 38, 0.18);
+      background: #f5f8f6;
+      color: #132420;
+      font-size: 0.82rem;
+    }
+    .msg { font-size: 0.78rem; color: #146c5e; font-weight: 600; margin-top: 8px; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Escudo Livre</h1>
+  <div class="sub">Bloqueio de cassinos e buscas (inclusive aba anônima)</div>
+
+  <!-- Aviso imediato caso aba anônima ainda não esteja autorizada -->
+  <div id="incognitoWarning" class="alert-box hidden">
+    <strong>Atenção: janela anônima desprotegida!</strong><br>
+    Ative <em>"Permitir em navegação anônima"</em> para bloquear também em abas privadas.
+    <button id="openIncognitoSettingBtn" class="btn btn-warn" type="button">Ativar proteção anônima agora</button>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <span>Proteção</span>
+      <span id="statusBadge" class="badge">Ativo</span>
+    </div>
+    <div class="row">
+      <span>Janela anônima</span>
+      <span id="incognitoBadge" class="badge off">Pendente</span>
+    </div>
+    <div class="row">
+      <span>Anti-Sabotagem</span>
+      <span id="tamperBadge" class="badge off">Opcional</span>
+    </div>
+    <div class="row">
+      <span>Modo Madrugada</span>
+      <span id="nightBadge" class="badge">Agendado</span>
+    </div>
+    <div class="row">
+      <span>Sites na lista / Bloqueios</span>
+      <strong><span id="domainsCount">0</span> / <span id="blockedCount">0</span></strong>
+    </div>
+  </div>
+
+  <button id="reportCurrentBtn" class="btn btn-danger" type="button">Bloquear este site</button>
+  <button id="enableTamperBtn" class="btn btn-primary" type="button">Ativar trava anti-remoção</button>
+  <button id="openPanelBtn" class="btn btn-outline" type="button">Abrir Painel &amp; SOS</button>
+  <button id="toggleBtn" class="btn btn-outline" type="button">Solicitar pausa (Trava 24h)</button>
+
+  <details>
+    <summary>Servidor na nuvem e código de perfil</summary>
+    <label>
+      URL do servidor
+      <input id="serverUrlInput" type="text" placeholder="http://localhost:3845">
+    </label>
+    <label>
+      Código privado de perfil
+      <input id="profileIdInput" type="text" placeholder="escudo-...">
+    </label>
+    <button id="saveServerBtn" class="btn btn-primary" type="button">Salvar e sincronizar</button>
+  </details>
+
+  <div id="msg" class="msg"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escudo Livre — Momento de Reflexão</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #132420;
+      background-color: #eef2ef;
+      background-image:
+        radial-gradient(at 15% 10%, rgba(167, 224, 206, 0.5) 0px, transparent 50%),
+        radial-gradient(at 85% 90%, rgba(235, 223, 199, 0.6) 0px, transparent 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .panel {
+      width: 100%;
+      max-width: 510px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px -16px rgba(19, 44, 38, 0.2);
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(20, 108, 94, 0.11);
+      color: #146c5e;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; }
+    p.lead { margin: 0 0 16px; color: #546963; font-size: 0.94rem; }
+    .reflection-box {
+      background: #fffbeb;
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 0 0 16px;
+      color: #78350f;
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .breath-circle {
+      width: 132px;
+      height: 132px;
+      margin: 6px auto 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20, 108, 94, 0.2), rgba(20, 108, 94, 0.04));
+      border: 2.5px solid #146c5e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 3.8s ease-in-out;
+    }
+    .breath-circle.expand { transform: scale(1.13); }
+    .breath-circle.contract { transform: scale(0.92); }
+    .breath-circle span { font-size: 0.88rem; font-weight: 700; color: #146c5e; }
+    .breath-circle strong { font-size: 1.85rem; }
+    .box {
+      background: #f5f8f6;
+      border: 1px solid rgba(20, 44, 38, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+      color: #2f433e;
+    }
+    .quote { margin: 0 0 6px; font-style: italic; }
+    .saved-line { font-size: 0.84rem; font-weight: 700; color: #146c5e; }
+    .meta { font-size: 0.8rem; color: #6f847e; }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: #146c5e; color: #fff; }
+    .btn-primary:hover { background: #0f564b; }
+    .btn-guardian { background: #c93b4b; color: #fff; }
+    .btn-outline { background: #fff; color: #132420; border-color: rgba(20, 44, 38, 0.16); }
+    .btn-outline:hover { border-color: #146c5e; color: #146c5e; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <span class="tag">Escudo Livre — Aba Fechada</span>
+    <h1>Pare por 60 segundos.</h1>
+    <p class="lead">Bloqueamos e fechamos <strong id="blockedDomain">este acesso</strong> para proteger você do impulso.</p>
+
+    <div class="reflection-box" id="reflectionPrompt">
+      Lembre-se de como você se sentiu da última vez depois de apostar. Fechar esta tela agora é a única jogada em que você vence.
+    </div>
+
+    <div id="breathCircle" class="breath-circle">
+      <span id="breathPhase">Inspire</span>
+      <strong id="breathCount">4</strong>
+    </div>
+    <div class="meta">Pausa de lucidez: <strong id="countdown">60s</strong></div>
+
+    <div class="box">
+      <p id="personalReason" class="quote">"Pense na sua família, nos seus filhos e em tudo o que você lutou para conquistar."</p>
+    </div>
+
+    <div id="guardianAutoNotice" class="box hidden" style="background:rgba(20,108,94,0.1); border-color:rgba(20,108,94,0.28); color:#146c5e; font-weight:700; font-size:0.86rem;">
+      ✓ Seu Guardião está sendo avisado automaticamente pelo Escudo Livre.
+    </div>
+
+    <div class="meta" id="blockReason">Site ou busca de apostas bloqueado automaticamente.</div>
+
+    <div class="actions">
+      <button id="closeTabBtn" class="btn btn-primary" type="button">Escolho minha paz — Fechar tela</button>
+      <a id="openDashboardBtn" class="btn btn-outline" href="http://localhost:3845" target="_blank">Abrir meu Painel Escudo Livre</a>
+      <a class="btn btn-outline" href="tel:188">Apoio gratuito 24h: CVV 188</a>
+    </div>
+  </main>
+  <script src="blocked.js"></script>
+</body>
+</html>
