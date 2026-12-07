@@ -1,0 +1,5 @@
+app/data/
+mobile-android/
+tests/
+*.log
+.git/

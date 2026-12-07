@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: escudo-livre
+    runtime: node
+    plan: free
+    buildCommand: "npm ci --omit=dev && (node scripts/update-blocklists.js || true) && (node scripts/sync-shared.js || true)"
+    startCommand: "node app/server.js"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22.14.0"
+    # Quando quiser ativar plano Starter (24/7 sem hibernar e sem perder QR Code do WhatsApp):
+    # troque "plan: free" por "plan: starter", adicione a envVar DATA_DIR=/var/data
+    # e descomente o bloco disk abaixo:
+    # disk:
+    #   name: escudo-livre-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

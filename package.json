@@ -1,0 +1,29 @@
+{
+  "name": "escudo-livre",
+  "version": "1.2.0",
+  "description": "Escudo Livre - Protecao permanente contra cassinos online clandestinos e apoio imediato em recaidas (PC + Mobile)",
+  "main": "app/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node app/server.js",
+    "test": "node --test tests/detector.test.js tests/api.test.js tests/dns-blocker.test.js",
+    "sync-shared": "node scripts/sync-shared.js",
+    "update-lists": "node scripts/update-blocklists.js"
+  },
+  "keywords": [
+    "anti-gambling",
+    "casino-blocker",
+    "mental-health",
+    "relapse-prevention",
+    "pwa",
+    "browser-extension"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.1.0",
+    "pino": "^10.1.0",
+    "qrcode": "^1.5.4"
+  }
+}
