@@ -92,6 +92,25 @@ Quando quiser colocar em **produção 24/7**:
 
 ---
 
+## Modo Comercial (Vender por R$ 10,99 com Mercado Pago / Kiwify)
+
+O sistema já inclui 3 rotas prontas para venda comercial:
+- **Página de Vendas:** `/loja` *(ou `/` automático quando `COMMERCIAL_MODE=true`)*
+- **Portal de Download e Ativação:** `/baixar`
+- **Painel de Vendas e Chaves Manuais:** `/admin`
+
+### Variáveis de Ambiente no Render (*Environment*)
+1. `COMMERCIAL_MODE` = `true` *(faz o seu domínio abrir direto na página de vendas; o app continua acessível em `/app`)*
+2. `PRODUCT_PRICE_BRL` = `10.99`
+3. `MERCADOPAGO_ACCESS_TOKEN` = seu *Access Token* de produção do Mercado Pago (`https://www.mercadopago.com.br/developers/panel/app`)
+4. `ADMIN_SECRET` = senha forte para acessar `/admin` e gerar/revogar chaves
+5. `PC_DOWNLOAD_URL` e `ANDROID_DOWNLOAD_URL` = links públicos dos instaladores `.exe` e `.apk` (ex.: GitHub Releases)
+6. *(Opcional — Kiwify)* `KIWIFY_WEBHOOK_TOKEN` = token configurado no Webhook da Kiwify apontando para `https://seudominio.com.br/api/webhook/kiwify`
+
+> **Importante:** para vendas reais, recomenda-se usar um plano com disco persistente (`DATA_DIR=/var/data`), para que as licenças geradas e o QR Code do WhatsApp nunca sejam apagados em reinicializações.
+
+---
+
 ## Alternativa: Publicar com Docker (Railway, Koyeb ou VPS)
 
 ```bash

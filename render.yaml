@@ -11,9 +11,17 @@ services:
         value: production
       - key: NODE_VERSION
         value: "22.14.0"
-    # Quando quiser ativar plano Starter (24/7 sem hibernar e sem perder QR Code do WhatsApp):
-    # troque "plan: free" por "plan: starter", adicione a envVar DATA_DIR=/var/data
-    # e descomente o bloco disk abaixo:
+    # Para ativar o Modo Comercial (Loja R$ 10,99 na pagina inicial + Mercado Pago + Painel Admin),
+    # adicione estas variaveis no painel Environment do Render:
+    # - COMMERCIAL_MODE=true
+    # - PRODUCT_PRICE_BRL=10.99
+    # - MERCADOPAGO_ACCESS_TOKEN=APP_USR-seu-token-aqui
+    # - ADMIN_SECRET=uma-senha-forte-sua
+    # - PC_DOWNLOAD_URL=https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Instalador-PC.exe
+    # - ANDROID_DOWNLOAD_URL=https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Android.apk
+    #
+    # Quando ativar plano Starter (24/7 sem hibernar e sem perder licencas/WhatsApp QR Code):
+    # troque "plan: free" por "plan: starter", adicione DATA_DIR=/var/data e descomente abaixo:
     # disk:
     #   name: escudo-livre-data
     #   mountPath: /var/data
