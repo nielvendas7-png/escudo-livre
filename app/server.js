@@ -4,16 +4,33 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const os = require('os');
+const { execFile, execFileSync, spawn } = require('child_process');
 
 const detector = require('../shared/detector.js');
 const builtinBlocklist = require('../shared/blocklist.json');
 const blocklistLoader = require('../shared/blocklist-loader.js');
 const dnsCodec = require('../shared/dns-codec.js');
+const { INSTALL_GUIDES } = require('../shared/install-guides.js');
 const { createWhatsAppBridge } = require('./whatsapp-bridge.js');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DEFAULT_DATA_PATH = path.join(__dirname, 'data', 'db.json');
+
+const APP_VERSION = '1.8.5';
+const ANDROID_VERSION_CODE = 19;
+const DEFAULT_ANDROID_APK_URL = 'https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Android.apk';
+const DEFAULT_PC_INSTALLER_URL = 'https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Instalador-PC.exe';
+const DEFAULT_PC_UPDATER_URL = 'https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Atualizador-PC.exe';
+const DEVELOPER_NAME = 'A cartada Final das BETS';
+const SUPPORT_WHATSAPP = String(process.env.SUPPORT_WHATSAPP || '5537991377565').replace(/\D/g, '') || '5537991377565';
+const DEFAULT_REMOTE_LICENSE_SERVER = String(process.env.REMOTE_LICENSE_SERVER || 'https://escudo-livre.onrender.com').replace(/\/+$/, '');
+const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
+const HEARTBEAT_OFFLINE_THRESHOLD_MS = 15 * 60 * 1000;
+const HEARTBEAT_CHECK_INTERVAL_MS = 2 * 60 * 1000;
+const CLOCK_ROLLBACK_TOLERANCE_MS = 10 * 60 * 1000;
+const LICENSE_HMAC_SECRET = process.env.LICENSE_HMAC_SECRET || 'escudo-livre-dm-2026-hmac-v1';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -81,6 +98,7 @@ function createDefaultProfile(profileId) {
     guardianNotifyOnPanic: true,
     guardianNotifyOnUnlock: true,
     lastAttemptAlertAt: 0,
+    lastTamperAlertAt: 0,
     guardianPinHash: null,
     highRiskSchedule: {
       enabled: true,
@@ -92,7 +110,8 @@ function createDefaultProfile(profileId) {
     customBlockedDomains: [],
     blockedAttempts: [],
     journal: [],
-    alertLogs: []
+    alertLogs: [],
+    deviceHeartbeats: {}
   };
 }
 
@@ -100,6 +119,11 @@ function createDefaultDb() {
   return {
     version: 2,
     communityReports: [],
+    licenses: {},
+    orders: {},
+    trials: {},
+    localClockHighWaterMs: 0,
+    localIntegrityMac: '',
     profiles: {
       default: createDefaultProfile('default')
     }
@@ -111,7 +135,11 @@ function loadDb(dataPath) {
     if (fs.existsSync(dataPath)) {
       const parsed = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
       if (parsed && parsed.profiles) {
-        return Object.assign(createDefaultDb(), parsed);
+        const merged = Object.assign(createDefaultDb(), parsed);
+        if (!merged.licenses || typeof merged.licenses !== 'object') merged.licenses = {};
+        if (!merged.orders || typeof merged.orders !== 'object') merged.orders = {};
+        if (!merged.trials || typeof merged.trials !== 'object') merged.trials = {};
+        return merged;
       }
       // Migracao automatica de state.json v1 se existir
       if (parsed && parsed.soberSince) {
@@ -132,7 +160,15 @@ function loadDb(dataPath) {
 
 function saveDb(dataPath, db) {
   fs.mkdirSync(path.dirname(dataPath), { recursive: true });
-  fs.writeFileSync(dataPath, JSON.stringify(db, null, 2), 'utf8');
+  const payload = JSON.stringify(db, null, 2);
+  const tmpPath = `${dataPath}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(tmpPath, payload, 'utf8');
+    fs.renameSync(tmpPath, dataPath);
+  } catch (_err) {
+    try { if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath); } catch (_e2) {}
+    fs.writeFileSync(dataPath, payload, 'utf8');
+  }
 }
 
 function getOrCreateProfile(db, profileId) {
@@ -143,7 +179,8 @@ function getOrCreateProfile(db, profileId) {
     // Garante campos novos em perfis antigos
     const base = createDefaultProfile(id);
     db.profiles[id] = Object.assign(base, db.profiles[id], {
-      highRiskSchedule: Object.assign(base.highRiskSchedule, db.profiles[id].highRiskSchedule || {})
+      highRiskSchedule: Object.assign(base.highRiskSchedule, db.profiles[id].highRiskSchedule || {}),
+      deviceHeartbeats: Object.assign({}, base.deviceHeartbeats, db.profiles[id].deviceHeartbeats || {})
     });
   }
   return db.profiles[id];
@@ -484,6 +521,7 @@ function sanitizeStateForClient(db, profile, waBridge) {
   const waStatus = waBridge ? waBridge.getStatus() : { connected: false, status: 'disconnected' };
 
   return {
+    appVersion: APP_VERSION,
     profileId: profile.profileId,
     setupCompleted: Boolean(profile.setupCompleted),
     userName: profile.userName || '',
@@ -530,6 +568,7 @@ function sanitizeStateForClient(db, profile, waBridge) {
     blockedAttempts: (profile.blockedAttempts || []).slice(0, 50),
     journal: (profile.journal || []).slice(0, 50),
     alertLogs: (profile.alertLogs || []).slice(0, 20),
+    deviceHeartbeats: profile.deviceHeartbeats || {},
     stats: {
       soberDays: Math.floor(soberDays),
       estimatedSavedBRL,
@@ -541,13 +580,413 @@ function sanitizeStateForClient(db, profile, waBridge) {
   };
 }
 
+const LICENSE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function normalizeLicenseCode(raw) {
+  return String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+}
+
+function generateLicenseCode() {
+  const pick = (n) => {
+    const bytes = crypto.randomBytes(n);
+    let out = '';
+    for (let i = 0; i < n; i++) {
+      out += LICENSE_ALPHABET[bytes[i] % LICENSE_ALPHABET.length];
+    }
+    return out;
+  };
+  return `ESCUDO-${pick(4)}-${pick(4)}`;
+}
+
+function createOrGetLicenseForPayment(db, opts = {}) {
+  db.licenses = db.licenses || {};
+  const paymentId = opts.paymentId ? String(opts.paymentId).trim() : '';
+  if (paymentId) {
+    const existing = Object.values(db.licenses).find((l) => l && l.paymentId === paymentId);
+    if (existing) return existing;
+  }
+
+  let code = generateLicenseCode();
+  while (db.licenses[code]) {
+    code = generateLicenseCode();
+  }
+
+  const maxDevices = Math.max(1, Math.min(10, Number(opts.maxDevices) || 2));
+  const license = {
+    code,
+    paymentId: paymentId || `manual-${crypto.randomUUID()}`,
+    provider: String(opts.provider || 'manual'),
+    buyerName: String(opts.buyerName || '').trim().slice(0, 80),
+    email: String(opts.email || '').trim().toLowerCase().slice(0, 120),
+    amountBRL: Number(opts.amountBRL !== undefined ? opts.amountBRL : (Number(process.env.PRODUCT_PRICE_BRL) || 69.90)),
+    status: 'active',
+    maxDevices,
+    devices: [],
+    notes: String(opts.notes || '').trim().slice(0, 200),
+    createdAt: new Date().toISOString()
+  };
+  db.licenses[code] = license;
+  return license;
+}
+
+function isLocalHostname(hostHeader) {
+  const host = String(hostHeader || '').split(',')[0].trim().split(':')[0].toLowerCase();
+  return host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+}
+
+function isAdminAuthorized(req) {
+  const secret = process.env.ADMIN_SECRET ? String(process.env.ADMIN_SECRET) : '';
+  if (!secret) {
+    return isLocalHostname(req.headers['x-forwarded-host'] || req.headers.host);
+  }
+  const provided = String(req.headers['x-admin-secret'] || '');
+  const a = Buffer.from(provided, 'utf8');
+  const b = Buffer.from(secret, 'utf8');
+  return a.length === b.length && a.length > 0 && crypto.timingSafeEqual(a, b);
+}
+
+function getPublicBaseUrl(req) {
+  if (process.env.PUBLIC_BASE_URL) {
+    return String(process.env.PUBLIC_BASE_URL).trim().replace(/\/+$/, '');
+  }
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'localhost:3845').split(',')[0].trim();
+  const fwdProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+  const proto = fwdProto || (isLocalHostname(host) && !process.env.RENDER ? 'http' : 'https');
+  return `${proto}://${host}`;
+}
+
+function buildDownloadLinks(baseUrl, code, profileId = 'default') {
+  const cleanBase = String(baseUrl || '').replace(/\/+$/, '');
+  const normalizedCode = normalizeLicenseCode(code || '');
+  const customerProfile = normalizedCode
+    ? sanitizeProfileId(`lic-${normalizedCode.toLowerCase()}`)
+    : sanitizeProfileId(profileId || 'default');
+  const encKey = encodeURIComponent(normalizedCode || '');
+  const encProf = encodeURIComponent(customerProfile);
+  return {
+    pc: `${cleanBase}/api/download/EscudoLivre-Instalador-PC.exe?key=${encKey}`,
+    android: `${cleanBase}/api/download/EscudoLivre-Android.apk?key=${encKey}`,
+    ios: `${cleanBase}/api/ios-profile.mobileconfig?profile=${encProf}&key=${encKey}`,
+    customerProfile,
+    appSetupUrl: `${cleanBase}/app?profile=${encProf}`
+  };
+}
+
+function activateLicenseOnDevice(db, codeRaw, deviceIdRaw, platformRaw) {
+  const code = normalizeLicenseCode(codeRaw);
+  const license = db.licenses && db.licenses[code];
+  if (!license) {
+    return { ok: false, statusCode: 404, error: 'Chave de ativação não encontrada. Verifique o código digitado.' };
+  }
+  if (license.status !== 'active') {
+    return { ok: false, statusCode: 403, error: 'Esta chave de ativação foi revogada.' };
+  }
+
+  const deviceId = String(deviceIdRaw || 'default-device').trim().slice(0, 80) || 'default-device';
+  const platform = String(platformRaw || 'desconhecido').trim().slice(0, 30);
+  const already = (license.devices || []).find((d) => d.deviceId === deviceId);
+  if (!already) {
+    if ((license.devices || []).length >= (license.maxDevices || 2)) {
+      return {
+        ok: false,
+        statusCode: 403,
+        error: `Esta chave já atingiu o limite de ${license.maxDevices || 2} aparelhos (1 PC + 1 Celular).`
+      };
+    }
+    license.devices.push({
+      deviceId,
+      platform,
+      activatedAt: new Date().toISOString()
+    });
+  }
+  return { ok: true, statusCode: 200, license };
+}
+
+let _cachedMachineDeviceId = null;
+
+function getLocalMachineDeviceId() {
+  if (_cachedMachineDeviceId) return _cachedMachineDeviceId;
+  let machineRaw = '';
+  if (process.platform === 'win32') {
+    try {
+      const out = execFileSync(
+        'reg',
+        ['query', 'HKLM\\SOFTWARE\\Microsoft\\Cryptography', '/v', 'MachineGuid'],
+        { encoding: 'utf8', timeout: 1500, windowsHide: true }
+      );
+      const match = /MachineGuid\s+REG_SZ\s+([A-Za-z0-9-]+)/i.exec(out);
+      if (match && match[1]) machineRaw = match[1].trim();
+    } catch (_err) {}
+  }
+  const seed = `${machineRaw}|${os.hostname()}|${os.platform()}|${os.homedir()}`;
+  const digest = crypto.createHash('sha256').update(`escudo-dm-pc:${seed}`, 'utf8').digest('hex').slice(0, 24);
+  _cachedMachineDeviceId = `pc-${digest}`;
+  return _cachedMachineDeviceId;
+}
+
+function buildWhatsappReactivationUrl(deviceId) {
+  const shortId = String(deviceId || 'APP').slice(-8).toUpperCase();
+  const text = `Olá ${DEVELOPER_NAME}! Preciso de ajuda com minha chave de ativação do Escudo Livre. ID do aparelho: ${shortId}`;
+  return `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent(text)}`;
+}
+
+function signTrialReceipt(deviceId, status, expiresAtMs, licenseCode = '') {
+  const payload = `${deviceId}|${status}|${expiresAtMs || 0}|${licenseCode || ''}`;
+  return crypto.createHmac('sha256', LICENSE_HMAC_SECRET).update(payload, 'utf8').digest('hex');
+}
+
+function computeLocalIntegrityMac(db) {
+  const trialEntries = Object.entries(db.trials || {})
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([id, t]) => `${id}:${t && t.firstSeenMs ? t.firstSeenMs : 0}:${t && t.expiresAtMs ? t.expiresAtMs : 0}:${t && t.tampered ? 1 : 0}`)
+    .join(';');
+  const payload = `${db.localClockHighWaterMs || 0}|${trialEntries}`;
+  return crypto.createHmac('sha256', LICENSE_HMAC_SECRET).update(payload, 'utf8').digest('hex');
+}
+
+function updateLocalClockIntegrity(db) {
+  const now = Date.now();
+  db.localClockHighWaterMs = Math.max(Number(db.localClockHighWaterMs) || 0, now);
+  db.localIntegrityMac = computeLocalIntegrityMac(db);
+}
+
+function findActiveLicenseForDevice(db, deviceId, preferredCode = '') {
+  const licenses = db.licenses || {};
+  const prefNorm = normalizeLicenseCode(preferredCode);
+  if (prefNorm && licenses[prefNorm] && licenses[prefNorm].status === 'active') {
+    const lic = licenses[prefNorm];
+    if (!deviceId || (lic.devices || []).some((d) => d.deviceId === deviceId)) {
+      return lic;
+    }
+  }
+  for (const lic of Object.values(licenses)) {
+    if (!lic || lic.status !== 'active') continue;
+    if ((lic.devices || []).some((d) => d.deviceId === deviceId)) {
+      return lic;
+    }
+  }
+  return null;
+}
+
+function findRevokedLicenseForDevice(db, deviceId, preferredCode = '') {
+  const licenses = db.licenses || {};
+  const prefNorm = normalizeLicenseCode(preferredCode);
+  if (prefNorm && licenses[prefNorm] && licenses[prefNorm].status !== 'active') {
+    return licenses[prefNorm];
+  }
+  if (deviceId) {
+    for (const lic of Object.values(licenses)) {
+      if (!lic || lic.status === 'active') continue;
+      if ((lic.devices || []).some((d) => d.deviceId === deviceId)) {
+        return lic;
+      }
+    }
+  }
+  return null;
+}
+
+function evaluateTrialForDevice(db, deviceIdRaw, platformRaw = 'app', opts = {}) {
+  db.trials = db.trials || {};
+  const deviceId = String(deviceIdRaw || '').trim().slice(0, 80) || getLocalMachineDeviceId();
+  const shortDeviceId = deviceId.slice(-8).toUpperCase();
+  const platform = String(platformRaw || 'app').trim().slice(0, 30);
+  const now = Date.now();
+  const whatsappUrl = buildWhatsappReactivationUrl(deviceId);
+
+  const activeLic = findActiveLicenseForDevice(db, deviceId, opts.licenseCode || '');
+  if (activeLic) {
+    let dbChanged = false;
+    const prevCheck = activeLic.lastCheckAt ? Date.parse(activeLic.lastCheckAt) : 0;
+    if (!prevCheck || now - prevCheck > 60 * 1000) {
+      activeLic.lastCheckAt = new Date(now).toISOString();
+      dbChanged = true;
+    }
+    return {
+      allowed: true,
+      status: 'licensed',
+      revoked: false,
+      licenseCode: activeLic.code,
+      buyerName: activeLic.buyerName || '',
+      daysLeft: null,
+      hoursLeft: null,
+      remainingMs: null,
+      expiresAt: null,
+      expiresAtMs: null,
+      serverTimeMs: now,
+      deviceId,
+      shortDeviceId,
+      whatsappUrl,
+      developer: DEVELOPER_NAME,
+      message: null,
+      receiptSig: signTrialReceipt(deviceId, 'licensed', 0, activeLic.code),
+      dbChanged
+    };
+  }
+
+  const revokedLic = findRevokedLicenseForDevice(db, deviceId, opts.licenseCode || '');
+  if (revokedLic) {
+    const reason = revokedLic.revokedReason || 'Chave pausada no painel administrativo (reembolso Cakto).';
+    return {
+      allowed: false,
+      status: 'revoked',
+      revoked: true,
+      licenseCode: revokedLic.code,
+      buyerName: revokedLic.buyerName || '',
+      revokedReason: reason,
+      daysLeft: 0,
+      hoursLeft: 0,
+      remainingMs: 0,
+      expiresAt: null,
+      expiresAtMs: 0,
+      serverTimeMs: now,
+      deviceId,
+      shortDeviceId,
+      whatsappUrl,
+      developer: DEVELOPER_NAME,
+      message: `Acesso pausado: ${reason} Fale com ${DEVELOPER_NAME} no WhatsApp para regularizar.`,
+      receiptSig: signTrialReceipt(deviceId, 'revoked', 0, revokedLic.code),
+      dbChanged: false
+    };
+  }
+
+  // Modo comercial Cakto (padrão): garantia de 7 dias fica no checkout da Cakto,
+  // e o software exige uma chave ESCUDO-XXXX-XXXX ativa para liberar a proteção.
+  if (process.env.ALLOW_FREE_TRIAL !== 'true') {
+    return {
+      allowed: false,
+      status: 'activation_required',
+      revoked: false,
+      licenseCode: '',
+      daysLeft: 0,
+      hoursLeft: 0,
+      remainingMs: 0,
+      expiresAt: null,
+      expiresAtMs: 0,
+      serverTimeMs: now,
+      deviceId,
+      shortDeviceId,
+      whatsappUrl,
+      developer: DEVELOPER_NAME,
+      message: 'Insira a chave ESCUDO-XXXX-XXXX entregue após a compra na Cakto para liberar a proteção.',
+      receiptSig: signTrialReceipt(deviceId, 'activation_required', 0, ''),
+      dbChanged: false
+    };
+  }
+
+  let dbChanged = false;
+
+  if (opts.checkLocalTamper) {
+    const prevHigh = Number(db.localClockHighWaterMs) || 0;
+    const savedMac = String(db.localIntegrityMac || '');
+    const clockRolledBack = prevHigh > 0 && now < prevHigh - CLOCK_ROLLBACK_TOLERANCE_MS;
+    const macTampered = savedMac && savedMac !== computeLocalIntegrityMac(db);
+    if (clockRolledBack || macTampered || (db.trials[deviceId] && db.trials[deviceId].tampered)) {
+      if (db.trials[deviceId] && !db.trials[deviceId].tampered) {
+        db.trials[deviceId].tampered = true;
+        dbChanged = true;
+      }
+      return {
+        allowed: false,
+        status: 'tampered',
+        daysLeft: 0,
+        hoursLeft: 0,
+        remainingMs: 0,
+        expiresAt: db.trials[deviceId] ? db.trials[deviceId].expiresAt : null,
+        expiresAtMs: db.trials[deviceId] ? db.trials[deviceId].expiresAtMs : 0,
+        serverTimeMs: now,
+        deviceId,
+        shortDeviceId,
+        whatsappUrl,
+        developer: DEVELOPER_NAME,
+        message: 'Alteração de data/relógio ou arquivo detectada. Insira uma chave de reativação válida com A cartada Final das BETS.',
+        receiptSig: signTrialReceipt(deviceId, 'tampered', 0, ''),
+        dbChanged
+      };
+    }
+  }
+
+  let entry = db.trials[deviceId];
+  if (!entry) {
+    const expiresAtMs = now + TRIAL_DURATION_MS;
+    entry = {
+      deviceId,
+      platform,
+      firstSeenMs: now,
+      firstSeenAt: new Date(now).toISOString(),
+      expiresAtMs,
+      expiresAt: new Date(expiresAtMs).toISOString(),
+      lastSeenMs: now,
+      tampered: false
+    };
+    db.trials[deviceId] = entry;
+    dbChanged = true;
+  } else {
+    if (now - (Number(entry.lastSeenMs) || 0) > 60 * 1000) {
+      entry.lastSeenMs = Math.max(Number(entry.lastSeenMs) || 0, now);
+      dbChanged = true;
+    }
+  }
+
+  if (entry.tampered) {
+    return {
+      allowed: false,
+      status: 'tampered',
+      daysLeft: 0,
+      hoursLeft: 0,
+      remainingMs: 0,
+      expiresAt: entry.expiresAt,
+      expiresAtMs: entry.expiresAtMs,
+      serverTimeMs: now,
+      deviceId,
+      shortDeviceId,
+      whatsappUrl,
+      developer: DEVELOPER_NAME,
+      message: 'Alteração de data/relógio detectada. Insira uma chave de reativação válida com A cartada Final das BETS.',
+      receiptSig: signTrialReceipt(deviceId, 'tampered', 0, ''),
+      dbChanged
+    };
+  }
+
+  const remainingMs = Math.max(0, Number(entry.expiresAtMs) - now);
+  const allowed = remainingMs > 0;
+  const status = allowed ? 'trial' : 'expired';
+  const daysLeft = allowed ? Math.ceil(remainingMs / (24 * 60 * 60 * 1000)) : 0;
+  const hoursLeft = allowed ? Math.ceil(remainingMs / (60 * 60 * 1000)) : 0;
+
+  if (dbChanged || opts.checkLocalTamper) {
+    updateLocalClockIntegrity(db);
+    dbChanged = true;
+  }
+
+  return {
+    allowed,
+    status,
+    daysLeft,
+    hoursLeft,
+    remainingMs,
+    firstSeenAt: entry.firstSeenAt,
+    expiresAt: entry.expiresAt,
+    expiresAtMs: entry.expiresAtMs,
+    serverTimeMs: now,
+    deviceId,
+    shortDeviceId,
+    whatsappUrl,
+    developer: DEVELOPER_NAME,
+    message: allowed
+      ? null
+      : 'Seu período de 7 dias grátis terminou. Adquira sua Licença Vitalícia por R$ 69,90 (pagamento único vitalício) com A cartada Final das BETS no WhatsApp.',
+    receiptSig: signTrialReceipt(deviceId, status, entry.expiresAtMs, ''),
+    dbChanged
+  };
+}
+
 function sendJson(res, statusCode, payload) {
   const body = JSON.stringify(payload);
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Escudo-Profile'
+    'Access-Control-Allow-Headers': 'Content-Type, X-Escudo-Profile, X-Admin-Secret'
   });
   res.end(body);
 }
@@ -645,8 +1084,85 @@ function createServer(options = {}) {
   const waAuthDir = options.waAuthDir || path.join(path.dirname(dataPath), 'wa-auth');
   const waBridge = options.waBridge || createWhatsAppBridge({ authDir: waAuthDir });
   const dohForwarder = options.dohForwarder || forwardDohUpstream;
+  const mpFetch = options.mpFetch || ((...args) => fetch(...args));
+  const remoteLicenseServer =
+    options.remoteLicenseServer !== undefined
+      ? String(options.remoteLicenseServer || '').replace(/\/+$/, '')
+      : DEFAULT_REMOTE_LICENSE_SERVER;
+  const remoteFetch = options.remoteFetch || mpFetch;
+  const remoteSyncCache = new Map(); // key: deviceId -> lastSyncMs
   const dohCache = new Map(); // key: "domain:qtype" -> { buf, expiresAt }
   const dohBlockDedup = new Map(); // key: "profileId:domain" -> timestamp
+
+  function shouldSyncLicenseRemotely(req) {
+    if (!remoteLicenseServer) return false;
+    if (options.remoteLicenseServer) return true;
+    const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+    // Em PC instalado do cliente, o servidor roda localmente na porta 3845
+    return rawHost === 'localhost:3845' || rawHost === '127.0.0.1:3845';
+  }
+
+  async function syncLocalPcLicenseWithRemote(req, deviceId, platform, preferredCode, force = false) {
+    if (!shouldSyncLicenseRemotely(req)) return false;
+    const code = normalizeLicenseCode(preferredCode || '');
+    const existing = findActiveLicenseForDevice(db, deviceId, code) || findRevokedLicenseForDevice(db, deviceId, code);
+    const checkCode = code || (existing && existing.code) || '';
+    if (!checkCode) return false;
+
+    const nowMs = Date.now();
+    const lastSync = remoteSyncCache.get(deviceId) || 0;
+    if (!force && nowMs - lastSync < 60 * 1000) return false;
+    remoteSyncCache.set(deviceId, nowMs);
+
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      const r = await remoteFetch(`${remoteLicenseServer}/api/trial/check`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ deviceId, platform: platform || 'windows', licenseCode: checkCode }),
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (!r || !r.ok) return false;
+      const remoteData = await r.json().catch(() => null);
+      if (!remoteData) return false;
+
+      db.licenses = db.licenses || {};
+      const lic = db.licenses[checkCode];
+      if (remoteData.status === 'revoked' || remoteData.revoked === true) {
+        if (lic) {
+          lic.status = 'revoked';
+          lic.revokedAt = new Date().toISOString();
+          lic.revokedReason = remoteData.revokedReason || 'Chave pausada no painel ADM (reembolso Cakto)';
+        } else {
+          db.licenses[checkCode] = {
+            code: checkCode,
+            status: 'revoked',
+            provider: 'cakto',
+            buyerName: remoteData.buyerName || '',
+            revokedAt: new Date().toISOString(),
+            revokedReason: remoteData.revokedReason || 'Chave pausada no painel ADM (reembolso Cakto)',
+            devices: [{ deviceId, platform: platform || 'windows', activatedAt: new Date().toISOString() }]
+          };
+        }
+        saveDb(dataPath, db);
+        return true;
+      }
+      if (remoteData.status === 'licensed' && remoteData.allowed === true) {
+        if (lic && lic.status !== 'active') {
+          lic.status = 'active';
+          lic.revokedAt = null;
+          lic.revokedReason = '';
+          saveDb(dataPath, db);
+          return true;
+        }
+      }
+    } catch (_err) {
+      // Sem internet momentaneamente: mantem ultimo estado validado em cache local
+    }
+    return false;
+  }
 
   // Reconecta automaticamente o WhatsApp no boot se o QR Code ja foi escaneado anteriormente
   if (options.autoStartWhatsapp !== false && waBridge.hasSavedSession()) {
@@ -656,6 +1172,63 @@ function createServer(options = {}) {
   const dispatchAlert = (prof, ev, msg) => dispatchGuardianAlert(prof, ev, msg, { waBridge });
   const clientState = (prof) => sanitizeStateForClient(db, prof, waBridge);
 
+  const heartbeatOfflineThresholdMs =
+    Number(options.heartbeatOfflineThresholdMs) > 0
+      ? Number(options.heartbeatOfflineThresholdMs)
+      : HEARTBEAT_OFFLINE_THRESHOLD_MS;
+  const heartbeatCheckIntervalMs =
+    Number(options.heartbeatCheckIntervalMs) > 0
+      ? Number(options.heartbeatCheckIntervalMs)
+      : HEARTBEAT_CHECK_INTERVAL_MS;
+
+  async function checkOfflineHeartbeats() {
+    let dirty = false;
+    const nowMs = Date.now();
+    for (const prof of Object.values(db.profiles || {})) {
+      if (!prof || !prof.setupCompleted || !prof.protectionActive || prof.shieldMode !== 'guardian') continue;
+      if (!prof.deviceHeartbeats || typeof prof.deviceHeartbeats !== 'object') continue;
+      for (const [platform, info] of Object.entries(prof.deviceHeartbeats)) {
+        if (
+          info &&
+          info.armed &&
+          info.lastSeenAt &&
+          !info.offlineAlertSent &&
+          nowMs - Number(info.lastSeenAt) >= heartbeatOfflineThresholdMs
+        ) {
+          info.offlineAlertSent = true;
+          info.lastOfflineAlertAt = nowMs;
+          const entry = {
+            id: crypto.randomUUID(),
+            domain: 'protecao-offline',
+            source: `${platform}-heartbeat-watchdog`,
+            score: 100,
+            timestamp: new Date().toISOString()
+          };
+          prof.blockedAttempts = prof.blockedAttempts || [];
+          prof.blockedAttempts.unshift(entry);
+          prof.blockedAttempts = prof.blockedAttempts.slice(0, 500);
+
+          const platformLabel =
+            platform === 'android' ? 'celular Android' : platform === 'windows' ? 'PC Windows' : platform;
+          const mins = Math.max(1, Math.round((nowMs - Number(info.lastSeenAt)) / 60000));
+          const msg = `🚨 ALERTA URGENTE: ${formatWhoLabel(prof)} parou de enviar sinal de vida no ${platformLabel} há ${mins} min (o Escudo Livre pode ter sido desinstalado, fechado à força ou perdido a conexão).`;
+          await dispatchAlert(prof, 'tamper_attempt', msg);
+          dirty = true;
+        }
+      }
+    }
+    if (dirty) {
+      saveDb(dataPath, db);
+    }
+  }
+
+  const heartbeatTimer = setInterval(() => {
+    checkOfflineHeartbeats().catch(() => {});
+  }, heartbeatCheckIntervalMs);
+  if (typeof heartbeatTimer.unref === 'function') {
+    heartbeatTimer.unref();
+  }
+
   const server = http.createServer(async (req, res) => {
     const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const pathname = parsedUrl.pathname;
@@ -664,13 +1237,14 @@ function createServer(options = {}) {
       res.writeHead(204, {
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, X-Escudo-Profile'
+        'Access-Control-Allow-Headers': 'Content-Type, X-Escudo-Profile, X-Admin-Secret'
       });
       res.end();
       return;
     }
 
     const rawProfileId = req.headers['x-escudo-profile'] || parsedUrl.searchParams.get('profile') || 'default';
+    const isNewProfile = !db.profiles[sanitizeProfileId(rawProfileId)];
     let profile = getOrCreateProfile(db, rawProfileId);
 
     // Se a chamada veio de servico local do PC ou app Android sem perfil especifico
@@ -678,7 +1252,7 @@ function createServer(options = {}) {
     if (
       rawProfileId === 'default' &&
       !profile.guardianPhone &&
-      (pathname === '/api/blocked-attempt' || pathname === '/api/analyze-screen' || pathname === '/api/panic-alert')
+      (pathname === '/api/blocked-attempt' || pathname === '/api/analyze-screen' || pathname === '/api/panic-alert' || pathname === '/api/tamper-alert' || pathname === '/api/heartbeat')
     ) {
       const configuredProfile = Object.values(db.profiles || {}).find((p) => p && p.guardianPhone);
       if (configuredProfile) {
@@ -725,7 +1299,17 @@ function createServer(options = {}) {
           domain.endsWith('.' + reqHostOnly) ||
           DOH_ALWAYS_SAFE_SUFFIXES.some((s) => domain === s || domain.endsWith('.' + s));
 
-        if (domain && !isSelfOrCore && dohProfile.protectionActive) {
+        let dohLicenseRevoked = false;
+        const licenseMatch = /^lic-([a-z0-9-]+)$/i.exec(dohProfile.profileId || '');
+        if (licenseMatch) {
+          const licCode = normalizeLicenseCode(licenseMatch[1]);
+          const lic = licCode && db.licenses ? db.licenses[licCode] : null;
+          if (lic && lic.status !== 'active') {
+            dohLicenseRevoked = true;
+          }
+        }
+
+        if (domain && !isSelfOrCore && dohProfile.protectionActive && !dohLicenseRevoked) {
           const megaSet = getMegaSetWithReports(db, dohProfile);
           const allowSet = blocklistLoader.getAllowlistSet();
           const threshold = getEffectiveThreshold(dohProfile);
@@ -811,6 +1395,24 @@ function createServer(options = {}) {
         return;
       }
 
+      // --- Download direto dos arquivos TXT de instrucao (/api/guia/pc|android|iphone|geral|atualizar) ---
+      if (pathname.startsWith('/api/guia/') && req.method === 'GET') {
+        const slug = pathname.slice('/api/guia/'.length).replace(/[^a-z0-9_-]/gi, '').toLowerCase();
+        const guide = INSTALL_GUIDES[slug];
+        if (!guide) {
+          return sendJson(res, 404, { error: 'Guia não encontrado.' });
+        }
+        const buf = Buffer.from(guide.content, 'utf8');
+        res.writeHead(200, {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Content-Disposition': `attachment; filename="${guide.filename}"`,
+          'Content-Length': buf.length,
+          'Cache-Control': 'no-store'
+        });
+        res.end(buf);
+        return;
+      }
+
       // --- Perfil Nativo Apple iOS (.mobileconfig) para iPhone / iPad ---
       if (pathname === '/api/ios-profile.mobileconfig' && req.method === 'GET') {
         const forwardedHost = String(req.headers['x-forwarded-host'] || req.headers.host || 'localhost:3845').split(',')[0].trim();
@@ -819,8 +1421,8 @@ function createServer(options = {}) {
           profileId: profile.profileId
         });
         res.writeHead(200, {
-          'Content-Type': 'application/x-apple-aspen-config; charset=utf-8',
-          'Content-Disposition': 'attachment; filename="escudo-livre-iphone.mobileconfig"',
+          'Content-Type': 'application/x-apple-aspen-config',
+          'Content-Disposition': 'inline; filename="escudo-livre-iphone.mobileconfig"',
           'Cache-Control': 'no-store'
         });
         res.end(xml);
@@ -832,11 +1434,64 @@ function createServer(options = {}) {
         return sendJson(res, 200, {
           ok: true,
           service: 'escudo-livre',
-          version: '1.2.0',
+          version: APP_VERSION,
+          androidVersionCode: ANDROID_VERSION_CODE,
           profilesCount: Object.keys(db.profiles).length,
           communityReportsCount: db.communityReports.length,
           megaBlocklistCount: blocklistLoader.getMegaBlocklistSet().size,
           whatsappStatus: waBridge.getStatus().status
+        });
+      }
+
+      if (pathname === '/api/version' && req.method === 'GET') {
+        const latestVersion = String(process.env.LATEST_VERSION || APP_VERSION).trim();
+        const latestAndroidCode = Number(process.env.ANDROID_VERSION_CODE) || ANDROID_VERSION_CODE;
+        const latestPcVersion = String(process.env.LATEST_PC_VERSION || latestVersion).trim();
+        return sendJson(res, 200, {
+          ok: true,
+          appVersion: APP_VERSION,
+          latestVersion,
+          androidVersionCode: latestAndroidCode,
+          pcVersion: latestPcVersion,
+          notes: String(
+            process.env.RELEASE_NOTES ||
+              'Ativação em 1 botão, bloqueio anti-DoH reforçado e atualização automática sem perder dados.'
+          ),
+          androidApkUrl: String(process.env.ANDROID_DOWNLOAD_URL || DEFAULT_ANDROID_APK_URL),
+          pcInstallerUrl: String(process.env.PC_DOWNLOAD_URL || DEFAULT_PC_INSTALLER_URL),
+          pcUpdaterUrl: String(process.env.PC_UPDATER_URL || DEFAULT_PC_UPDATER_URL)
+        });
+      }
+
+      if (pathname === '/api/system/self-update' && req.method === 'POST') {
+        const hostHeader = req.headers['x-forwarded-host'] || req.headers.host || '';
+        if (process.platform !== 'win32' || !isLocalHostname(hostHeader)) {
+          return sendJson(res, 403, { error: 'Atualização local disponível apenas no aplicativo Windows.' });
+        }
+        const updaterExe = path.join(ROOT_DIR, 'EscudoLivre-Atualizador-PC.exe');
+        if (fs.existsSync(updaterExe)) {
+          try {
+            const child = spawn(updaterExe, ['--auto'], {
+              cwd: ROOT_DIR,
+              detached: true,
+              stdio: 'ignore',
+              windowsHide: false
+            });
+            child.unref();
+            return sendJson(res, 200, {
+              ok: true,
+              mode: 'local-updater',
+              message: 'Atualizador iniciado! Aceite a janela do Windows para atualizar mantendo seu PIN e configurações.'
+            });
+          } catch (err) {
+            return sendJson(res, 500, { error: `Falha ao abrir atualizador: ${err.message}` });
+          }
+        }
+        return sendJson(res, 200, {
+          ok: true,
+          mode: 'download-fallback',
+          downloadUrl: String(process.env.PC_UPDATER_URL || DEFAULT_PC_UPDATER_URL),
+          message: 'Baixe e abra o Atualizador PC para atualizar mantendo tudo.'
         });
       }
 
@@ -855,8 +1510,26 @@ function createServer(options = {}) {
       }
 
       if (pathname === '/api/state' && req.method === 'GET') {
-        saveDb(dataPath, db);
-        return sendJson(res, 200, clientState(profile));
+        const isLocalHost = isLocalHostname(req.headers['x-forwarded-host'] || req.headers.host);
+        const queryDeviceId = parsedUrl.searchParams.get('deviceId') || '';
+        const effectiveDeviceId = queryDeviceId
+          ? String(queryDeviceId).trim().slice(0, 80)
+          : isLocalHost
+            ? getLocalMachineDeviceId()
+            : profile.profileId;
+        await syncLocalPcLicenseWithRemote(req, effectiveDeviceId, isLocalHost ? 'windows' : 'web', profile.licenseCode, false);
+        const trial = evaluateTrialForDevice(
+          db,
+          effectiveDeviceId,
+          isLocalHost ? 'windows' : 'web',
+          { licenseCode: profile.licenseCode, checkLocalTamper: isLocalHost }
+        );
+        if (isNewProfile || trial.dbChanged) saveDb(dataPath, db);
+        const statePayload = clientState(profile);
+        statePayload.developer = DEVELOPER_NAME;
+        statePayload.whatsappReactivationUrl = trial.whatsappUrl;
+        statePayload.trial = trial;
+        return sendJson(res, 200, statePayload);
       }
 
       if (pathname === '/api/blocklist' && req.method === 'GET') {
@@ -910,6 +1583,20 @@ function createServer(options = {}) {
 
       if (pathname === '/api/analyze-screen' && req.method === 'POST') {
         const body = await readJsonBody(req);
+
+        if (body.licenseCode || process.env.REQUIRE_LICENSE === 'true') {
+          if (!body.licenseCode) {
+            return sendJson(res, 402, {
+              error: 'Informe sua Chave de Ativação (ESCUDO-XXXX-XXXX) para ativar a proteção.',
+              code: 'LICENSE_REQUIRED'
+            });
+          }
+          const act = activateLicenseOnDevice(db, body.licenseCode, profile.profileId, body.platform || 'app');
+          if (!act.ok) {
+            return sendJson(res, act.statusCode, { error: act.error });
+          }
+          profile.licenseCode = act.license.code;
+        }
         const proc = String(body.processName || '').trim().toLowerCase().replace(/\.exe$/, '');
         const windowTitle = String(body.windowTitle || '').trim();
         const browserUrl = String(body.browserUrl || '').trim();
@@ -1035,6 +1722,20 @@ function createServer(options = {}) {
 
       if (pathname === '/api/analyze' && req.method === 'POST') {
         const body = await readJsonBody(req);
+
+        if (body.licenseCode || process.env.REQUIRE_LICENSE === 'true') {
+          if (!body.licenseCode) {
+            return sendJson(res, 402, {
+              error: 'Informe sua Chave de Ativação (ESCUDO-XXXX-XXXX) para ativar a proteção.',
+              code: 'LICENSE_REQUIRED'
+            });
+          }
+          const act = activateLicenseOnDevice(db, body.licenseCode, profile.profileId, body.platform || 'app');
+          if (!act.ok) {
+            return sendJson(res, act.statusCode, { error: act.error });
+          }
+          profile.licenseCode = act.license.code;
+        }
         const threshold = typeof body.threshold === 'number' ? body.threshold : getEffectiveThreshold(profile);
         const result = detector.analyzeTarget({
           url: body.url || body.domain || '',
@@ -1059,6 +1760,20 @@ function createServer(options = {}) {
         }
         const body = await readJsonBody(req);
 
+        if (body.licenseCode || process.env.REQUIRE_LICENSE === 'true') {
+          if (!body.licenseCode) {
+            return sendJson(res, 402, {
+              error: 'Informe sua Chave de Ativação (ESCUDO-XXXX-XXXX) para ativar a proteção.',
+              code: 'LICENSE_REQUIRED'
+            });
+          }
+          const act = activateLicenseOnDevice(db, body.licenseCode, profile.profileId, body.platform || 'app');
+          if (!act.ok) {
+            return sendJson(res, act.statusCode, { error: act.error });
+          }
+          profile.licenseCode = act.license.code;
+        }
+
         if (typeof body.userName === 'string') {
           profile.userName = body.userName.trim().slice(0, 60);
         }
@@ -1079,6 +1794,9 @@ function createServer(options = {}) {
         }
         if (typeof body.guardianName === 'string') {
           profile.guardianName = body.guardianName.trim().slice(0, 80);
+        }
+        if (typeof body.personalReason === 'string' && body.personalReason.trim()) {
+          profile.personalReason = body.personalReason.trim().slice(0, 300);
         }
         if (typeof body.userName === 'string') {
           profile.userName = body.userName.trim().slice(0, 60);
@@ -1123,6 +1841,11 @@ function createServer(options = {}) {
         profile.setupCompleted = true;
 
         saveDb(dataPath, db);
+        if (process.platform === 'win32' && !options.skipWindowsSync && profile.guardianPinWindowsHash) {
+          try {
+            execFile('schtasks.exe', ['/run', '/tn', 'EscudoLivreWatchdog'], { windowsHide: true, timeout: 5000 }, () => {});
+          } catch (_e) {}
+        }
         return sendJson(res, 200, {
           ok: true,
           message: 'Escudo ativado! A partir de agora a proteção assume o controle automaticamente.',
@@ -1132,6 +1855,20 @@ function createServer(options = {}) {
 
       if (pathname === '/api/profile' && req.method === 'POST') {
         const body = await readJsonBody(req);
+
+        if (body.licenseCode || process.env.REQUIRE_LICENSE === 'true') {
+          if (!body.licenseCode) {
+            return sendJson(res, 402, {
+              error: 'Informe sua Chave de Ativação (ESCUDO-XXXX-XXXX) para ativar a proteção.',
+              code: 'LICENSE_REQUIRED'
+            });
+          }
+          const act = activateLicenseOnDevice(db, body.licenseCode, profile.profileId, body.platform || 'app');
+          if (!act.ok) {
+            return sendJson(res, act.statusCode, { error: act.error });
+          }
+          profile.licenseCode = act.license.code;
+        }
         const weakeningProtection = body.protectionActive === false && profile.protectionActive === true;
 
         if (weakeningProtection) {
@@ -1170,6 +1907,20 @@ function createServer(options = {}) {
 
       if (pathname === '/api/schedule' && req.method === 'POST') {
         const body = await readJsonBody(req);
+
+        if (body.licenseCode || process.env.REQUIRE_LICENSE === 'true') {
+          if (!body.licenseCode) {
+            return sendJson(res, 402, {
+              error: 'Informe sua Chave de Ativação (ESCUDO-XXXX-XXXX) para ativar a proteção.',
+              code: 'LICENSE_REQUIRED'
+            });
+          }
+          const act = activateLicenseOnDevice(db, body.licenseCode, profile.profileId, body.platform || 'app');
+          if (!act.ok) {
+            return sendJson(res, act.statusCode, { error: act.error });
+          }
+          profile.licenseCode = act.license.code;
+        }
         const disabling = body.enabled === false && profile.highRiskSchedule.enabled === true;
         if (disabling) {
           const auth = isUnlockAuthorized(profile, body.guardianPin);
@@ -1207,6 +1958,20 @@ function createServer(options = {}) {
 
       if (pathname === '/api/guardian/setup' && req.method === 'POST') {
         const body = await readJsonBody(req);
+
+        if (body.licenseCode || process.env.REQUIRE_LICENSE === 'true') {
+          if (!body.licenseCode) {
+            return sendJson(res, 402, {
+              error: 'Informe sua Chave de Ativação (ESCUDO-XXXX-XXXX) para ativar a proteção.',
+              code: 'LICENSE_REQUIRED'
+            });
+          }
+          const act = activateLicenseOnDevice(db, body.licenseCode, profile.profileId, body.platform || 'app');
+          if (!act.ok) {
+            return sendJson(res, act.statusCode, { error: act.error });
+          }
+          profile.licenseCode = act.license.code;
+        }
         const newMode = body.shieldMode || profile.shieldMode;
         const modeRank = { normal: 0, cooldown: 1, guardian: 2 };
         const isWeakening = (modeRank[newMode] ?? 0) < (modeRank[profile.shieldMode] ?? 0);
@@ -1223,6 +1988,9 @@ function createServer(options = {}) {
         }
         if (typeof body.guardianName === 'string') {
           profile.guardianName = body.guardianName.trim().slice(0, 80);
+        }
+        if (typeof body.personalReason === 'string' && body.personalReason.trim()) {
+          profile.personalReason = body.personalReason.trim().slice(0, 300);
         }
         if (typeof body.userName === 'string') {
           profile.userName = body.userName.trim().slice(0, 60);
@@ -1288,7 +2056,15 @@ function createServer(options = {}) {
 
         profile.pendingUnlockAt = null;
         profile.unlockedUntil = null;
+        if (profile.guardianPinHash || profile.guardianPhone) {
+          profile.setupCompleted = true;
+        }
         saveDb(dataPath, db);
+        if (process.platform === 'win32' && !options.skipWindowsSync && profile.guardianPinWindowsHash) {
+          try {
+            execFile('schtasks.exe', ['/run', '/tn', 'EscudoLivreWatchdog'], { windowsHide: true, timeout: 5000 }, () => {});
+          } catch (_e) {}
+        }
         return sendJson(res, 200, { ok: true, state: clientState(profile) });
       }
 
@@ -1326,6 +2102,20 @@ function createServer(options = {}) {
 
       if (pathname === '/api/unlock/request' && req.method === 'POST') {
         const body = await readJsonBody(req);
+
+        if (body.licenseCode || process.env.REQUIRE_LICENSE === 'true') {
+          if (!body.licenseCode) {
+            return sendJson(res, 402, {
+              error: 'Informe sua Chave de Ativação (ESCUDO-XXXX-XXXX) para ativar a proteção.',
+              code: 'LICENSE_REQUIRED'
+            });
+          }
+          const act = activateLicenseOnDevice(db, body.licenseCode, profile.profileId, body.platform || 'app');
+          if (!act.ok) {
+            return sendJson(res, act.statusCode, { error: act.error });
+          }
+          profile.licenseCode = act.license.code;
+        }
 
         if (profile.shieldMode === 'guardian') {
           if (!body.guardianPin || !verifyPin(body.guardianPin, profile.guardianPinHash)) {
@@ -1397,6 +2187,20 @@ function createServer(options = {}) {
 
       if (pathname === '/api/report' && req.method === 'POST') {
         const body = await readJsonBody(req);
+
+        if (body.licenseCode || process.env.REQUIRE_LICENSE === 'true') {
+          if (!body.licenseCode) {
+            return sendJson(res, 402, {
+              error: 'Informe sua Chave de Ativação (ESCUDO-XXXX-XXXX) para ativar a proteção.',
+              code: 'LICENSE_REQUIRED'
+            });
+          }
+          const act = activateLicenseOnDevice(db, body.licenseCode, profile.profileId, body.platform || 'app');
+          if (!act.ok) {
+            return sendJson(res, act.statusCode, { error: act.error });
+          }
+          profile.licenseCode = act.license.code;
+        }
         const domain = detector.normalizeDomain(body.url || body.domain || '');
         if (!domain || !domain.includes('.')) {
           return sendJson(res, 400, { error: 'Informe um domínio ou link válido (ex: tigrinho777.vip).' });
@@ -1434,6 +2238,20 @@ function createServer(options = {}) {
 
       if (pathname === '/api/blocked-attempt' && req.method === 'POST') {
         const body = await readJsonBody(req);
+
+        if (body.licenseCode || process.env.REQUIRE_LICENSE === 'true') {
+          if (!body.licenseCode) {
+            return sendJson(res, 402, {
+              error: 'Informe sua Chave de Ativação (ESCUDO-XXXX-XXXX) para ativar a proteção.',
+              code: 'LICENSE_REQUIRED'
+            });
+          }
+          const act = activateLicenseOnDevice(db, body.licenseCode, profile.profileId, body.platform || 'app');
+          if (!act.ok) {
+            return sendJson(res, act.statusCode, { error: act.error });
+          }
+          profile.licenseCode = act.license.code;
+        }
         const rawTarget = String(body.url || body.domain || '').trim();
         const domain = (rawTarget.includes('.') ? detector.normalizeDomain(rawTarget) : rawTarget.slice(0, 80)) || 'desconhecido';
         const entry = {
@@ -1445,6 +2263,37 @@ function createServer(options = {}) {
         };
         profile.blockedAttempts.unshift(entry);
         profile.blockedAttempts = profile.blockedAttempts.slice(0, 500);
+
+        const learnedDomains = [];
+        const shouldAutoLearn = body.autoBlock === true || String(body.source || '').includes('visual-sentinel');
+        if (shouldAutoLearn) {
+          const candidates = [rawTarget, ...(Array.isArray(body.domains) ? body.domains : [])];
+          for (const rawCand of candidates) {
+            const sCand = String(rawCand || '').trim();
+            if (!sCand.includes('.')) continue;
+            const norm = detector.normalizeDomain(sCand);
+            if (!norm || !norm.includes('.')) continue;
+            const allowMatch = detector.matchesDomainList(norm, builtinBlocklist.allowlistDomains || []);
+            if (allowMatch) continue;
+
+            if (!profile.customBlockedDomains.includes(norm)) {
+              profile.customBlockedDomains.unshift(norm);
+              learnedDomains.push(norm);
+            }
+
+            const alreadyReported = db.communityReports.slice(0, 100).some((r) => r.domain === norm);
+            if (!alreadyReported) {
+              db.communityReports.unshift({
+                id: crypto.randomUUID(),
+                domain: norm,
+                category: 'Auto-Bloqueio Visual',
+                notes: 'Detectado e aprendido automaticamente pelo Sentinela Visual',
+                reportedAt: new Date().toISOString()
+              });
+              db.communityReports = db.communityReports.slice(0, 1000);
+            }
+          }
+        }
 
         if (profile.guardianNotifyOnAttempt && body.source !== 'detector-web') {
           const nowMs = Date.now();
@@ -1462,11 +2311,81 @@ function createServer(options = {}) {
         }
 
         saveDb(dataPath, db);
-        return sendJson(res, 201, { ok: true, entry, total: profile.blockedAttempts.length });
+        return sendJson(res, 201, { ok: true, entry, learnedDomains, total: profile.blockedAttempts.length });
+      }
+
+      if (pathname === '/api/tamper-alert' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        const reason = String(body.reason || 'Tentativa de desinstalar ou desligar o Escudo Livre').trim().slice(0, 180);
+        const platform = String(body.platform || 'dispositivo').trim().slice(0, 40);
+        const source = String(body.source || 'anti-uninstall').trim().slice(0, 40);
+
+        const entry = {
+          id: crypto.randomUUID(),
+          domain: 'tentativa-desinstalacao',
+          source,
+          score: 100,
+          timestamp: new Date().toISOString()
+        };
+        profile.blockedAttempts.unshift(entry);
+        profile.blockedAttempts = profile.blockedAttempts.slice(0, 500);
+
+        let alerted = false;
+        const nowMs = Date.now();
+        if (nowMs - (profile.lastTamperAlertAt || 0) >= 60 * 1000) {
+          profile.lastTamperAlertAt = nowMs;
+          const msg = `🚨 ALERTA URGENTE: ${formatWhoLabel(profile)} tentou desinstalar ou desativar o Escudo Livre (${platform}). Motivo: ${reason}. A trava do PIN do Guardião bloqueou a tentativa.`;
+          await dispatchAlert(profile, 'tamper_attempt', msg);
+          alerted = true;
+        }
+
+        saveDb(dataPath, db);
+        return sendJson(res, 201, { ok: true, alerted, entry });
+      }
+
+      if (pathname === '/api/heartbeat' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        const platform =
+          String(body.platform || 'dispositivo')
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9_-]/g, '')
+            .slice(0, 32) || 'dispositivo';
+        profile.deviceHeartbeats = profile.deviceHeartbeats || {};
+        const prev = profile.deviceHeartbeats[platform];
+        profile.deviceHeartbeats[platform] = {
+          lastSeenAt: Date.now(),
+          armed: body.armed !== false,
+          vpnRunning: Boolean(body.vpnRunning),
+          visualSentinelActive: Boolean(body.visualSentinelActive),
+          version: String(body.version || '').trim().slice(0, 24),
+          offlineAlertSent: false,
+          lastOfflineAlertAt: prev ? (prev.lastOfflineAlertAt || 0) : 0
+        };
+        saveDb(dataPath, db);
+        return sendJson(res, 200, {
+          ok: true,
+          serverTime: Date.now(),
+          device: profile.deviceHeartbeats[platform]
+        });
       }
 
       if (pathname === '/api/journal' && req.method === 'POST') {
         const body = await readJsonBody(req);
+
+        if (body.licenseCode || process.env.REQUIRE_LICENSE === 'true') {
+          if (!body.licenseCode) {
+            return sendJson(res, 402, {
+              error: 'Informe sua Chave de Ativação (ESCUDO-XXXX-XXXX) para ativar a proteção.',
+              code: 'LICENSE_REQUIRED'
+            });
+          }
+          const act = activateLicenseOnDevice(db, body.licenseCode, profile.profileId, body.platform || 'app');
+          if (!act.ok) {
+            return sendJson(res, act.statusCode, { error: act.error });
+          }
+          profile.licenseCode = act.license.code;
+        }
         const entry = {
           id: crypto.randomUUID(),
           emotion: String(body.emotion || 'Ansiedade').slice(0, 50),
@@ -1482,6 +2401,525 @@ function createServer(options = {}) {
         return sendJson(res, 201, { ok: true, entry, state: clientState(profile) });
       }
 
+      // --- Loja, Checkout Mercado Pago / Kiwify, Licenças e Downloads ---
+      if (pathname === '/api/store/config' && req.method === 'GET') {
+        const priceBRL = Number(process.env.PRODUCT_PRICE_BRL) || 69.90;
+        return sendJson(res, 200, {
+          productName: 'Escudo Livre — Proteção PC + Celular (Android e iPhone)',
+          priceBRL,
+          mercadopagoConfigured: Boolean(process.env.MERCADOPAGO_ACCESS_TOKEN),
+          kiwifyConfigured: Boolean(process.env.KIWIFY_WEBHOOK_TOKEN),
+          commercialMode: process.env.COMMERCIAL_MODE === 'true'
+        });
+      }
+
+      if (pathname === '/api/checkout/mercadopago' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        const buyerName = String(body.buyerName || '').trim().slice(0, 80);
+        const buyerEmail = String(body.buyerEmail || '').trim().toLowerCase().slice(0, 120);
+        if (!buyerName || !buyerEmail || !buyerEmail.includes('@')) {
+          return sendJson(res, 400, { error: 'Informe seu nome completo e um e-mail válido.' });
+        }
+
+        const accessToken = process.env.MERCADOPAGO_ACCESS_TOKEN;
+        if (!accessToken) {
+          return sendJson(res, 503, {
+            error: 'Pagamento online ainda não configurado. Adicione MERCADOPAGO_ACCESS_TOKEN nas variáveis do servidor (Render → Environment).'
+          });
+        }
+
+        const priceBRL = Number(process.env.PRODUCT_PRICE_BRL) || 69.90;
+        const orderId = `ord-${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
+        const baseUrl = getPublicBaseUrl(req);
+
+        db.orders = db.orders || {};
+        db.orders[orderId] = {
+          orderId,
+          buyerName,
+          email: buyerEmail,
+          amountBRL: priceBRL,
+          status: 'pending',
+          licenseCode: null,
+          preferenceId: null,
+          createdAt: new Date().toISOString()
+        };
+
+        const prefPayload = {
+          items: [
+            {
+              title: 'Escudo Livre — Proteção Anti-Cassino (PC + Android + iPhone)',
+              quantity: 1,
+              currency_id: 'BRL',
+              unit_price: priceBRL
+            }
+          ],
+          payer: {
+            name: buyerName,
+            email: buyerEmail
+          },
+          external_reference: orderId,
+          notification_url: `${baseUrl}/api/webhook/mercadopago`,
+          back_urls: {
+            success: `${baseUrl}/baixar?order=${orderId}`,
+            pending: `${baseUrl}/baixar?order=${orderId}`,
+            failure: `${baseUrl}/loja?erro=pagamento`
+          },
+          auto_return: 'approved'
+        };
+
+        const mpRes = await mpFetch('https://api.mercadopago.com/checkout/preferences', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${accessToken}`
+          },
+          body: JSON.stringify(prefPayload)
+        });
+        const mpData = await mpRes.json().catch(() => ({}));
+        if (!mpRes.ok || (!mpData.init_point && !mpData.sandbox_init_point)) {
+          return sendJson(res, 502, {
+            error: mpData.message || 'Não foi possível criar o link de pagamento no Mercado Pago.'
+          });
+        }
+
+        db.orders[orderId].preferenceId = mpData.id || null;
+        saveDb(dataPath, db);
+        return sendJson(res, 200, {
+          ok: true,
+          orderId,
+          checkoutUrl: mpData.init_point || mpData.sandbox_init_point
+        });
+      }
+
+      if (pathname === '/api/webhook/mercadopago' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        const paymentId = String(
+          (body && body.data && body.data.id) ||
+          parsedUrl.searchParams.get('data.id') ||
+          parsedUrl.searchParams.get('id') ||
+          ''
+        ).trim();
+
+        const accessToken = process.env.MERCADOPAGO_ACCESS_TOKEN;
+        if (!paymentId || !accessToken) {
+          return sendJson(res, 200, { ok: true, ignored: true });
+        }
+
+        const payRes = await mpFetch(`https://api.mercadopago.com/v1/payments/${encodeURIComponent(paymentId)}`, {
+          headers: { 'Authorization': `Bearer ${accessToken}` }
+        });
+        const payment = await payRes.json().catch(() => ({}));
+        if (!payRes.ok || payment.status !== 'approved') {
+          return sendJson(res, 200, { ok: true, status: payment.status || 'pending' });
+        }
+
+        const extRef = String(payment.external_reference || '').trim();
+        const existingOrder = extRef && db.orders ? db.orders[extRef] : null;
+        const license = createOrGetLicenseForPayment(db, {
+          paymentId: `mp:${payment.id || paymentId}`,
+          provider: 'mercadopago',
+          buyerName: (existingOrder && existingOrder.buyerName) || (payment.payer && payment.payer.first_name) || '',
+          email: (existingOrder && existingOrder.email) || (payment.payer && payment.payer.email) || '',
+          amountBRL: payment.transaction_amount || (existingOrder && existingOrder.amountBRL) || 69.90,
+          maxDevices: 2
+        });
+
+        if (existingOrder) {
+          existingOrder.status = 'paid';
+          existingOrder.licenseCode = license.code;
+          existingOrder.paymentId = String(payment.id || paymentId);
+          existingOrder.paidAt = new Date().toISOString();
+        }
+
+        saveDb(dataPath, db);
+        return sendJson(res, 200, { ok: true, licenseCode: license.code });
+      }
+
+      if (pathname === '/api/webhook/kiwify' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        const expectedToken = process.env.KIWIFY_WEBHOOK_TOKEN ? String(process.env.KIWIFY_WEBHOOK_TOKEN) : '';
+        if (expectedToken) {
+          const providedToken = String(
+            parsedUrl.searchParams.get('signature') ||
+            parsedUrl.searchParams.get('token') ||
+            req.headers['x-kiwify-token'] ||
+            body.token ||
+            ''
+          ).trim();
+          if (providedToken !== expectedToken) {
+            return sendJson(res, 401, { error: 'Token Kiwify inválido.' });
+          }
+        }
+
+        const orderStatus = String(body.order_status || (body.order && body.order.order_status) || '').toLowerCase();
+        if (!['paid', 'approved', 'completed'].includes(orderStatus)) {
+          return sendJson(res, 200, { ok: true, ignored: true, orderStatus });
+        }
+
+        const customer = body.Customer || body.customer || {};
+        const paymentId = String(body.order_id || body.order_ref || crypto.randomUUID());
+        const license = createOrGetLicenseForPayment(db, {
+          paymentId: `kiwify:${paymentId}`,
+          provider: 'kiwify',
+          buyerName: customer.full_name || customer.name || '',
+          email: customer.email || '',
+          amountBRL: Number(body.Commissions && body.Commissions.charge_amount ? body.Commissions.charge_amount / 100 : (Number(process.env.PRODUCT_PRICE_BRL) || 69.90)),
+          maxDevices: 2
+        });
+        saveDb(dataPath, db);
+        return sendJson(res, 200, { ok: true, licenseCode: license.code });
+      }
+
+      // --- Webhook Cakto (gera chave na aprovação e PAUSA automaticamente no reembolso/chargeback) ---
+      if (pathname === '/api/webhook/cakto' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        const expectedSecret = String(process.env.CAKTO_WEBHOOK_SECRET || '').trim();
+        if (expectedSecret) {
+          const gotSecret = String(
+            parsedUrl.searchParams.get('secret') ||
+            req.headers['x-cakto-secret'] ||
+            body.secret ||
+            ''
+          ).trim();
+          if (gotSecret !== expectedSecret) {
+            return sendJson(res, 401, { error: 'Secret Cakto inválido.' });
+          }
+        }
+
+        const payloadData = (body && typeof body.data === 'object' && body.data) ? body.data : body;
+        const rawEvent = String(
+          body.event || body.type || payloadData.event || payloadData.status || ''
+        ).toLowerCase().trim();
+        const rawStatus = String(payloadData.status || body.status || '').toLowerCase().trim();
+        const customer = payloadData.customer || payloadData.buyer || body.customer || {};
+        const buyerEmail = String(customer.email || payloadData.email || body.email || '').trim().toLowerCase();
+        const buyerName = String(customer.name || customer.full_name || payloadData.buyerName || '').trim();
+        const orderRef = String(payloadData.id || payloadData.refId || payloadData.order_id || body.order_id || '').trim();
+        const caktoPaymentId = orderRef ? `cakto:${orderRef}` : '';
+
+        const isRefundOrCancel =
+          rawEvent.includes('refund') ||
+          rawEvent.includes('chargeback') ||
+          rawEvent.includes('cancel') ||
+          rawEvent.includes('dispute') ||
+          rawStatus === 'refunded' ||
+          rawStatus === 'chargedback' ||
+          rawStatus === 'canceled' ||
+          rawStatus === 'cancelled';
+
+        if (isRefundOrCancel) {
+          db.licenses = db.licenses || {};
+          const revokedCodes = [];
+          for (const lic of Object.values(db.licenses)) {
+            if (!lic) continue;
+            const matchById = caktoPaymentId && lic.paymentId === caktoPaymentId;
+            const matchByEmail = buyerEmail && String(lic.email || '').trim().toLowerCase() === buyerEmail;
+            if (matchById || matchByEmail) {
+              lic.status = 'revoked';
+              lic.revokedAt = new Date().toISOString();
+              lic.revokedReason = rawEvent.includes('chargeback') ? 'Chargeback Cakto' : 'Reembolso Cakto';
+              revokedCodes.push(lic.code);
+            }
+          }
+          if (revokedCodes.length > 0) saveDb(dataPath, db);
+          return sendJson(res, 200, { ok: true, action: 'revoked', revokedCodes, event: rawEvent || rawStatus });
+        }
+
+        const isApproved =
+          rawEvent.includes('approved') ||
+          rawEvent.includes('paid') ||
+          rawStatus === 'paid' ||
+          rawStatus === 'approved';
+
+        if (!isApproved) {
+          return sendJson(res, 200, { ok: true, ignored: true, event: rawEvent || rawStatus });
+        }
+
+        const rawAmount = Number(payloadData.amount || payloadData.baseAmount || body.amount || 0);
+        const amountBRL = rawAmount > 0 ? (rawAmount > 500 ? rawAmount / 100 : rawAmount) : (Number(process.env.PRODUCT_PRICE_BRL) || 69.90);
+        const license = createOrGetLicenseForPayment(db, {
+          paymentId: caktoPaymentId || `cakto:${crypto.randomUUID()}`,
+          provider: 'cakto',
+          buyerName,
+          email: buyerEmail,
+          amountBRL,
+          maxDevices: 2
+        });
+        saveDb(dataPath, db);
+        return sendJson(res, 200, { ok: true, action: 'created', licenseCode: license.code });
+      }
+
+      if (pathname === '/api/order/status' && req.method === 'GET') {
+        const orderId = String(parsedUrl.searchParams.get('order') || '').trim();
+        const paymentId = String(parsedUrl.searchParams.get('payment_id') || parsedUrl.searchParams.get('collection_id') || '').trim();
+        if (!orderId || !db.orders || !db.orders[orderId]) {
+          return sendJson(res, 404, { error: 'Pedido não encontrado.' });
+        }
+
+        const order = db.orders[orderId];
+        if (order.status !== 'paid' && paymentId && process.env.MERCADOPAGO_ACCESS_TOKEN) {
+          try {
+            const payRes = await mpFetch(`https://api.mercadopago.com/v1/payments/${encodeURIComponent(paymentId)}`, {
+              headers: { 'Authorization': `Bearer ${process.env.MERCADOPAGO_ACCESS_TOKEN}` }
+            });
+            const payment = await payRes.json().catch(() => ({}));
+            if (payRes.ok && payment.status === 'approved') {
+              const license = createOrGetLicenseForPayment(db, {
+                paymentId: `mp:${payment.id || paymentId}`,
+                provider: 'mercadopago',
+                buyerName: order.buyerName,
+                email: order.email,
+                amountBRL: payment.transaction_amount || order.amountBRL,
+                maxDevices: 2
+              });
+              order.status = 'paid';
+              order.licenseCode = license.code;
+              order.paymentId = String(payment.id || paymentId);
+              order.paidAt = new Date().toISOString();
+              saveDb(dataPath, db);
+            }
+          } catch (_err) {}
+        }
+
+        const baseUrl = getPublicBaseUrl(req);
+        const paid = order.status === 'paid' && Boolean(order.licenseCode);
+        return sendJson(res, 200, {
+          ok: true,
+          orderId: order.orderId,
+          status: order.status,
+          paid,
+          licenseCode: paid ? order.licenseCode : null,
+          buyerName: order.buyerName,
+          email: order.email,
+          downloads: paid ? buildDownloadLinks(baseUrl, order.licenseCode, profile.profileId) : null
+        });
+      }
+
+      if (pathname === '/api/trial/check' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        const isLocalHost = isLocalHostname(req.headers['x-forwarded-host'] || req.headers.host);
+        const devId = body.deviceId || (isLocalHost ? getLocalMachineDeviceId() : profile.profileId);
+        const plat = body.platform || (isLocalHost ? 'windows' : 'app');
+        await syncLocalPcLicenseWithRemote(req, devId, plat, body.licenseCode || profile.licenseCode, Boolean(body.forceRemoteCheck));
+        const trial = evaluateTrialForDevice(db, devId, plat, {
+          licenseCode: body.licenseCode || profile.licenseCode,
+          checkLocalTamper: Boolean(body.checkLocalTamper)
+        });
+        if (trial.dbChanged) saveDb(dataPath, db);
+        return sendJson(res, 200, trial);
+      }
+
+      if (pathname === '/api/license/validate' && req.method === 'GET') {
+        const code = normalizeLicenseCode(parsedUrl.searchParams.get('code') || '');
+        const license = code && db.licenses ? db.licenses[code] : null;
+        if (!license) {
+          return sendJson(res, 404, { valid: false, error: 'Chave de ativação não encontrada.' });
+        }
+        const valid = license.status === 'active';
+        const usedDevices = (license.devices || []).length;
+        const maxDevices = license.maxDevices || 2;
+        const baseUrl = getPublicBaseUrl(req);
+        return sendJson(res, valid ? 200 : 403, {
+          ok: valid,
+          valid,
+          status: license.status,
+          code: license.code,
+          buyerName: license.buyerName,
+          maxDevices,
+          usedDevices,
+          remainingSlots: Math.max(0, maxDevices - usedDevices),
+          downloads: valid ? buildDownloadLinks(baseUrl, license.code, profile.profileId) : null,
+          error: valid ? undefined : 'Esta chave de ativação foi revogada.'
+        });
+      }
+
+      if (pathname === '/api/license/activate' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        const isLocalHost = isLocalHostname(req.headers['x-forwarded-host'] || req.headers.host);
+        const targetDeviceId = body.deviceId || (isLocalHost ? getLocalMachineDeviceId() : profile.profileId);
+        const targetPlatform = body.platform || (isLocalHost ? 'windows' : 'app');
+        const normalizedInputCode = normalizeLicenseCode(body.code || '');
+
+        // Em PC local instalado, valida a chave diretamente contra o servidor central (Render/ADM)
+        if (shouldSyncLicenseRemotely(req) && normalizedInputCode) {
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 7000);
+            const remoteRes = await remoteFetch(`${remoteLicenseServer}/api/license/activate`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                code: normalizedInputCode,
+                deviceId: targetDeviceId,
+                platform: targetPlatform
+              }),
+              signal: controller.signal
+            });
+            clearTimeout(timer);
+            const remoteJson = await remoteRes.json().catch(() => ({}));
+            if (!remoteRes.ok || !remoteJson.valid) {
+              return sendJson(res, remoteRes.status || 403, {
+                valid: false,
+                error: remoteJson.error || 'Chave inválida, pausada ou atingiu o limite de aparelhos.'
+              });
+            }
+            // Sincroniza chave validada no cache local do PC
+            db.licenses = db.licenses || {};
+            db.licenses[normalizedInputCode] = {
+              code: normalizedInputCode,
+              paymentId: `remote:${normalizedInputCode}`,
+              provider: 'cakto',
+              buyerName: (remoteJson.license && remoteJson.license.buyerName) || '',
+              email: '',
+              amountBRL: 69.90,
+              maxDevices: (remoteJson.license && remoteJson.license.maxDevices) || 2,
+              status: 'active',
+              revokedAt: null,
+              revokedReason: '',
+              createdAt: new Date().toISOString(),
+              lastCheckAt: new Date().toISOString(),
+              devices: [{ deviceId: targetDeviceId, platform: targetPlatform, activatedAt: new Date().toISOString() }]
+            };
+          } catch (_err) {
+            // Se o PC estiver sem internet, cai para validacao local se existir no db
+          }
+        }
+
+        const result = activateLicenseOnDevice(db, body.code, targetDeviceId, targetPlatform);
+        if (!result.ok) {
+          return sendJson(res, result.statusCode, { valid: false, error: result.error });
+        }
+        const lic = result.license;
+        profile.licenseCode = lic.code;
+        if (db.trials && db.trials[targetDeviceId]) {
+          db.trials[targetDeviceId].tampered = false;
+        }
+        updateLocalClockIntegrity(db);
+        const trial = evaluateTrialForDevice(db, targetDeviceId, targetPlatform, {
+          licenseCode: lic.code
+        });
+        saveDb(dataPath, db);
+        const baseUrl = getPublicBaseUrl(req);
+        return sendJson(res, 200, {
+          ok: true,
+          valid: true,
+          license: {
+            code: lic.code,
+            buyerName: lic.buyerName,
+            maxDevices: lic.maxDevices,
+            usedDevices: lic.devices.length,
+            status: lic.status
+          },
+          trial,
+          downloads: buildDownloadLinks(baseUrl, lic.code, profile.profileId)
+        });
+      }
+
+      if (
+        (pathname === '/api/download/pc' ||
+          pathname === '/api/download/EscudoLivre-Instalador-PC.exe' ||
+          pathname === '/api/download/android' ||
+          pathname === '/api/download/EscudoLivre-Android.apk') &&
+        req.method === 'GET'
+      ) {
+        const isPc = pathname === '/api/download/pc' || pathname === '/api/download/EscudoLivre-Instalador-PC.exe';
+        const keyParam = normalizeLicenseCode(parsedUrl.searchParams.get('key') || '');
+        const isLocalOwner = isLocalHostname(req.headers['x-forwarded-host'] || req.headers.host);
+        const license = keyParam && db.licenses ? db.licenses[keyParam] : null;
+
+        if (!isLocalOwner && (!license || license.status !== 'active')) {
+          return sendJson(res, 403, { error: 'Chave de ativação válida obrigatória para baixar.' });
+        }
+
+        const filename = isPc ? 'EscudoLivre-Instalador-PC.exe' : 'EscudoLivre-Android.apk';
+        const localDownloadPath = path.join(__dirname, 'downloads', filename);
+        if (fs.existsSync(localDownloadPath)) {
+          const stat = fs.statSync(localDownloadPath);
+          res.writeHead(200, {
+            'Content-Type': isPc ? 'application/vnd.microsoft.portable-executable' : 'application/vnd.android.package-archive',
+            'Content-Disposition': `attachment; filename="${filename}"`,
+            'Content-Length': stat.size
+          });
+          fs.createReadStream(localDownloadPath).pipe(res);
+          return;
+        }
+
+        const redirectUrl = isPc
+          ? (process.env.PC_DOWNLOAD_URL || 'https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Instalador-PC.exe')
+          : (process.env.ANDROID_DOWNLOAD_URL || 'https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Android.apk');
+        res.writeHead(302, { Location: redirectUrl });
+        res.end();
+        return;
+      }
+
+      // --- Painel Admin (Vendas e Licenças) ---
+      if (pathname.startsWith('/api/admin/')) {
+        if (!isAdminAuthorized(req)) {
+          return sendJson(res, 401, { error: 'Acesso administrativo negado. Informe a senha ADMIN_SECRET.' });
+        }
+
+        if (pathname === '/api/admin/summary' && req.method === 'GET') {
+          const licenses = Object.values(db.licenses || {}).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+          const activeLicenses = licenses.filter((l) => l.status === 'active');
+          const revokedLicenses = licenses.filter((l) => l.status !== 'active');
+          const totalRevenueBRL = Number(activeLicenses.reduce((acc, l) => acc + (Number(l.amountBRL) || 0), 0).toFixed(2));
+          const totalDevicesActivated = licenses.reduce((acc, l) => acc + ((l.devices && l.devices.length) || 0), 0);
+          const orders = Object.values(db.orders || {}).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 50);
+
+          return sendJson(res, 200, {
+            ok: true,
+            stats: {
+              totalLicenses: licenses.length,
+              activeLicenses: activeLicenses.length,
+              revokedLicenses: revokedLicenses.length,
+              totalRevenueBRL,
+              totalDevicesActivated
+            },
+            licenses,
+            orders
+          });
+        }
+
+        if (pathname === '/api/admin/licenses/create' && req.method === 'POST') {
+          const body = await readJsonBody(req);
+          const license = createOrGetLicenseForPayment(db, {
+            paymentId: `manual-${crypto.randomUUID()}`,
+            provider: body.provider || 'manual',
+            buyerName: body.buyerName || '',
+            email: body.email || '',
+            amountBRL: body.amountBRL !== undefined ? Number(body.amountBRL) : (Number(process.env.PRODUCT_PRICE_BRL) || 69.90),
+            maxDevices: body.maxDevices !== undefined ? Number(body.maxDevices) : 2,
+            notes: body.notes || ''
+          });
+          saveDb(dataPath, db);
+          return sendJson(res, 201, { ok: true, license });
+        }
+
+        if (pathname === '/api/admin/licenses/revoke' && req.method === 'POST') {
+          const body = await readJsonBody(req);
+          const code = normalizeLicenseCode(body.code || '');
+          const license = code && db.licenses ? db.licenses[code] : null;
+          if (!license) {
+            return sendJson(res, 404, { error: 'Chave não encontrada.' });
+          }
+          if (body.status === 'active') {
+            license.status = 'active';
+            license.revokedAt = null;
+            license.revokedReason = '';
+          } else {
+            license.status = 'revoked';
+            license.revokedAt = new Date().toISOString();
+            license.revokedReason = String(body.reason || 'Pausada no ADM (reembolso Cakto)').slice(0, 140);
+          }
+          saveDb(dataPath, db);
+          return sendJson(res, 200, { ok: true, license });
+        }
+      }
+
+      if (pathname.startsWith('/api/')) {
+        return sendJson(res, 404, { error: 'Endpoint não encontrado.' });
+      }
+
       // --- Shared Detector script for Browser ---
       if (pathname === '/shared/detector.js' && req.method === 'GET') {
         const filePath = path.join(ROOT_DIR, 'shared', 'detector.js');
@@ -1491,8 +2929,20 @@ function createServer(options = {}) {
         return;
       }
 
-      // --- Static Files (PWA Frontend) ---
-      let relPath = pathname === '/' ? '/index.html' : pathname;
+      // --- Static Files (PWA Frontend + Loja Comercial + Portal Download + Admin) ---
+      let relPath = pathname;
+      if (pathname === '/') {
+        const useCommercialHome = process.env.COMMERCIAL_MODE === 'true' && !isLocalHostname(req.headers['x-forwarded-host'] || req.headers.host);
+        relPath = useCommercialHome ? '/loja.html' : '/index.html';
+      } else if (pathname === '/loja') {
+        relPath = '/loja.html';
+      } else if (pathname === '/baixar') {
+        relPath = '/baixar.html';
+      } else if (pathname === '/admin') {
+        relPath = '/admin.html';
+      } else if (pathname === '/app') {
+        relPath = '/index.html';
+      }
       relPath = path.normalize(relPath).replace(/^(\.\.(\/|\\|$))+/, '');
       let fullPath = path.join(PUBLIC_DIR, relPath);
 
@@ -1512,6 +2962,10 @@ function createServer(options = {}) {
       console.error('[Escudo Livre] Erro na requisição:', err);
       sendJson(res, 400, { error: err.message || 'Erro interno no servidor' });
     }
+  });
+
+  server.on('close', () => {
+    clearInterval(heartbeatTimer);
   });
 
   return server;

@@ -1,5 +1,4 @@
 <resources>
     <string name="app_name">Escudo Livre</string>
-    <string name="device_admin_desc">Impede que o Escudo Livre seja desinstalado por impulso durante uma recaída.</string>
-    <string name="accessibility_service_desc">Protege contra tentativas impulsivas de desligar a VPN, forçar parada ou acessar cassinos em abas anônimas durante uma recaída.</string>
+    <string name="developer_credit">A cartada Final das BETS</string>
 </resources>

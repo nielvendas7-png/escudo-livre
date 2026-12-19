@@ -13,11 +13,16 @@ class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         val action = intent?.action ?: return
         if (action == Intent.ACTION_BOOT_COMPLETED || action == Intent.ACTION_LOCKED_BOOT_COMPLETED || action == Intent.ACTION_MY_PACKAGE_REPLACED) {
-            if (ShieldPrefs.isArmed(context) && VpnService.prepare(context) == null) {
-                val vpnIntent = Intent(context, CasinoVpnService::class.java).apply {
-                    this.action = CasinoVpnService.ACTION_START
+            if (ShieldPrefs.isArmed(context) &&
+                LicenseGuard.canRunProtection(context)
+            ) {
+                ShieldWatchdogReceiver.schedule(context)
+                if (VpnService.prepare(context) == null) {
+                    val vpnIntent = Intent(context, CasinoVpnService::class.java).apply {
+                        this.action = CasinoVpnService.ACTION_START
+                    }
+                    context.startForegroundService(vpnIntent)
                 }
-                context.startForegroundService(vpnIntent)
             }
         }
     }

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#131617">
+  <title>Escudo Livre — Painel ADM de Chaves e Controle Cakto</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .adm-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      text-align: center;
+    }
+    @media (max-width: 720px) {
+      .adm-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .adm-metric-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+    }
+    .adm-metric-card span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .adm-metric-card strong {
+      font-size: 1.45rem;
+      color: var(--ink);
+    }
+    .adm-metric-card.is-danger strong { color: #b91c1c; }
+    .adm-metric-card.is-ok strong { color: var(--brand); }
+
+    .webhook-box {
+      background: #131617;
+      color: #eaeaea;
+      border-radius: 14px;
+      padding: 16px 18px;
+      border: 1px solid rgba(111, 196, 20, 0.35);
+    }
+    .webhook-box h3 { color: #6fc414; margin-bottom: 6px; font-size: 1rem; }
+    .webhook-box p { font-size: 0.84rem; color: #c7ced2; line-height: 1.5; margin-bottom: 10px; }
+    .webhook-url-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .webhook-url-row code {
+      flex: 1;
+      min-width: 220px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #b4f26b;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: #131617;
+      color: #6fc414;
+      border-color: #131617;
+    }
+    .search-input {
+      min-width: 220px;
+      flex: 1;
+      max-width: 340px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { color: var(--ink-soft); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .code-cell { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .code-pill { font-family: monospace; font-weight: 800; color: var(--brand); font-size: 0.88rem; }
+    .copy-mini {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      color: var(--ink-soft);
+    }
+    .copy-mini:hover { border-color: var(--brand); color: var(--brand); }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-badge--active { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .status-badge--revoked { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .origin-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #334155;
+    }
+    .origin-badge--cakto { background: #eefce0; color: #3f730b; }
+    .btn-pause-key {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-pause-key:hover { background: #fee2e2; }
+    .btn-resume-key {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #6ee7b7;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-resume-key:hover { background: #d1fae5; }
+    .meta-sub { display: block; font-size: 0.74rem; color: var(--ink-soft); margin-top: 2px; }
+    .created-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.86rem;
+    }
+    .created-box.hidden { display: none; }
+    .created-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="bg-texture" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icon.svg" alt="Escudo Livre" class="brand-logo">
+        <h1>Escudo Livre — Painel ADM</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill pill-active"><span class="dot"></span>Controle Cakto</span>
+        <a href="/loja" class="btn btn-outline" style="text-decoration:none;">Ver Página</a>
+      </div>
+    </header>
+
+    <main class="main-content" style="margin-top:16px;">
+      <section id="loginCard" class="surface-card">
+        <h3>Entrar no Painel do Administrador</h3>
+        <p class="sub-text" style="margin-bottom:10px;">Digite a senha <code>ADMIN_SECRET</code> configurada no Render para monitorar e pausar chaves.</p>
+        <form id="loginForm" class="inline-field">
+          <input id="adminSecretInput" type="password" placeholder="Senha do administrador">
+          <button class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+        <p id="loginErr" class="sub-text" style="margin-top:8px; color:#b91c1c;"></p>
+      </section>
+
+      <div id="adminBody" class="hidden">
+        <!-- Métricas principais -->
+        <div class="adm-metrics">
+          <div class="adm-metric-card is-ok">
+            <span>Chaves Ativas</span>
+            <strong id="admActiveCount">0</strong>
+          </div>
+          <div class="adm-metric-card is-danger">
+            <span>Pausadas (Reembolso)</span>
+            <strong id="admRevokedCount">0</strong>
+          </div>
+          <div class="adm-metric-card">
+            <span>Aparelhos Protegidos</span>
+            <strong id="admDevicesCount">0</strong>
+          </div>
+          <div class="adm-metric-card">
+            <span>Faturamento Ativo</span>
+            <strong id="admRevenue">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <!-- Integração Automática Cakto -->
+        <section class="webhook-box" style="margin-top:14px;">
+          <h3>⚡ Bloqueio Automático de Reembolso na Cakto (Webhook)</h3>
+          <p>
+            Cole esta URL em <strong>Cakto → Integrações → Webhooks</strong> (eventos: <em>Compra Aprovada</em>, <em>Reembolso</em> e <em>Chargeback</em>). Quando um cliente pedir reembolso nos 7 dias, a chave dele é <strong>pausada automaticamente</strong> no PC e no celular!
+          </p>
+          <div class="webhook-url-row">
+            <code id="caktoWebhookUrl">https://escudo-livre.onrender.com/api/webhook/cakto</code>
+            <button id="copyWebhookBtn" class="btn btn-primary btn-sm" type="button">Copiar URL</button>
+          </div>
+        </section>
+
+        <!-- Gerar Chave Manual -->
+        <section class="surface-card" style="margin-top:14px;">
+          <h3>Gerar Nova Chave para Cliente (Cakto / PIX / Suporte)</h3>
+          <form id="createKeyForm" class="form-stack">
+            <div class="form-row">
+              <label>
+                <span>Nome do cliente</span>
+                <input id="admBuyerName" type="text" placeholder="Ex: Maria Souza" required>
+              </label>
+              <label>
+                <span>E-mail do comprador na Cakto</span>
+                <input id="admBuyerEmail" type="email" placeholder="cliente@email.com">
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                <span>Origem</span>
+                <select id="admProvider">
+                  <option value="cakto">Cakto</option>
+                  <option value="manual">PIX / WhatsApp Manual</option>
+                </select>
+              </label>
+              <label>
+                <span>Valor (R$)</span>
+                <input id="admAmount" type="number" step="0.01" value="69.90">
+              </label>
+              <label>
+                <span>Limite de aparelhos</span>
+                <input id="admMaxDevices" type="number" min="1" max="10" value="2">
+              </label>
+            </div>
+            <button class="btn btn-primary" type="submit">Gerar chave agora</button>
+          </form>
+          <div id="createdKeyBox" class="created-box hidden"></div>
+        </section>
+
+        <!-- Monitor de Chaves Entregues -->
+        <section class="surface-card" style="margin-top:14px;">
+          <div class="card-head">
+            <h3>Monitor de Chaves Entregues</h3>
+            <button id="refreshBtn" class="btn btn-outline btn-sm" type="button">Atualizar lista</button>
+          </div>
+
+          <div class="toolbar-row">
+            <input id="searchKeysInput" class="search-input" type="search" placeholder="Buscar por chave, nome ou e-mail...">
+            <div class="filter-pills">
+              <button type="button" class="filter-pill active" data-filter="all">Todas</button>
+              <button type="button" class="filter-pill" data-filter="active">Ativas</button>
+              <button type="button" class="filter-pill" data-filter="revoked">Pausadas (Reembolso)</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Chave</th>
+                  <th>Cliente / E-mail</th>
+                  <th>Origem</th>
+                  <th>Aparelhos</th>
+                  <th>Último acesso</th>
+                  <th>Status</th>
+                  <th>Controle</th>
+                </tr>
+              </thead>
+              <tbody id="licensesTbody"></tbody>
+            </table>
+          </div>
+          <p id="emptyKeysMsg" class="sub-text hidden" style="text-align:center; padding:18px 0;">
+            Nenhuma chave encontrada com este filtro.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      Escudo Livre · <strong>A cartada Final das BETS</strong>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let secret = sessionStorage.getItem('escudo_admin_secret') || '';
+      let allLicenses = [];
+      let currentFilter = 'all';
+
+      const webhookUrlEl = document.getElementById('caktoWebhookUrl');
+      if (webhookUrlEl && window.location.origin && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1')) {
+        webhookUrlEl.textContent = window.location.origin + '/api/webhook/cakto';
+      }
+
+      document.getElementById('copyWebhookBtn').addEventListener('click', function () {
+        const txt = webhookUrlEl.textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+        this.textContent = '✓ Copiado!';
+        const self = this;
+        setTimeout(function () { self.textContent = 'Copiar URL'; }, 1800);
+      });
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function formatDateShort(iso) {
+        if (!iso) return 'Ainda não acessou';
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        } catch (_e) {
+          return '—';
+        }
+      }
+
+      async function adminFetch(path, options) {
+        const opts = Object.assign({}, options || {});
+        opts.headers = Object.assign({ 'Content-Type': 'application/json', 'X-Admin-Secret': secret }, opts.headers || {});
+        const res = await fetch(path, opts);
+        const data = await res.json().catch(function () { return {}; });
+        if (!res.ok) throw new Error(data.error || 'Erro de autorização.');
+        return data;
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('licensesTbody');
+        const emptyMsg = document.getElementById('emptyKeysMsg');
+        const q = (document.getElementById('searchKeysInput').value || '').trim().toLowerCase();
+
+        const filtered = allLicenses.filter(function (lic) {
+          if (currentFilter === 'active' && lic.status !== 'active') return false;
+          if (currentFilter === 'revoked' && lic.status === 'active') return false;
+          if (!q) return true;
+          const hay = [lic.code, lic.buyerName, lic.email, lic.provider, lic.revokedReason].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        tbody.innerHTML = '';
+        emptyMsg.classList.toggle('hidden', filtered.length > 0);
+
+        filtered.forEach(function (lic) {
+          const isActive = lic.status === 'active';
+          const devicesUsed = (lic.devices && lic.devices.length) || 0;
+          const prov = String(lic.provider || 'manual').toLowerCase();
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><div class="code-cell"><span class="code-pill">' + escapeHtml(lic.code) + '</span>' +
+              '<button type="button" class="copy-mini" data-copy="' + escapeHtml(lic.code) + '">Copiar</button></div>' +
+              '<span class="meta-sub">Criada: ' + formatDateShort(lic.createdAt) + '</span></td>' +
+            '<td><strong>' + escapeHtml(lic.buyerName || 'Cliente') + '</strong>' +
+              '<span class="meta-sub">' + escapeHtml(lic.email || 'Sem e-mail') + '</span></td>' +
+            '<td><span class="origin-badge ' + (prov === 'cakto' ? 'origin-badge--cakto' : '') + '">' + escapeHtml(prov) + '</span></td>' +
+            '<td>' + devicesUsed + ' / ' + (lic.maxDevices || 2) + '</td>' +
+            '<td>' + formatDateShort(lic.lastCheckAt) + '</td>' +
+            '<td>' +
+              (isActive
+                ? '<span class="status-badge status-badge--active">● Ativa</span>'
+                : '<span class="status-badge status-badge--revoked">⏸ Pausada</span><span class="meta-sub">' + escapeHtml(lic.revokedReason || 'Reembolso') + '</span>') +
+            '</td>' +
+            '<td>' +
+              (isActive
+                ? '<button type="button" class="btn-pause-key" data-code="' + escapeHtml(lic.code) + '" data-next="revoked">⏸ Pausar (Reembolso)</button>'
+                : '<button type="button" class="btn-resume-key" data-code="' + escapeHtml(lic.code) + '" data-next="active">▶ Reativar</button>') +
+            '</td>';
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll('button[data-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).catch(function () {});
+            btn.textContent = '✓';
+            setTimeout(function () { btn.textContent = 'Copiar'; }, 1400);
+          });
+        });
+
+        tbody.querySelectorAll('button[data-code]').forEach(function (b) {
+          b.addEventListener('click', async function () {
+            const next = b.dataset.next;
+            const code = b.dataset.code;
+            if (next === 'revoked') {
+              const ok = window.confirm('Pausar a chave ' + code + ' por reembolso/cancelamento? O PC e o celular deste cliente serão bloqueados imediatamente.');
+              if (!ok) return;
+            }
+            b.disabled = true;
+            await adminFetch('/api/admin/licenses/revoke', {
+              method: 'POST',
+              body: JSON.stringify({
+                code: code,
+                status: next,
+                reason: next === 'revoked' ? 'Pausada no ADM (reembolso Cakto)' : ''
+              })
+            });
+            loadSummary();
+          });
+        });
+      }
+
+      async function loadSummary() {
+        const data = await adminFetch('/api/admin/summary');
+        document.getElementById('loginCard').classList.add('hidden');
+        document.getElementById('adminBody').classList.remove('hidden');
+
+        document.getElementById('admActiveCount').textContent = String(data.stats.activeLicenses || 0);
+        document.getElementById('admRevokedCount').textContent = String(data.stats.revokedLicenses || 0);
+        document.getElementById('admDevicesCount').textContent = String(data.stats.totalDevicesActivated || 0);
+        document.getElementById('admRevenue').textContent = Number(data.stats.totalRevenueBRL || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        allLicenses = data.licenses || [];
+        renderTable();
+      }
+
+      document.querySelectorAll('.filter-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('.filter-pill').forEach(function (p) { p.classList.remove('active'); });
+          pill.classList.add('active');
+          currentFilter = pill.dataset.filter;
+          renderTable();
+        });
+      });
+
+      document.getElementById('searchKeysInput').addEventListener('input', renderTable);
+
+      document.getElementById('loginForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        secret = document.getElementById('adminSecretInput').value;
+        sessionStorage.setItem('escudo_admin_secret', secret);
+        try {
+          await loadSummary();
+        } catch (err) {
+          document.getElementById('loginErr').textContent = err.message;
+        }
+      });
+
+      document.getElementById('createKeyForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const buyerName = document.getElementById('admBuyerName').value.trim();
+        const email = document.getElementById('admBuyerEmail').value.trim();
+        const data = await adminFetch('/api/admin/licenses/create', {
+          method: 'POST',
+          body: JSON.stringify({
+            buyerName: buyerName,
+            email: email,
+            provider: document.getElementById('admProvider').value || 'cakto',
+            amountBRL: Number(document.getElementById('admAmount').value || 69.90),
+            maxDevices: Number(document.getElementById('admMaxDevices').value || 2)
+          })
+        });
+        const code = data.license.code;
+        const waMsg = 'Olá ' + (buyerName || '') + '! Aqui está sua chave de ativação do Escudo Livre (A cartada Final das BETS): ' + code + ' — Instale o app e digite esta chave para liberar a proteção 24h.';
+        const box = document.getElementById('createdKeyBox');
+        box.classList.remove('hidden');
+        box.innerHTML =
+          '<div><strong>✓ Chave gerada:</strong> <code style="font-size:1rem;">' + escapeHtml(code) + '</code></div>' +
+          '<div class="created-actions">' +
+            '<button type="button" class="btn btn-outline btn-sm" id="copyNewKeyBtn">Copiar chave</button>' +
+            '<a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(waMsg) + '">Enviar no WhatsApp</a>' +
+          '</div>';
+        document.getElementById('copyNewKeyBtn').addEventListener('click', function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(code).catch(function () {});
+          this.textContent = '✓ Chave copiada!';
+        });
+        document.getElementById('admBuyerName').value = '';
+        document.getElementById('admBuyerEmail').value = '';
+        loadSummary();
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', loadSummary);
+
+      loadSummary().catch(function () {});
+    })();
+  </script>
+</body>
+</html>

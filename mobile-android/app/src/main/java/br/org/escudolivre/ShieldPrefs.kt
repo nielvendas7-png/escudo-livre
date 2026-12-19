@@ -5,7 +5,7 @@ import java.security.MessageDigest
 
 /**
  * Persistencia permanente no Android (nao se perde ao desligar/reiniciar o celular).
- * Armazena o estado de blindagem ativa e o hash SHA-256 do PIN do Guardiao.
+ * Armazena o estado de blindagem ativa, o hash SHA-256 do PIN do Guardiao e o cache offline do app.
  */
 object ShieldPrefs {
     private const val PREF_NAME = "escudo_livre_permanent_prefs"
@@ -13,6 +13,9 @@ object ShieldPrefs {
     private const val KEY_PIN_HASH = "guardian_pin_hash"
     private const val KEY_SERVER_URL = "server_url"
     private const val KEY_PROFILE_ID = "profile_id"
+    private const val KEY_LOCAL_STATE = "local_app_state_json"
+    private const val KEY_LEARNED_DOMAINS = "learned_casino_domains"
+    private const val DEFAULT_SERVER_URL = "https://escudo-livre.onrender.com"
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -47,6 +50,30 @@ object ShieldPrefs {
             .apply()
     }
 
-    fun getServerUrl(context: Context): String = prefs(context).getString(KEY_SERVER_URL, "") ?: ""
+    fun getServerUrl(context: Context): String {
+        val p = prefs(context)
+        if (!p.contains(KEY_SERVER_URL)) return DEFAULT_SERVER_URL
+        return p.getString(KEY_SERVER_URL, "") ?: ""
+    }
+
     fun getProfileId(context: Context): String = prefs(context).getString(KEY_PROFILE_ID, "default") ?: "default"
+
+    fun getLocalAppState(context: Context): String = prefs(context).getString(KEY_LOCAL_STATE, "") ?: ""
+
+    fun saveLocalAppState(context: Context, json: String) {
+        prefs(context).edit().putString(KEY_LOCAL_STATE, json).apply()
+    }
+
+    fun getLearnedDomains(context: Context): Set<String> {
+        return prefs(context).getStringSet(KEY_LEARNED_DOMAINS, emptySet())?.toSet() ?: emptySet()
+    }
+
+    fun addLearnedDomain(context: Context, domain: String) {
+        val clean = domain.trim().lowercase().removePrefix("www.").removeSuffix(".")
+        if (clean.isEmpty() || !clean.contains(".")) return
+        val current = HashSet(getLearnedDomains(context))
+        if (current.add(clean)) {
+            prefs(context).edit().putStringSet(KEY_LEARNED_DOMAINS, current).apply()
+        }
+    }
 }

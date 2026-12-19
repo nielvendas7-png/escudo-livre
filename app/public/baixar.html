@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#131617">
+  <title>Escudo Livre — Central de Instalação (PC, Android e iPhone)</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eaeaea;
+      --dark: #131617;
+      --dark-card: #1d2224;
+      --accent: #6fc414;
+      --accent-hover: #56a005;
+      --ink: #131617;
+      --muted: #4b5256;
+      --border: #d8d8d8;
+      --shadow: drop-shadow(-10px 10px 7px #dcdcdc);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .hub-header {
+      background: var(--dark);
+      color: #eaeaea;
+      padding: 16px 0;
+      border-bottom: 2px solid var(--accent);
+    }
+    .wrap {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    .hub-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hub-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .hub-brand__logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(111, 196, 20, 0.16);
+      border: 1px solid rgba(111, 196, 20, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hub-brand__title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .hub-brand__sub {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #eaeaea;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-intro {
+      text-align: center;
+      padding: 34px 0 22px;
+    }
+    .hero-intro h1 {
+      font-family: "Lora", Georgia, serif;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.22;
+    }
+    .hero-intro p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    /* Cartão de Chave Cakto */
+    .key-card {
+      background: #eaeaea;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      filter: var(--shadow);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+    .key-card--dark {
+      background: var(--dark);
+      color: #eaeaea;
+      border: 1px solid rgba(111, 196, 20, 0.45);
+      filter: none;
+    }
+    .key-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .key-form input {
+      flex: 1;
+      min-width: 210px;
+      height: 48px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid #c4c9cc;
+      background: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .key-form input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(111, 196, 20, 0.22);
+    }
+    .btn-green {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 20px;
+      min-height: 48px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-green:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--dark);
+      color: #eaeaea;
+      border: 1px solid rgba(111, 196, 20, 0.35);
+      border-radius: 10px;
+      padding: 11px 16px;
+      min-height: 46px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-dark:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid #c9cecf;
+      border-radius: 10px;
+      padding: 10px 15px;
+      min-height: 44px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-outline-light:hover { border-color: var(--accent); color: var(--accent-hover); }
+
+    .active-key-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .active-key-code {
+      font-family: monospace;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .key-msg {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #b91c1c;
+    }
+    .hidden { display: none !important; }
+
+    /* Seletor das 3 Plataformas */
+    .platform-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .platform-tab {
+      background: #eaeaea;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .platform-tab:hover { border-color: rgba(111, 196, 20, 0.55); }
+    .platform-tab.is-active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 12px 26px -12px rgba(19, 22, 23, 0.5);
+    }
+    .platform-tab__icon { font-size: 1.55rem; line-height: 1; }
+    .platform-tab__name { font-weight: 800; font-size: 0.96rem; }
+    .platform-tab__sub { font-size: 0.74rem; opacity: 0.78; }
+
+    /* Painel da Plataforma Selecionada */
+    .platform-panel {
+      background: #eaeaea;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      filter: var(--shadow);
+      padding: 28px 26px;
+      margin-bottom: 24px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-badge {
+      display: inline-block;
+      background: var(--dark);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .panel-head h2 {
+      font-family: "Lora", Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .panel-head p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .download-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .alert-callout {
+      background: var(--dark);
+      color: #eaeaea;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      line-height: 1.52;
+      margin-bottom: 22px;
+    }
+    .alert-callout strong { color: var(--accent); }
+    .alert-callout--warn {
+      background: #fffbeb;
+      color: #78350f;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+    }
+    .alert-callout--warn strong { color: #92400e; }
+
+    /* Passo a passo numerado */
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--dark);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-body h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .step-body p {
+      font-size: 0.89rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Central de Arquivos TXT */
+    .txt-library {
+      background: var(--dark);
+      color: #eaeaea;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 26px;
+    }
+    .txt-library h3 {
+      font-family: "Lora", Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .txt-library p {
+      font-size: 0.88rem;
+      color: #c2c8cc;
+      margin-bottom: 16px;
+    }
+    .txt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .txt-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #eaeaea;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .txt-link:hover {
+      border-color: var(--accent);
+      background: rgba(111, 196, 20, 0.12);
+    }
+    .txt-link small {
+      display: block;
+      font-size: 0.72rem;
+      color: #9da6ab;
+      font-weight: 400;
+    }
+    .txt-tag {
+      background: var(--accent);
+      color: #131617;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .support-bar {
+      text-align: center;
+      padding: 6px 0 40px;
+    }
+    .support-bar p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .hub-footer {
+      background: #0a0b0b;
+      color: #b7b7b7;
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.82rem;
+    }
+    .hub-footer strong { color: var(--accent); }
+
+    @media (max-width: 720px) {
+      .platform-tabs { grid-template-columns: 1fr; gap: 8px; }
+      .platform-tab { flex-direction: row; justify-content: flex-start; gap: 12px; text-align: left; padding: 13px 16px; }
+      .txt-grid { grid-template-columns: 1fr; }
+      .platform-panel { padding: 20px 16px; }
+      .key-card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hub-header">
+    <div class="wrap hub-header__inner">
+      <div class="hub-brand">
+        <div class="hub-brand__logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5L4.5 5.6V11.6C4.5 16.55 7.7 21.05 12 22.5C16.3 21.05 19.5 16.55 19.5 11.6V5.6L12 2.5Z" stroke="#6fc414" stroke-width="2" fill="rgba(111,196,20,0.16)"/>
+            <path d="M9 12.2L11.1 14.3L15.3 9.9" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="hub-brand__title">Escudo Livre — Central de Instalação</div>
+          <div class="hub-brand__sub">A cartada Final das BETS · v1.8.5</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="/loja" class="btn-ghost">Página Oficial</a>
+        <a href="https://wa.me/5537991377565?text=Ol%C3%A1%20A%20cartada%20Final%20das%20BETS%2C%20preciso%20de%20ajuda%20na%20instala%C3%A7%C3%A3o%20do%20Escudo%20Livre." target="_blank" rel="noopener" class="btn-ghost">Suporte WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-intro">
+      <h1>Instale o Escudo Livre em 2 minutos no PC, Android ou iPhone</h1>
+      <p>Valide sua chave <strong>ESCUDO-XXXX-XXXX</strong> abaixo para liberar seus links vinculados, siga o passo a passo do seu aparelho ou baixe o manual em <code>.txt</code>.</p>
+    </section>
+
+    <!-- Status de pedido pendente (compatibilidade com Mercado Pago / links antigos) -->
+    <section id="pendingCard" class="key-card hidden">
+      <h3>Confirmando seu pagamento...</h3>
+      <p style="font-size:0.9rem; color:var(--muted); margin-top:4px;">Aguardando a aprovação automática. Esta tela atualiza sozinha a cada 3 segundos.</p>
+    </section>
+
+    <!-- Validador de Chave -->
+    <section id="unlockCard" class="key-card">
+      <div style="font-weight:700; font-size:1rem;">🔑 Digite sua Chave de Ativação (recebida após a compra na Cakto)</div>
+      <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">Ao validar sua chave, liberamos os botões de download oficiais e vinculamos o perfil do iPhone à sua conta.</p>
+      <form id="validateForm" class="key-form">
+        <input id="licenseInput" type="text" placeholder="ESCUDO-XXXX-XXXX" required autocomplete="off">
+        <button class="btn-green" type="submit">Validar chave e liberar downloads</button>
+      </form>
+      <p id="validateMsg" class="key-msg"></p>
+    </section>
+
+    <!-- Banner de Chave Validada -->
+    <section id="activeKeyBanner" class="key-card key-card--dark hidden">
+      <div class="active-key-row">
+        <div>
+          <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:#b4f26b; font-weight:700;">✓ Chave Ativa e Verificada</div>
+          <div id="activeKeyText" class="active-key-code">ESCUDO-XXXX-XXXX</div>
+          <div id="activeSlotsText" style="font-size:0.84rem; color:#c8cfd3;">Válida para até 2 aparelhos (PC + Celular)</div>
+        </div>
+        <button id="copyKeyBtn" class="btn-green" type="button">Copiar chave</button>
+      </div>
+    </section>
+
+    <!-- Seletor das 3 Plataformas -->
+    <nav class="platform-tabs" aria-label="Escolha o aparelho para instalar">
+      <button type="button" class="platform-tab is-active" data-platform="pc">
+        <span class="platform-tab__icon">💻</span>
+        <span>
+          <span class="platform-tab__name" style="display:block;">1. PC Windows</span>
+          <span class="platform-tab__sub">Windows 10 e 11 (.exe)</span>
+        </span>
+      </button>
+      <button type="button" class="platform-tab" data-platform="android">
+        <span class="platform-tab__icon">📱</span>
+        <span>
+          <span class="platform-tab__name" style="display:block;">2. Celular Android</span>
+          <span class="platform-tab__sub">App nativo assinado (.apk)</span>
+        </span>
+      </button>
+      <button type="button" class="platform-tab" data-platform="iphone">
+        <span class="platform-tab__icon">🍎</span>
+        <span>
+          <span class="platform-tab__name" style="display:block;">3. iPhone / iPad</span>
+          <span class="platform-tab__sub">Perfil Apple via Safari (.mobileconfig)</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- PAINEL 1: PC WINDOWS -->
+    <section class="platform-panel" id="panel-pc">
+      <div class="panel-head">
+        <div>
+          <span class="panel-badge">Computador · Windows 10 e 11</span>
+          <h2>Como instalar no PC Windows</h2>
+          <p>Instalador 1-clique com bloqueio de +736.000 sites, Sentinela Visual, aba anônima e auto-início.</p>
+        </div>
+      </div>
+
+      <div class="download-bar">
+        <a id="dlPcBtn" href="https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Instalador-PC.exe" class="btn-green">⬇ Baixar EscudoLivre-Instalador-PC.exe</a>
+        <a href="https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Atualizador-PC.exe" class="btn-dark">↻ Atualizador Leve (quem já instalou)</a>
+        <a href="/api/guia/pc" download="COMO-INSTALAR-PC.txt" class="btn-outline-light">📄 Baixar COMO-INSTALAR-PC.txt</a>
+      </div>
+
+      <div class="alert-callout">
+        <strong>Dica do Windows Defender:</strong> se aparecer a tela azul <em>"O Windows protegeu o computador"</em>, isso é normal em instaladores fora da Microsoft Store — basta clicar em <strong>Mais informações → Executar assim mesmo</strong>.
+      </div>
+
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-num">01</span>
+          <div class="step-body">
+            <h3>Baixe e abra o instalador</h3>
+            <p>Clique no botão verde acima para baixar <code>EscudoLivre-Instalador-PC.exe</code> e dê um duplo clique no arquivo.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">02</span>
+          <div class="step-body">
+            <h3>Autorize e clique em "Instalar Escudo Livre"</h3>
+            <p>Se aparecer a tela azul do Windows, clique em <strong>Mais informações → Executar assim mesmo</strong>, aceite o pedido de Administrador (<strong>Sim</strong>) e clique em <strong>Instalar Escudo Livre</strong>.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">03</span>
+          <div class="step-body">
+            <h3>Digite sua chave ESCUDO-XXXX-XXXX</h3>
+            <p>Ao concluir, o painel do Escudo Livre abre sozinho. Cole sua chave recebida na compra da Cakto e clique em <strong>Ativar</strong>.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">04</span>
+          <div class="step-body">
+            <h3>Configure o Guardião e o PIN secreto</h3>
+            <p>Na aba <strong>Guardião</strong>, cadastre o WhatsApp do familiar de confiança e defina o PIN secreto para travar alterações.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PAINEL 2: CELULAR ANDROID -->
+    <section class="platform-panel hidden" id="panel-android">
+      <div class="panel-head">
+        <div>
+          <span class="panel-badge">Smartphone · Android 8 ou superior</span>
+          <h2>Como instalar no Celular Android</h2>
+          <p>Aplicativo nativo assinado com VPN local 736k (sem root), Sentinela Visual offline e alerta no WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="download-bar">
+        <a id="dlAndroidBtn" href="https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Android.apk" class="btn-green">⬇ Baixar EscudoLivre-Android.apk</a>
+        <a href="/api/guia/android" download="COMO-INSTALAR-ANDROID.txt" class="btn-outline-light">📄 Baixar COMO-INSTALAR-ANDROID.txt</a>
+      </div>
+
+      <div class="alert-callout alert-callout--warn">
+        <strong>Atenção no Google Play Protect:</strong> se aparecer o aviso <em>"Não foi possível verificar o desenvolvedor"</em>, <strong>NÃO toque em OK</strong> — toque em <strong>Mais detalhes → Instalar assim mesmo</strong>.
+      </div>
+
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-num">01</span>
+          <div class="step-body">
+            <h3>Baixe o arquivo .apk no Chrome</h3>
+            <p>Toque no botão verde acima. Se o Chrome perguntar <em>"O arquivo pode ser nocivo"</em>, toque em <strong>Fazer o download mesmo assim</strong> e depois toque em <strong>Abrir</strong>.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">02</span>
+          <div class="step-body">
+            <h3>Permita a instalação no Android</h3>
+            <p>Ative <strong>Permitir desta fonte</strong> quando solicitado e toque em <strong>Instalar</strong>. Se o Play Protect aparecer, toque em <strong>Mais detalhes → Instalar assim mesmo</strong>.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">03</span>
+          <div class="step-body">
+            <h3>Abra o app e ative sua chave</h3>
+            <p>Abra o aplicativo <strong>Escudo Livre</strong>, digite sua chave <code>ESCUDO-XXXX-XXXX</code> e toque em <strong>Ativar</strong>.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">04</span>
+          <div class="step-body">
+            <h3>Toque em "Ativar Proteção Completa"</h3>
+            <p>Aceite a <strong>VPN Local</strong>, a <strong>Sentinela Visual</strong> e <strong>Sobrepor Apps</strong>. Se aparecer <em>"Configuração restrita"</em> no Android 13+, toque em <strong>Desbloquear no Android (Info do App) → 3 pontinhos (⋮) → Permitir configurações restritas</strong>. Depois defina seu PIN na aba Guardião.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PAINEL 3: IPHONE / IPAD -->
+    <section class="platform-panel hidden" id="panel-iphone">
+      <div class="panel-head">
+        <div>
+          <span class="panel-badge">Apple · iPhone e iPad (iOS 14+)</span>
+          <h2>Como instalar no iPhone / iPad</h2>
+          <p>Perfil DNS seguro oficial da Apple (<code>.mobileconfig</code>) — bloqueia +736.000 sites no Safari, Chrome, aba privada, Wi-Fi e 4G/5G.</p>
+        </div>
+      </div>
+
+      <div class="alert-callout alert-callout--warn">
+        <strong>OBRIGATÓRIO NO IPHONE:</strong> a Apple NÃO aceita arquivos <code>.apk</code> nem <code>.exe</code>. Para o iPhone reconhecer o perfil abaixo, <strong>abra esta página obrigatoriamente no navegador SAFARI (bússola azul)</strong> — não funciona se clicar pelo WhatsApp, Instagram ou Chrome!
+      </div>
+
+      <div class="download-bar">
+        <a id="dlIosBtn" href="/api/ios-profile.mobileconfig" class="btn-green">⬇ Instalar Perfil no iPhone (.mobileconfig)</a>
+        <a id="iosSetupBtn" href="/app" class="btn-dark">🛡️ Configurar Guardião (WhatsApp)</a>
+        <a href="/api/guia/iphone" download="COMO-INSTALAR-IPHONE.txt" class="btn-outline-light">📄 Baixar COMO-INSTALAR-IPHONE.txt</a>
+      </div>
+
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-num">01</span>
+          <div class="step-body">
+            <h3>Abra esta página no navegador Safari</h3>
+            <p>Se você abriu pelo WhatsApp ou Instagram, toque nos 3 pontinhos ou no ícone da bússola e escolha <strong>Abrir no Safari</strong>.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">02</span>
+          <div class="step-body">
+            <h3>Toque no botão verde acima e clique em "Permitir"</h3>
+            <p>O iPhone exibirá o aviso oficial da Apple: <em>"Este site está tentando baixar um perfil de configuração"</em>. Toque em <strong>Permitir</strong> e depois em <strong>Fechar</strong>.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">03</span>
+          <div class="step-body">
+            <h3>Instale nos Ajustes do iPhone</h3>
+            <p>Abra o app <strong>Ajustes</strong> (engrenagem cinza) → toque em <strong>Perfil Baixado</strong> no topo (ou vá em <em>Geral → VPN e Gerenciamento de Dispositivo → Escudo Livre</em>) → toque em <strong>Instalar</strong> → digite a senha do iPhone → <strong>Instalar → OK</strong>.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">04</span>
+          <div class="step-body">
+            <h3>Ative o aviso ao Guardião no WhatsApp</h3>
+            <p>Toque no botão preto <strong>Configurar Guardião (WhatsApp)</strong> acima, salve na Tela de Início pelo Safari e cadastre o número do familiar de confiança.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Biblioteca de Manuais em Arquivo .TXT -->
+    <section class="txt-library">
+      <h3>📄 Manuais de Instalação em Arquivo (.TXT)</h3>
+      <p>Prefere salvar ou enviar as instruções por WhatsApp? Baixe qualquer guia oficial em texto limpo com 1 clique:</p>
+      <div class="txt-grid">
+        <a href="/api/guia/geral" download="LEIA-ME-PRIMEIRO.txt" class="txt-link">
+          <span>LEIA-ME-PRIMEIRO.txt<small>Visão geral das 3 plataformas e ativação</small></span>
+          <span class="txt-tag">BAIXAR TXT</span>
+        </a>
+        <a href="/api/guia/pc" download="COMO-INSTALAR-PC.txt" class="txt-link">
+          <span>COMO-INSTALAR-PC.txt<small>Passo a passo Windows 10 e 11 + SmartScreen</small></span>
+          <span class="txt-tag">BAIXAR TXT</span>
+        </a>
+        <a href="/api/guia/android" download="COMO-INSTALAR-ANDROID.txt" class="txt-link">
+          <span>COMO-INSTALAR-ANDROID.txt<small>Instalação .apk + Play Protect + Permissões</small></span>
+          <span class="txt-tag">BAIXAR TXT</span>
+        </a>
+        <a href="/api/guia/iphone" download="COMO-INSTALAR-IPHONE.txt" class="txt-link">
+          <span>COMO-INSTALAR-IPHONE.txt<small>Instalação no Safari + Ajustes do iOS</small></span>
+          <span class="txt-tag">BAIXAR TXT</span>
+        </a>
+        <a href="/api/guia/atualizar" download="COMO-ATUALIZAR.txt" class="txt-link">
+          <span>COMO-ATUALIZAR.txt<small>Como atualizar sem perder chave nem PIN</small></span>
+          <span class="txt-tag">BAIXAR TXT</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="support-bar">
+      <p>Ficou travado em algum passo? Nossa equipe ajuda você passo a passo pelo WhatsApp:</p>
+      <a href="https://wa.me/5537991377565?text=Ol%C3%A1%20A%20cartada%20Final%20das%20BETS%2C%20preciso%20de%20ajuda%20para%20instalar%20o%20Escudo%20Livre." target="_blank" rel="noopener" class="btn-green">
+        💬 Falar com Suporte no WhatsApp · (37) 99137-7565
+      </a>
+    </div>
+  </main>
+
+  <footer class="hub-footer">
+    Escudo Livre v1.8.5 · <strong>A cartada Final das BETS</strong>
+  </footer>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.platform-tab');
+      const panels = {
+        pc: document.getElementById('panel-pc'),
+        android: document.getElementById('panel-android'),
+        iphone: document.getElementById('panel-iphone')
+      };
+
+      function selectPlatform(name) {
+        tabs.forEach(function (t) {
+          t.classList.toggle('is-active', t.dataset.platform === name);
+        });
+        Object.keys(panels).forEach(function (k) {
+          if (panels[k]) panels[k].classList.toggle('hidden', k !== name);
+        });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          selectPlatform(t.dataset.platform);
+        });
+      });
+
+      // Detecta automaticamente o aparelho do cliente para já abrir na aba certa!
+      const ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        selectPlatform('iphone');
+      } else if (/Android/i.test(ua)) {
+        selectPlatform('android');
+      } else {
+        selectPlatform('pc');
+      }
+
+      // Validação de chave Cakto / links vinculados
+      const params = new URLSearchParams(window.location.search);
+      const pendingCard = document.getElementById('pendingCard');
+      const unlockCard = document.getElementById('unlockCard');
+      const activeKeyBanner = document.getElementById('activeKeyBanner');
+      const validateMsg = document.getElementById('validateMsg');
+      const licenseInput = document.getElementById('licenseInput');
+
+      function applyActiveLicense(code, buyerName, used, max, downloads) {
+        pendingCard.classList.add('hidden');
+        unlockCard.classList.add('hidden');
+        activeKeyBanner.classList.remove('hidden');
+        document.getElementById('activeKeyText').textContent = code;
+        const slots = (used !== undefined && max !== undefined)
+          ? used + ' de ' + max + ' aparelhos ativados'
+          : 'Válida para até 2 aparelhos (PC + Celular)';
+        document.getElementById('activeSlotsText').textContent = (buyerName ? buyerName + ' · ' : '') + slots;
+        if (downloads) {
+          if (downloads.pc) document.getElementById('dlPcBtn').href = downloads.pc;
+          if (downloads.android) document.getElementById('dlAndroidBtn').href = downloads.android;
+          if (downloads.ios) document.getElementById('dlIosBtn').href = downloads.ios;
+          if (downloads.appSetupUrl) document.getElementById('iosSetupBtn').href = downloads.appSetupUrl;
+        }
+        try { localStorage.setItem('escudo_license_code', code); } catch (_e) {}
+      }
+
+      async function validateCode(rawCode) {
+        validateMsg.textContent = '';
+        const clean = String(rawCode || '').trim().toUpperCase();
+        if (!clean) return;
+        try {
+          const res = await fetch('/api/license/validate?code=' + encodeURIComponent(clean));
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.valid) {
+            validateMsg.textContent = data.error || 'Chave inválida ou pausada (reembolso).';
+            return;
+          }
+          applyActiveLicense(data.code, data.buyerName, data.usedDevices, data.maxDevices, data.downloads);
+        } catch (err) {
+          validateMsg.textContent = 'Erro ao verificar chave: ' + err.message;
+        }
+      }
+
+      document.getElementById('validateForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        validateCode(licenseInput.value);
+      });
+
+      document.getElementById('copyKeyBtn').addEventListener('click', function () {
+        const text = document.getElementById('activeKeyText').textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+        this.textContent = '✓ Copiada!';
+        const self = this;
+        setTimeout(function () { self.textContent = 'Copiar chave'; }, 1800);
+      });
+
+      const orderId = params.get('order');
+      const paymentId = params.get('payment_id') || params.get('collection_id') || '';
+      const keyParam = params.get('key') || (function () { try { return localStorage.getItem('escudo_license_code') || ''; } catch (_e) { return ''; } })();
+
+      if (orderId) {
+        pendingCard.classList.remove('hidden');
+        const pollOrder = async function () {
+          try {
+            const url = '/api/order/status?order=' + encodeURIComponent(orderId) +
+              (paymentId ? '&payment_id=' + encodeURIComponent(paymentId) : '');
+            const res = await fetch(url);
+            const data = await res.json().catch(function () { return {}; });
+            if (res.ok && data.paid && data.licenseCode && data.downloads) {
+              applyActiveLicense(data.licenseCode, data.buyerName, 0, 2, data.downloads);
+              return;
+            }
+          } catch (_err) {}
+          setTimeout(pollOrder, 3000);
+        };
+        pollOrder();
+      } else if (keyParam) {
+        licenseInput.value = keyParam;
+        validateCode(keyParam);
+      }
+    })();
+  </script>
+</body>
+</html>

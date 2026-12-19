@@ -12,9 +12,82 @@ const ROOT = path.resolve(__dirname, '..');
 const SHARED = path.join(ROOT, 'shared');
 const EXT = path.join(ROOT, 'pc-extension');
 const ICONS_DIR = path.join(EXT, 'icons');
+const PUBLIC_DIR = path.join(ROOT, 'app', 'public');
+const ANDROID_DIR = path.join(ROOT, 'mobile-android');
+const ANDROID_ASSETS_DIR = path.join(ANDROID_DIR, 'app', 'src', 'main', 'assets');
 
 fs.copyFileSync(path.join(SHARED, 'detector.js'), path.join(EXT, 'detector.js'));
 fs.copyFileSync(path.join(SHARED, 'blocklist.json'), path.join(EXT, 'blocklist.json'));
+
+function fnv1a64Signed(str) {
+  let hash = 0xcbf29ce484222325n;
+  const prime = 0x100000001b3n;
+  const mask = 0xffffffffffffffffn;
+  const buf = Buffer.from(str, 'utf8');
+  for (let i = 0; i < buf.length; i++) {
+    hash ^= BigInt(buf[i]);
+    hash = (hash * prime) & mask;
+  }
+  return BigInt.asIntN(64, hash);
+}
+
+// Sincroniza a interface do Escudo Livre para dentro do App nativo Android (assets/)
+if (fs.existsSync(ANDROID_DIR) && fs.existsSync(PUBLIC_DIR)) {
+  const androidSharedDir = path.join(ANDROID_ASSETS_DIR, 'shared');
+  fs.mkdirSync(androidSharedDir, { recursive: true });
+  for (const fname of ['index.html', 'styles.css', 'app.js', 'icon.svg', 'manifest.webmanifest']) {
+    const src = path.join(PUBLIC_DIR, fname);
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(ANDROID_ASSETS_DIR, fname));
+    }
+  }
+  fs.copyFileSync(path.join(SHARED, 'detector.js'), path.join(androidSharedDir, 'detector.js'));
+  const blocklistJsonPath = path.join(SHARED, 'blocklist.json');
+  if (fs.existsSync(blocklistJsonPath)) {
+    fs.copyFileSync(blocklistJsonPath, path.join(ANDROID_ASSETS_DIR, 'blocklist.json'));
+  }
+
+  // Gera indice binario comprimido de 64 bits (FNV-1a ordenado) para o APK filtrar 736k+ dominios offline
+  const megaPath = path.join(SHARED, 'blocklist-mega.txt');
+  const hashSet = new Set();
+  const addDomainHash = (raw) => {
+    const clean = String(raw || '').trim().toLowerCase().replace(/^www\./, '').replace(/\.$/, '');
+    if (!clean || clean.startsWith('#') || !clean.includes('.')) return;
+    hashSet.add(fnv1a64Signed(clean));
+  };
+
+  if (fs.existsSync(blocklistJsonPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(blocklistJsonPath, 'utf8'));
+      if (Array.isArray(parsed.domains)) {
+        for (const d of parsed.domains) addDomainHash(d);
+      }
+    } catch (_err) {}
+  }
+
+  if (fs.existsSync(megaPath)) {
+    const lines = fs.readFileSync(megaPath, 'utf8').split(/\r?\n/);
+    for (const line of lines) addDomainHash(line);
+  }
+
+  if (hashSet.size > 0) {
+    const sorted = Array.from(hashSet);
+    sorted.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    const bin = Buffer.alloc(4 + sorted.length * 8);
+    bin.writeUInt32BE(sorted.length, 0);
+    for (let i = 0; i < sorted.length; i++) {
+      bin.writeBigInt64BE(sorted[i], 4 + i * 8);
+    }
+    const oldGzPath = path.join(ANDROID_ASSETS_DIR, 'blocklist-hashes.bin.gz');
+    if (fs.existsSync(oldGzPath)) {
+      fs.unlinkSync(oldGzPath);
+    }
+    const outBinPath = path.join(ANDROID_ASSETS_DIR, 'blocklist-hashes.bin');
+    fs.writeFileSync(outBinPath, bin);
+    const mb = (bin.length / (1024 * 1024)).toFixed(2);
+    console.log(`[Escudo Livre] Indice binario gerado: ${sorted.length} dominios (${mb} MB) em blocklist-hashes.bin.`);
+  }
+}
 
 function crc32(buf) {
   let crc = 0xffffffff;
@@ -114,4 +187,22 @@ for (const size of [16, 48, 128]) {
   fs.writeFileSync(path.join(ICONS_DIR, `icon${size}.png`), renderShieldPng(size));
 }
 
-console.log('[Escudo Livre] Arquivos compartilhados e icones PNG sincronizados em pc-extension/.');
+if (fs.existsSync(ANDROID_DIR)) {
+  const androidResDir = path.join(ANDROID_DIR, 'app', 'src', 'main', 'res');
+  const mipmapDensities = [
+    ['mipmap-mdpi', 48],
+    ['mipmap-hdpi', 72],
+    ['mipmap-xhdpi', 96],
+    ['mipmap-xxhdpi', 144],
+    ['mipmap-xxxhdpi', 192]
+  ];
+  for (const [folder, sz] of mipmapDensities) {
+    const outDir = path.join(androidResDir, folder);
+    fs.mkdirSync(outDir, { recursive: true });
+    const pngBuf = renderShieldPng(sz);
+    fs.writeFileSync(path.join(outDir, 'ic_launcher.png'), pngBuf);
+    fs.writeFileSync(path.join(outDir, 'ic_launcher_round.png'), pngBuf);
+  }
+}
+
+console.log('[Escudo Livre] Arquivos compartilhados e icones PNG sincronizados em pc-extension/ e mobile-android/.');

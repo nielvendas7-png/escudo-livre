@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#062c25"/>
+      <stop offset="52%" stop-color="#0e5b4d"/>
+      <stop offset="100%" stop-color="#0a3b34"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="22%" r="65%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#062c25" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldStroke" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <rect width="128" height="128" rx="30" fill="url(#glow)"/>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="none" stroke="#5eead4" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M64 18 L101 32.5 V62 C101 86.5 85.5 103.5 64 111.5 C42.5 103.5 27 86.5 27 62 V32.5 Z" fill="url(#shieldFill)" stroke="url(#shieldStroke)" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M64 26 L93 37.5 V61 C93 80.5 80.5 94.5 64 101.5 C47.5 94.5 35 80.5 35 61 V37.5 Z" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M47 64 L59 76 L83 50" fill="none" stroke="#f0fdfa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
