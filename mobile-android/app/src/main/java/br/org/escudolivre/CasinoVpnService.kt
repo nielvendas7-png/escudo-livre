@@ -150,12 +150,12 @@ class CasinoVpnService : VpnService() {
             return
         }
         if (isRunning.get()) return
-        startForeground(1001, buildNotification("Escudo Livre ativo — bloqueando cassinos online"))
+        startForeground(1001, buildNotification("Cartada Final ativo — bloqueando cassinos online"))
 
         Thread { CasinoDetector.ensureLoaded(applicationContext) }.start()
 
         val builder = Builder()
-            .setSession("Escudo Livre")
+            .setSession("Cartada Final")
             .addAddress(VPN_ADDRESS, 32)
             .addDnsServer(VIRTUAL_DNS)
             .addRoute(VIRTUAL_DNS, 32)
@@ -633,12 +633,12 @@ class CasinoVpnService : VpnService() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Proteção Escudo Livre",
+                "Proteção Cartada Final",
                 NotificationManager.IMPORTANCE_LOW
             )
             getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
             return Notification.Builder(this, CHANNEL_ID)
-                .setContentTitle("Escudo Livre")
+                .setContentTitle("Cartada Final")
                 .setContentText(text)
                 .setSmallIcon(android.R.drawable.ic_lock_lock)
                 .setOngoing(true)
@@ -646,7 +646,7 @@ class CasinoVpnService : VpnService() {
         }
         @Suppress("DEPRECATION")
         return Notification.Builder(this)
-            .setContentTitle("Escudo Livre")
+            .setContentTitle("Cartada Final")
             .setContentText(text)
             .setSmallIcon(android.R.drawable.ic_lock_lock)
             .setOngoing(true)

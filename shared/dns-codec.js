@@ -125,7 +125,7 @@ function buildIosMobileConfig({ host, profileId }) {
       <key>PayloadDescription</key>
       <string>Bloqueia cassinos online e clones clandestinos (736k+ dominios + motor inteligente) e avisa o Guardiao no WhatsApp.</string>
       <key>PayloadDisplayName</key>
-      <string>Escudo Livre — DNS Anti-Cassino</string>
+      <string>Cartada Final — DNS Anti-Cassino</string>
       <key>PayloadIdentifier</key>
       <string>br.org.escudolivre.dns.${escapeXml(safeProfile)}</string>
       <key>PayloadType</key>
@@ -137,13 +137,13 @@ function buildIosMobileConfig({ host, profileId }) {
     </dict>
   </array>
   <key>PayloadDescription</key>
-  <string>Ativa a protecao permanente do Escudo Livre no iPhone (Safari, Chrome, Aba Privada, Wi-Fi e 4G/5G) com alerta automatico ao Guardiao.</string>
+  <string>Ativa a protecao permanente do Cartada Final no iPhone (Safari, Chrome, Aba Privada, Wi-Fi e 4G/5G) com alerta automatico ao Guardiao.</string>
   <key>PayloadDisplayName</key>
-  <string>Escudo Livre — Protecao Anti-Cassino</string>
+  <string>Cartada Final — Protecao Anti-Cassino</string>
   <key>PayloadIdentifier</key>
   <string>br.org.escudolivre.profile.${escapeXml(safeProfile)}</string>
   <key>PayloadOrganization</key>
-  <string>Escudo Livre</string>
+  <string>Cartada Final</string>
   <key>PayloadRemovalDisallowed</key>
   <false/>
   <key>PayloadType</key>

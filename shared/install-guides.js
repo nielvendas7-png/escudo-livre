@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Guias oficiais de instalacao (.txt) do Escudo Livre v1.8.5 — A cartada Final das BETS.
+ * Guias oficiais de instalacao (.txt) do Cartada Final v1.8.5 — A cartada Final das BETS.
  * Servidos em /api/guia/:slug e tambem exportados para a pasta Escudo-Livre-Instaladores.
  */
 
@@ -19,11 +19,11 @@ const INSTALL_GUIDES = {
     title: 'Guia Geral — Leia Primeiro',
     content: [
       '====================================================================',
-      '  ESCUDO LIVRE v1.8.5 — A cartada Final das BETS',
+      '  CARTADA FINAL v1.8.5 — A cartada Final das BETS',
       '  GUIA GERAL DE INSTALACAO (PC WINDOWS, ANDROID E IPHONE)',
       '====================================================================',
       '',
-      'Obrigado por adquirir o Escudo Livre!',
+      'Obrigado por adquirir o Cartada Final!',
       'Sua compra inclui acesso para ate 2 aparelhos (ex: 1 PC + 1 Celular)',
       'com bloqueio de +736.000 sites de apostas, Sentinela Visual e',
       'alertas automaticos no WhatsApp do Guardiao.',
@@ -50,7 +50,7 @@ const INSTALL_GUIDES = {
       '--------------------------------------------------------------------',
       '  ATIVACAO DA SUA CHAVE (ESCUDO-XXXX-XXXX)',
       '--------------------------------------------------------------------',
-      '  Ao abrir o Escudo Livre no PC ou no Android, digite a chave',
+      '  Ao abrir o Cartada Final no PC ou no Android, digite a chave',
       '  ESCUDO-XXXX-XXXX entregue apos a sua compra na Cakto.',
       '  * Importante: a garantia incondicional de 7 dias e feita direto',
       '    pela Cakto. Chaves canceladas/reembolsadas sao pausadas',
@@ -71,7 +71,7 @@ const INSTALL_GUIDES = {
     title: 'Como Instalar no PC Windows',
     content: [
       '====================================================================',
-      '  COMO INSTALAR O ESCUDO LIVRE NO PC (WINDOWS 10 / 11)',
+      '  COMO INSTALAR O CARTADA FINAL NO PC (WINDOWS 10 / 11)',
       '  A cartada Final das BETS — v1.8.5',
       '====================================================================',
       '',
@@ -89,13 +89,13 @@ const INSTALL_GUIDES = {
       '  3. Quando o Windows pedir permissao de Administrador, clique em "Sim".',
       '',
       'PASSO 3 — CONCLUA A INSTALACAO',
-      '  1. Clique em "Instalar Escudo Livre".',
+      '  1. Clique em "Instalar Cartada Final".',
       '  2. Aguarde a barra chegar em 100% (leva cerca de 20 segundos).',
       '  3. O sistema instala o bloqueio de +736.000 sites, a Sentinela',
       '     Visual e o inicio automatico junto com o Windows.',
       '',
       'PASSO 4 — ATIVE SUA CHAVE E CONFIGURE O GUARDIAO',
-      '  1. O painel do Escudo Livre abrira automaticamente no navegador.',
+      '  1. O painel do Cartada Final abrira automaticamente no navegador.',
       '  2. Digite sua chave ESCUDO-XXXX-XXXX (recebida na compra Cakto)',
       '     e clique em "Ativar".',
       '  3. Na aba "Guardiao", cadastre o nome, o WhatsApp do familiar',
@@ -112,7 +112,7 @@ const INSTALL_GUIDES = {
     title: 'Como Instalar no Celular Android',
     content: [
       '====================================================================',
-      '  COMO INSTALAR O ESCUDO LIVRE NO CELULAR ANDROID',
+      '  COMO INSTALAR O CARTADA FINAL NO CELULAR ANDROID',
       '  A cartada Final das BETS — v1.8.5',
       '====================================================================',
       '',
@@ -134,7 +134,7 @@ const INSTALL_GUIDES = {
       '     -> Toque em "Mais detalhes" e depois em "Instalar assim mesmo".',
       '',
       'PASSO 3 — ATIVE SUA CHAVE ESCUDO-XXXX-XXXX',
-      '  1. Abra o app "Escudo Livre" na tela do celular.',
+      '  1. Abra o app "Cartada Final" na tela do celular.',
       '  2. Digite sua chave ESCUDO-XXXX-XXXX recebida na compra da Cakto',
       '     e toque em "Ativar".',
       '',
@@ -161,7 +161,7 @@ const INSTALL_GUIDES = {
     title: 'Como Instalar no iPhone / iPad (iOS)',
     content: [
       '====================================================================',
-      '  COMO INSTALAR O ESCUDO LIVRE NO IPHONE / IPAD (APPLE iOS)',
+      '  COMO INSTALAR O CARTADA FINAL NO IPHONE / IPAD (APPLE iOS)',
       '  A cartada Final das BETS — v1.8.5',
       '====================================================================',
       '',
@@ -188,7 +188,7 @@ const INSTALL_GUIDES = {
       '  1. Feche o Safari e abra o aplicativo "Ajustes" (engrenagem cinza).',
       '  2. Logo no topo vai aparecer "Perfil Baixado" — toque nele!',
       '     (Se nao aparecer no topo, va em: Ajustes -> Geral ->',
-      '      VPN e Gerenciamento de Dispositivo -> Escudo Livre).',
+      '      VPN e Gerenciamento de Dispositivo -> Cartada Final).',
       '  3. Toque em "Instalar" no canto superior direito.',
       '  4. Digite o codigo de desbloqueio do seu iPhone.',
       '  5. Toque novamente em "Instalar" -> "Instalar" -> "OK".',
@@ -213,7 +213,7 @@ const INSTALL_GUIDES = {
     title: 'Como Atualizar Sem Perder Dados',
     content: [
       '====================================================================',
-      '  COMO ATUALIZAR O ESCUDO LIVRE SEM PERDER SUA CHAVE OU PIN',
+      '  COMO ATUALIZAR O CARTADA FINAL SEM PERDER SUA CHAVE OU PIN',
       '  A cartada Final das BETS — v1.8.5',
       '====================================================================',
       '',

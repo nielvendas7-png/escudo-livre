@@ -1,5 +1,5 @@
 /* ==========================================================================
-   A cartada Final das BETS — Escudo Livre
+   A cartada Final das BETS — Cartada Final
    CONFIGURAÇÃO RÁPIDA:
    1) Cole seu link oficial de pagamento da Cakto abaixo em CAKTO_CHECKOUT_URL.
    2) Opcional: cole o link embed do seu vídeo (YouTube/Vimeo/Panda/VTurb) em VSL_EMBED_URL.
@@ -76,11 +76,11 @@
         heroVsl.innerHTML =
           '<iframe src="' +
           VSL_EMBED_URL +
-          '" title="Apresentação Escudo Livre" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+          '" title="Apresentação Cartada Final" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
         heroVsl.style.padding = '0';
         return;
       }
-      openDemoModal('Como o Escudo Livre protege seu celular e PC em 3 passos');
+      openDemoModal('Como o Cartada Final protege seu celular e PC em 3 passos');
     });
   }
 

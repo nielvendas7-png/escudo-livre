@@ -726,7 +726,7 @@ function getLocalMachineDeviceId() {
 
 function buildWhatsappReactivationUrl(deviceId) {
   const shortId = String(deviceId || 'APP').slice(-8).toUpperCase();
-  const text = `Olá ${DEVELOPER_NAME}! Preciso de ajuda com minha chave de ativação do Escudo Livre. ID do aparelho: ${shortId}`;
+  const text = `Olá ${DEVELOPER_NAME}! Preciso de ajuda com minha chave de ativação do Cartada Final. ID do aparelho: ${shortId}`;
   return `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent(text)}`;
 }
 
@@ -1211,7 +1211,7 @@ function createServer(options = {}) {
           const platformLabel =
             platform === 'android' ? 'celular Android' : platform === 'windows' ? 'PC Windows' : platform;
           const mins = Math.max(1, Math.round((nowMs - Number(info.lastSeenAt)) / 60000));
-          const msg = `🚨 ALERTA URGENTE: ${formatWhoLabel(prof)} parou de enviar sinal de vida no ${platformLabel} há ${mins} min (o Escudo Livre pode ter sido desinstalado, fechado à força ou perdido a conexão).`;
+          const msg = `🚨 ALERTA URGENTE: ${formatWhoLabel(prof)} parou de enviar sinal de vida no ${platformLabel} há ${mins} min (o Cartada Final pode ter sido desinstalado, fechado à força ou perdido a conexão).`;
           await dispatchAlert(prof, 'tamper_attempt', msg);
           dirty = true;
         }
@@ -2447,7 +2447,7 @@ function createServer(options = {}) {
         const prefPayload = {
           items: [
             {
-              title: 'Escudo Livre — Proteção Anti-Cassino (PC + Android + iPhone)',
+              title: 'Cartada Final — Proteção Anti-Cassino (PC + Android + iPhone)',
               quantity: 1,
               currency_id: 'BRL',
               unit_price: priceBRL

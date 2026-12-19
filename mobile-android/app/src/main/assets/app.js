@@ -253,7 +253,7 @@ function handleNativeOfflineApi(reqPath, options = {}) {
     saveNativeState(state);
     return {
       ok: true,
-      message: 'Escudo Livre ativado! Libere agora as permissões no aparelho.',
+      message: 'Cartada Final ativado! Libere agora as permissões no aparelho.',
       state
     };
   }
@@ -427,7 +427,7 @@ function buildWhatsappHelpUrl(phone, guardianName) {
   if (!digits) return '';
   const fullPhone = digits.length <= 11 ? '55' + digits : digits;
   const text = encodeURIComponent(
-    `Oi ${guardianName || ''}, estou com vontade forte de apostar agora e acionei o Escudo Livre. Pode falar comigo um minuto?`.trim()
+    `Oi ${guardianName || ''}, estou com vontade forte de apostar agora e acionei o Cartada Final. Pode falar comigo um minuto?`.trim()
   );
   return `https://wa.me/${fullPhone}?text=${text}`;
 }
@@ -435,9 +435,9 @@ function buildWhatsappHelpUrl(phone, guardianName) {
 function buildMailtoHelpUrl(email, guardianName) {
   const clean = String(email || '').trim();
   if (!clean || !clean.includes('@')) return '';
-  const subject = encodeURIComponent('Escudo Livre — Preciso de apoio agora');
+  const subject = encodeURIComponent('Cartada Final — Preciso de apoio agora');
   const body = encodeURIComponent(
-    `Oi ${guardianName || ''},\n\nEstou passando por uma vontade forte de apostar agora e acionei o SOS do Escudo Livre. Se puder, me manda uma mensagem.\n\nObrigado.`
+    `Oi ${guardianName || ''},\n\nEstou passando por uma vontade forte de apostar agora e acionei o SOS do Cartada Final. Se puder, me manda uma mensagem.\n\nObrigado.`
   );
   return `mailto:${clean}?subject=${subject}&body=${body}`;
 }
@@ -592,7 +592,7 @@ function renderState(state) {
   const waPrev = $('waMessagePreview');
   if (waPrev) {
     const who = state.userName ? `${state.userName} (seu ${state.guardianRelation || 'familiar'})` : `Seu ${state.guardianRelation || 'familiar'}`;
-    waPrev.textContent = `"Escudo Livre — Aviso de Apoio: ${who} tentou acessar ou pesquisar um site de apostas agora. O acesso foi bloqueado automaticamente. Se puder, ligue ou mande uma mensagem com carinho."`;
+    waPrev.textContent = `"Cartada Final — Aviso de Apoio: ${who} tentou acessar ou pesquisar um site de apostas agora. O acesso foi bloqueado automaticamente. Se puder, ligue ou mande uma mensagem com carinho."`;
   }
   $('notifyPanicCheck').checked = state.guardianNotifyOnPanic !== false;
   $('notifyUnlockCheck').checked = state.guardianNotifyOnUnlock !== false;
@@ -936,7 +936,7 @@ function refreshLicenseUi(serverTrial) {
         openBtn.textContent = 'Ativar chave';
       }
     } else {
-      statusTxt.textContent = '✓ Escudo Livre Ativo';
+      statusTxt.textContent = '✓ Cartada Final Ativo';
       subTxt.textContent = 'A cartada Final das BETS';
       if (openBtn) {
         openBtn.classList.remove('hidden');
@@ -966,7 +966,7 @@ function refreshLicenseUi(serverTrial) {
         } else if (lic.status === 'tampered') {
           titleEl.textContent = 'Verificação de Segurança';
         } else {
-          titleEl.textContent = 'Ativar Escudo Livre';
+          titleEl.textContent = 'Ativar Cartada Final';
         }
       }
       if (subEl) {

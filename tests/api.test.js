@@ -499,7 +499,7 @@ test('Sistema comercial: loja, Mercado Pago checkout/webhook, Kiwify, limite de 
       const pageRes = await fetch(`${baseUrl}${p}`);
       assert.equal(pageRes.status, 200);
       const html = await pageRes.text();
-      assert.ok(html.includes('Escudo Livre'));
+      assert.ok(html.includes('Cartada Final'));
     }
 
     // 2. Config da loja retorna R$ 69,90
@@ -974,7 +974,7 @@ test('Manifesto de atualizacao (/api/version): retorna versoes PC/Android e link
     assert.equal(st.appVersion, '1.8.5');
 
     // Guias oficiais .txt das 3 plataformas respondem 200 text/plain
-    for (const [slug, expectedWord] of [['geral', 'ESCUDO LIVRE'], ['pc', 'Windows'], ['android', 'Android'], ['iphone', 'SAFARI'], ['atualizar', 'ATUALIZAR']]) {
+    for (const [slug, expectedWord] of [['geral', 'CARTADA FINAL'], ['pc', 'Windows'], ['android', 'Android'], ['iphone', 'SAFARI'], ['atualizar', 'ATUALIZAR']]) {
       const gRes = await fetch(`${srv.baseUrl}/api/guia/${slug}`);
       assert.equal(gRes.status, 200);
       assert.ok((gRes.headers.get('content-type') || '').includes('text/plain'));

@@ -369,7 +369,7 @@ class MainActivity : AppCompatActivity() {
         }
         guidedActivationActive = false
         waitingForSettingsReturn = false
-        Toast.makeText(this, "Proteção completa do Escudo Livre ativada!", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Proteção completa do Cartada Final ativada!", Toast.LENGTH_SHORT).show()
         notifyWebResume()
     }
 
@@ -704,7 +704,7 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 Toast.makeText(
                     this@MainActivity,
-                    "Ative 'Permitir sobreposição a outros apps' para o Escudo Livre fechar sites de aposta na hora.",
+                    "Ative 'Permitir sobreposição a outros apps' para o Cartada Final fechar sites de aposta na hora.",
                     Toast.LENGTH_LONG
                 ).show()
                 val intent = Intent(
@@ -720,7 +720,7 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 Toast.makeText(
                     this@MainActivity,
-                    "Toque na engrenagem de Escudo Livre e ative 'VPN sempre ativa'.",
+                    "Toque na engrenagem de Cartada Final e ative 'VPN sempre ativa'.",
                     Toast.LENGTH_LONG
                 ).show()
                 startActivity(Intent(Settings.ACTION_VPN_SETTINGS))

@@ -235,7 +235,7 @@ $SafeUrlSkipPattern = "(localhost|127\.0\.0\.1|onrender\.com|kiwify\.|gov\.br|cv
 $LastIntervention = [DateTime]::MinValue
 
 Write-Host "==============================================================" -ForegroundColor Cyan
-Write-Host "  ESCUDO LIVRE - SENTINELA VISUAL ATIVO (OCR pt-BR Local)" -ForegroundColor Cyan
+Write-Host "  CARTADA FINAL - SENTINELA VISUAL ATIVO (OCR pt-BR Local)" -ForegroundColor Cyan
 Write-Host "==============================================================" -ForegroundColor Cyan
 Write-Host "  - Foco total : monitora APENAS navegadores (nao atrapalha Word, Excel, trabalho, jogos ou outros apps)."
 Write-Host "  - Privacidade: prints processados apenas na RAM (nunca salvos em disco)."
@@ -265,7 +265,7 @@ while ($true) {
         $sb = New-Object System.Text.StringBuilder 512
         [void][EscudoWin32]::GetWindowText($hwnd, $sb, 512)
         $title = $sb.ToString().Trim()
-        if (-not $title -or $title -match "Escudo Livre|localhost:3845|127\.0\.0\.1:3845|sos=1|chrome-extension") { continue }
+        if (-not $title -or $title -match "Cartada Final|Escudo Livre|localhost:3845|127\.0\.0\.1:3845|sos=1|chrome-extension") { continue }
 
         $browserUrl = Get-BrowserAddressBarUrl $hwnd
         if ($browserUrl -and $browserUrl -match "localhost:3845|127\.0\.0\.1:3845|sos=1|chrome-extension") { continue }

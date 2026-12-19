@@ -512,7 +512,7 @@ class VisualSentinelService : Service() {
             text = if (isTamper) {
                 "🔒 DESINSTALAÇÃO BLOQUEADA\n\nProtegido pelo PIN do Guardião.\nSeu familiar foi avisado no WhatsApp.\n\nSomente o Guardião pode pausar ou remover o Escudo Livre."
             } else {
-                "🛡️ Cassino bloqueado pelo Escudo Livre\n\nLink salvo no banco de dados:\n$primaryDomain\n\nSaindo do site agora..."
+                "🛡️ Cassino bloqueado pelo Cartada Final\n\nLink salvo no banco de dados:\n$primaryDomain\n\nSaindo do site agora..."
             }
             setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f)
@@ -626,7 +626,7 @@ class VisualSentinelService : Service() {
             val nm = getSystemService(NotificationManager::class.java)
             val fgChannel = NotificationChannel(
                 CHANNEL_FG_ID,
-                "Sentinela Visual Escudo Livre",
+                "Sentinela Visual Cartada Final",
                 NotificationManager.IMPORTANCE_LOW
             )
             val alertChannel = NotificationChannel(
@@ -649,7 +649,7 @@ class VisualSentinelService : Service() {
             Notification.Builder(this)
         }
         return builder
-            .setContentTitle("Escudo Livre — Sentinela Visual")
+            .setContentTitle("Cartada Final — Sentinela Visual")
             .setContentText(text)
             .setSmallIcon(android.R.drawable.ic_lock_lock)
             .setOngoing(true)

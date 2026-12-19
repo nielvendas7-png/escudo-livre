@@ -51,7 +51,7 @@ namespace EscudoLivreUpdater
         public UpdaterForm(bool autoStart)
         {
             _autoStart = autoStart;
-            Text = "Escudo Livre — Atualizador Oficial";
+            Text = "Cartada Final — Atualizador Oficial";
             ClientSize = new Size(520, 340);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
@@ -116,7 +116,7 @@ namespace EscudoLivreUpdater
             };
 
             Label title = new Label();
-            title.Text = "Atualizar Escudo Livre";
+            title.Text = "Atualizar Cartada Final";
             title.BackColor = Color.Transparent;
             title.ForeColor = Color.White;
             title.Font = new Font("Segoe UI", 16.5f, FontStyle.Bold);
@@ -147,7 +147,7 @@ namespace EscudoLivreUpdater
 
             Label info = new Label();
             info.Text =
-                "• Baixa automaticamente a versão mais recente do Escudo Livre\n" +
+                "• Baixa automaticamente a versão mais recente do Cartada Final\n" +
                 "• Preserva seu PIN do Guardião, conexão do WhatsApp e licença\n" +
                 "• Reinicia a proteção 24h automaticamente ao concluir";
             info.ForeColor = ColorTranslator.FromHtml("#334B45");
@@ -299,7 +299,7 @@ namespace EscudoLivreUpdater
                 SetProgress(5, "Verificando versão mais recente no servidor...");
                 string downloadUrl = ResolveDownloadUrl();
 
-                SetProgress(10, "Baixando nova versão do Escudo Livre...");
+                SetProgress(10, "Baixando nova versão do Cartada Final...");
                 HttpWebRequest req = (HttpWebRequest)WebRequest.Create(downloadUrl);
                 req.AllowAutoRedirect = true;
                 req.Timeout = 20000;
@@ -371,7 +371,7 @@ namespace EscudoLivreUpdater
                     MessageBox.Show(
                         this,
                         "Não foi possível baixar a atualização:\n\n" + ex.Message,
-                        "Escudo Livre — Erro na Atualização",
+                        "Cartada Final — Erro na Atualização",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error
                     );

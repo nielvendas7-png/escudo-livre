@@ -85,7 +85,7 @@ object LicenseGuard {
     fun getWhatsappUrl(context: Context): String {
         val devId = getHardwareDeviceId(context)
         val shortId = devId.takeLast(8).uppercase()
-        val msg = "Olá A cartada Final das BETS! Preciso de ajuda com minha chave de ativação do Escudo Livre. ID do aparelho: $shortId"
+        val msg = "Olá A cartada Final das BETS! Preciso de ajuda com minha chave de ativação do Cartada Final. ID do aparelho: $shortId"
         val enc = try {
             URLEncoder.encode(msg, "UTF-8")
         } catch (_: Exception) {

@@ -56,8 +56,8 @@ namespace EscudoLivreInstaller
             _autoUpdate = autoUpdate;
             _isUpgrade = autoUpdate || (Directory.Exists(_installDir) && File.Exists(Path.Combine(_installDir, "app", "server.js")));
             Text = _isUpgrade
-                ? "Escudo Livre — Atualizador para Windows"
-                : "Escudo Livre — Instalador para Windows";
+                ? "Cartada Final — Atualizador para Windows"
+                : "Cartada Final — Instalador para Windows";
             ClientSize = new Size(540, 420);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
@@ -136,7 +136,7 @@ namespace EscudoLivreInstaller
             };
 
             Label headerTitle = new Label();
-            headerTitle.Text = "Escudo Livre";
+            headerTitle.Text = "Cartada Final";
             headerTitle.BackColor = Color.Transparent;
             headerTitle.ForeColor = Color.White;
             headerTitle.Font = new Font("Segoe UI", 18f, FontStyle.Bold);
@@ -216,7 +216,7 @@ namespace EscudoLivreInstaller
             card.Controls.Add(_progressBar);
 
             _installButton = new Button();
-            _installButton.Text = _isUpgrade ? "Atualizar Escudo Livre" : "Instalar Escudo Livre";
+            _installButton.Text = _isUpgrade ? "Atualizar Cartada Final" : "Instalar Cartada Final";
             _installButton.BackColor = ColorTranslator.FromHtml("#146C5E");
             _installButton.ForeColor = Color.White;
             _installButton.FlatStyle = FlatStyle.Flat;
@@ -273,10 +273,10 @@ namespace EscudoLivreInstaller
             string tempZip = Path.Combine(Path.GetTempPath(), "escudo-payload-" + Guid.NewGuid().ToString("N") + ".zip");
             try
             {
-                SetProgress(10, "Encerrando processos antigos do Escudo Livre (se houver)...");
+                SetProgress(10, "Encerrando processos antigos do Cartada Final (se houver)...");
                 StopExistingServices();
 
-                SetProgress(25, "Preparando arquivos do Escudo Livre em Program Files...");
+                SetProgress(25, "Preparando arquivos do Cartada Final em Program Files...");
                 ExtractEmbeddedPayload(tempZip);
 
                 SetProgress(55, "Criando atalhos na Área de Trabalho e no Menu Iniciar...");
@@ -287,8 +287,8 @@ namespace EscudoLivreInstaller
                 RunShieldSetup();
 
                 SetProgress(100, _isUpgrade
-                    ? "Escudo Livre atualizado com sucesso! Seus dados e PIN foram preservados."
-                    : "Escudo Livre instalado e ativo! Conclua a configuração na janela que abriu.");
+                    ? "Cartada Final atualizado com sucesso! Seus dados e PIN foram preservados."
+                    : "Cartada Final instalado e ativo! Conclua a configuração na janela que abriu.");
                 BeginInvoke((Action)delegate
                 {
                     _installing = false;
@@ -309,7 +309,7 @@ namespace EscudoLivreInstaller
                     MessageBox.Show(
                         this,
                         "Não foi possível concluir a instalação:\n\n" + ex.Message,
-                        "Escudo Livre — Erro",
+                        "Cartada Final — Erro",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error
                     );
@@ -473,7 +473,7 @@ namespace EscudoLivreInstaller
             }
             if (!string.IsNullOrEmpty(desktop))
             {
-                CreateShortcut(Path.Combine(desktop, "Escudo Livre.lnk"), startBat, _installDir, icoPath, "Abrir Escudo Livre", 7);
+                CreateShortcut(Path.Combine(desktop, "Cartada Final.lnk"), startBat, _installDir, icoPath, "Abrir Escudo Livre", 7);
             }
 
             string programs = Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms);
@@ -483,13 +483,13 @@ namespace EscudoLivreInstaller
             }
             if (!string.IsNullOrEmpty(programs))
             {
-                string menuDir = Path.Combine(programs, "Escudo Livre");
+                string menuDir = Path.Combine(programs, "Cartada Final");
                 Directory.CreateDirectory(menuDir);
-                CreateShortcut(Path.Combine(menuDir, "Escudo Livre.lnk"), startBat, _installDir, icoPath, "Abrir Escudo Livre", 7);
+                CreateShortcut(Path.Combine(menuDir, "Cartada Final.lnk"), startBat, _installDir, icoPath, "Abrir Escudo Livre", 7);
                 string updaterExe = Path.Combine(_installDir, "EscudoLivre-Atualizador-PC.exe");
                 if (File.Exists(updaterExe))
                 {
-                    CreateShortcut(Path.Combine(menuDir, "Atualizar Escudo Livre.lnk"), updaterExe, _installDir, icoPath, "Atualizar o Escudo Livre mantendo PIN e dados", 1);
+                    CreateShortcut(Path.Combine(menuDir, "Atualizar Cartada Final.lnk"), updaterExe, _installDir, icoPath, "Atualizar o Escudo Livre mantendo PIN e dados", 1);
                 }
                 CreateShortcut(Path.Combine(menuDir, "Remover Blindagem (PIN do Guardião).lnk"), removeBat, _installDir, icoPath, "Remover proteção com o PIN do Guardião", 1);
             }
@@ -523,9 +523,9 @@ namespace EscudoLivreInstaller
                 using (RegistryKey key = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\EscudoLivre"))
                 {
                     if (key == null) return;
-                    key.SetValue("DisplayName", "Escudo Livre");
+                    key.SetValue("DisplayName", "Cartada Final");
                     key.SetValue("DisplayVersion", "1.8.5");
-                    key.SetValue("Publisher", "A cartada Final das BETS — Escudo Livre");
+                    key.SetValue("Publisher", "A cartada Final das BETS — Cartada Final");
                     key.SetValue("DisplayIcon", Path.Combine(_installDir, "escudo.ico"));
                     key.SetValue("InstallLocation", _installDir);
                     key.SetValue("UninstallString", "cmd.exe /c \"\"" + Path.Combine(_installDir, "Remover-Blindagem.bat") + "\"\"");

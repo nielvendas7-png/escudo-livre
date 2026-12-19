@@ -30,7 +30,7 @@ object ScreenCasinoAnalyzer {
     )
 
     // Regras anti-desinstalacao / anti-sabotagem quando o app esta travado pelo PIN do Guardiao
-    private val escudoNameRegex = Regex("escud[o0]\\s*livr[e3]?|br\\.org\\.escudolivre", RegexOption.IGNORE_CASE)
+    private val escudoNameRegex = Regex("cartad[a4]\\s*fin[a4]l|escud[o0]\\s*livr[e3]?|br\\.org\\.escudolivre", RegexOption.IGNORE_CASE)
     private val uninstallOrStopRegex = Regex(
         "\\b(desinstalar|excluir|remover|apagar|desativar|uninstall|delete|remove)\\b|for[cç]ar\\s*parada|limpar\\s*(dados|armazenamento|cache)|informa[cç][oõ]es\\s*do\\s*app|detalhes\\s*do\\s*app|armazenamento\\s*e\\s*cache|force\\s*stop|clear\\s*(data|storage)|app\\s*info|deseja\\s*desinstalar|quer\\s*desinstalar|desinstalar\\s*este",
         RegexOption.IGNORE_CASE
@@ -161,7 +161,7 @@ object ScreenCasinoAnalyzer {
                 return VisualResult(
                     blocked = true,
                     score = 100,
-                    reasons = listOf("Tentativa de desinstalar ou desligar o Escudo Livre"),
+                    reasons = listOf("Tentativa de desinstalar ou desligar o Cartada Final"),
                     detectedDomain = null,
                     isTamperAttempt = true
                 )
