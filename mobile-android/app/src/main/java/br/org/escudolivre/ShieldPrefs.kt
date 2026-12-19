@@ -15,7 +15,7 @@ object ShieldPrefs {
     private const val KEY_PROFILE_ID = "profile_id"
     private const val KEY_LOCAL_STATE = "local_app_state_json"
     private const val KEY_LEARNED_DOMAINS = "learned_casino_domains"
-    private const val DEFAULT_SERVER_URL = "https://escudo-livre.onrender.com"
+    private const val DEFAULT_SERVER_URL = "https://cartada-final.onrender.com"
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -53,7 +53,11 @@ object ShieldPrefs {
     fun getServerUrl(context: Context): String {
         val p = prefs(context)
         if (!p.contains(KEY_SERVER_URL)) return DEFAULT_SERVER_URL
-        return p.getString(KEY_SERVER_URL, "") ?: ""
+        val saved = p.getString(KEY_SERVER_URL, "") ?: ""
+        if (saved.trimEnd('/').equals("https://escudo-livre.onrender.com", ignoreCase = true)) {
+            return DEFAULT_SERVER_URL
+        }
+        return saved
     }
 
     fun getProfileId(context: Context): String = prefs(context).getString(KEY_PROFILE_ID, "default") ?: "default"

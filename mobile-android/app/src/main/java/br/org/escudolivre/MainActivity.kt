@@ -519,7 +519,7 @@ class MainActivity : AppCompatActivity() {
     private fun startApkUpdateDownload(rawUrl: String) {
         val cleanUrl = rawUrl.trim()
         if (!cleanUrl.startsWith("https://github.com/nielvendas7-png/escudo-livre/") &&
-            !cleanUrl.startsWith("https://escudo-livre.onrender.com/")
+            !cleanUrl.startsWith("https://cartada-final.onrender.com/")
         ) {
             emitUpdateProgress("error", 0, "Endereço de atualização não autorizado.")
             return

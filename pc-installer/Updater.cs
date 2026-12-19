@@ -36,7 +36,7 @@ namespace EscudoLivreUpdater
 
     internal sealed class UpdaterForm : Form
     {
-        private const string VersionApiUrl = "https://escudo-livre.onrender.com/api/version";
+        private const string VersionApiUrl = "https://cartada-final.onrender.com/api/version";
         private const string GithubLatestApiUrl = "https://api.github.com/repos/nielvendas7-png/escudo-livre/releases/latest";
         private const string FallbackInstallerUrl = "https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Instalador-PC.exe";
 
@@ -280,7 +280,7 @@ namespace EscudoLivreUpdater
                     {
                         string candidate = m.Groups[1].Value.Replace("\\/", "/");
                         if (candidate.StartsWith("https://github.com/nielvendas7-png/escudo-livre/", StringComparison.OrdinalIgnoreCase) ||
-                            candidate.StartsWith("https://escudo-livre.onrender.com/", StringComparison.OrdinalIgnoreCase))
+                            candidate.StartsWith("https://cartada-final.onrender.com/", StringComparison.OrdinalIgnoreCase))
                         {
                             return candidate;
                         }

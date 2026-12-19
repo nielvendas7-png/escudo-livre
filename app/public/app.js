@@ -1085,8 +1085,8 @@ async function checkForAppUpdates(manual = false) {
   }
 
   const remoteBase = nativeBridge
-    ? (getApiBaseUrl() || 'https://escudo-livre.onrender.com')
-    : 'https://escudo-livre.onrender.com';
+    ? (getApiBaseUrl() || 'https://cartada-final.onrender.com')
+    : 'https://cartada-final.onrender.com';
 
   try {
     const res = await fetch(`${remoteBase.replace(/\/+$/, '')}/api/version`, { cache: 'no-store' });

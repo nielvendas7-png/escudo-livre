@@ -7,8 +7,8 @@
 
 const SUPPORT_WA_DISPLAY = '(37) 99137-7565';
 const SUPPORT_WA_URL = 'https://wa.me/5537991377565';
-const PORTAL_URL = 'https://escudo-livre.onrender.com/baixar';
-const IOS_PROFILE_URL = 'https://escudo-livre.onrender.com/api/ios-profile.mobileconfig';
+const PORTAL_URL = 'https://cartada-final.onrender.com/baixar';
+const IOS_PROFILE_URL = 'https://cartada-final.onrender.com/api/ios-profile.mobileconfig';
 const ANDROID_APK_URL = 'https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Android.apk';
 const PC_EXE_URL = 'https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Instalador-PC.exe';
 const PC_UPDATER_URL = 'https://github.com/nielvendas7-png/escudo-livre/releases/latest/download/EscudoLivre-Atualizador-PC.exe';
@@ -194,7 +194,7 @@ const INSTALL_GUIDES = {
       '  5. Toque novamente em "Instalar" -> "Instalar" -> "OK".',
       '',
       'PASSO 3 — CONFIGURE O GUARDIAO NO WHATSAPP',
-      '  1. Ainda no Safari, acesse: https://escudo-livre.onrender.com/app',
+      '  1. Ainda no Safari, acesse: https://cartada-final.onrender.com/app',
       '  2. Toque no botao Compartilhar (quadrado com seta para cima) ->',
       '     "Adicionar a Tela de Inicio" para criar o icone do app.',
       '  3. Configure o numero do WhatsApp do Guardiao na aba Guardiao.',
