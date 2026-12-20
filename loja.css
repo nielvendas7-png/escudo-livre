@@ -476,20 +476,39 @@ button {
 }
 
 /* ==========================================================================
-   BLOCO 2 — 6 CARDS COM VÍDEO/DEMO (3x2 fiel ao #b_...9a669)
+   BLOCO 2 — CARROSSEL GIRATÓRIO AUTOMÁTICO (6 CAMADAS DE PROTEÇÃO)
    ========================================================================== */
 .block-proof {
   padding: 58px 0 74px;
 }
 
-.proof-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  margin-top: 38px;
+.proof-carousel {
+  margin-top: 30px;
+  position: relative;
+}
+
+.proof-carousel__viewport {
+  overflow: hidden;
+  padding: 12px 14px 24px 14px;
+  margin: 0 -14px;
+}
+
+.proof-grid,
+.proof-carousel__track {
+  display: flex;
+  gap: 28px;
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+  align-items: stretch;
+}
+
+.proof-carousel__track.is-instant {
+  transition: none !important;
 }
 
 .proof-card {
+  flex: 0 0 calc((100% - 56px) / 3);
+  min-width: 0;
   background-color: var(--g-color-base);
   border: 1px solid var(--g-color-custom-1);
   border-radius: var(--g-radius-lg);
@@ -497,11 +516,73 @@ button {
   padding: 20px 22px 26px;
   display: flex;
   flex-direction: column;
-  transition: transform var(--transition);
+  transition: transform var(--transition), border-color var(--transition);
 }
 
 .proof-card:hover {
   transform: translateY(-4px);
+  border-color: rgba(111, 196, 20, 0.55);
+}
+
+.proof-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.proof-carousel__btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--g-color-custom-1);
+  background: #ffffff;
+  color: var(--g-color-base-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(19, 22, 23, 0.08);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.proof-carousel__btn:hover {
+  background: var(--g-color-accent);
+  border-color: var(--g-color-accent);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.proof-carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.proof-carousel__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 0;
+  background: #c5c9cb;
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.proof-carousel__dot.is-active {
+  width: 30px;
+  background: var(--g-color-accent);
+}
+
+.proof-carousel__hint {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #5b6265;
+  margin-top: 10px;
 }
 
 .proof-card__video {
@@ -1345,8 +1426,11 @@ button {
   .story-text {
     max-width: 100%;
   }
-  .proof-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .proof-carousel__track {
+    gap: 24px;
+  }
+  .proof-card {
+    flex: 0 0 calc((100% - 24px) / 2);
   }
   .pillars-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1406,7 +1490,16 @@ button {
     max-width: 100%;
     padding: 0 4px;
   }
-  .proof-grid,
+  .proof-carousel__viewport {
+    padding: 10px 8px 20px 8px;
+    margin: 0 -8px;
+  }
+  .proof-carousel__track {
+    gap: 16px;
+  }
+  .proof-card {
+    flex: 0 0 100%;
+  }
   .pillars-grid,
   .audience-grid,
   .story-split,

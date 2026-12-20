@@ -78,7 +78,7 @@
   </header>
 
   <!-- =====================================================================
-       BLOCO 2 — GRADE 3x2 (6 CARDS ELEVADOS COM VÍDEO/DEMO E SOMBRA DESLOCADA)
+       BLOCO 2 — CARROSSEL GIRATÓRIO AUTOMÁTICO (6 CAMADAS DE PROTEÇÃO)
        ===================================================================== -->
   <section class="block block--light block-proof" id="como-funciona">
     <div class="wrap">
@@ -86,7 +86,9 @@
         Veja na prática as 6 camadas que fecham as portas das apostas
       </h2>
 
-      <div class="proof-grid">
+      <div class="proof-carousel" id="proofCarousel" aria-roledescription="carousel" aria-label="As 6 camadas de proteção do Cartada Final">
+        <div class="proof-carousel__viewport">
+          <div class="proof-grid proof-carousel__track" id="proofTrack">
         <article class="proof-card reveal">
           <div class="proof-card__video proof-card__video--dns" data-demo-title="Camada 1: Bloqueio Offline de +736.000 Domínios">
             <span class="proof-card__tag">Camada 01 · DNS / VPN Local</span>
@@ -176,6 +178,15 @@
             Substitui a tela do jogo por uma pausa guiada que lembra o que realmente importa: sua família e sua tranquilidade.
           </p>
         </article>
+          </div>
+        </div>
+
+        <div class="proof-carousel__controls">
+          <button type="button" class="proof-carousel__btn" id="proofPrev" aria-label="Camada anterior">‹</button>
+          <div class="proof-carousel__dots" id="proofDots" role="tablist" aria-label="Selecionar camada"></div>
+          <button type="button" class="proof-carousel__btn" id="proofNext" aria-label="Próxima camada">›</button>
+        </div>
+        <p class="proof-carousel__hint">Passe o mouse ou toque para pausar a leitura</p>
       </div>
     </div>
   </section>
@@ -356,7 +367,7 @@
           </div>
 
           <p>
-            Mas a verdade é que, sozinho e com dezenas de plataformas abertas 24 horas no bolso, tentar segurar apenas na promessa quase sempre termina em recaída — trazendo mais dívidas, culpa e noites sem dormir. E isso nunca atinge só uma pessoa: a cada queda, a família inteira sofre junto em silêncio.
+            Mas a verdade é que, sozinho e com dezenas de sites de apostas a um toque no celular 24 horas por dia, tentar segurar apenas na promessa quase sempre termina em recaída — trazendo mais dívidas, culpa e noites sem dormir. E isso nunca atinge só uma pessoa: a cada queda, a família inteira sofre junto em silêncio.
           </p>
           <p>
             Foi olhando para essas histórias que ficou claro: <strong>informação e força de vontade sozinhas não bastam.</strong> É preciso aplicar na prática o controle de ambiente e o corte imediato de gatilhos — princípios reconhecidos para interromper hábitos compulsivos.
@@ -587,6 +598,7 @@
         <a href="#como-funciona">Como funciona</a>
         <a href="#oferta">Garantir Acesso</a>
         <a href="#faq">Perguntas Frequentes</a>
+        <a href="/privacidade">Política de Privacidade</a>
         <a href="https://wa.me/5537991377565" target="_blank" rel="noopener">Suporte WhatsApp</a>
       </div>
       <p class="footer-copy">

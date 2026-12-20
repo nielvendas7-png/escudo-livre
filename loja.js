@@ -99,10 +99,11 @@
     });
   }
 
-  document.querySelectorAll('[data-demo-title]').forEach(function (card) {
-    card.addEventListener('click', function () {
+  document.addEventListener('click', function (e) {
+    const card = e.target && e.target.closest ? e.target.closest('[data-demo-title]') : null;
+    if (card) {
       openDemoModal(card.getAttribute('data-demo-title'));
-    });
+    }
   });
 
   if (modalClose) {
@@ -117,7 +118,191 @@
     });
   }
 
-  // 4. FAQ Accordion (CSS Grid — nunca corta ao redimensionar)
+  // 4. Carrossel giratório automático das Camadas 1 a 6 (velocidade confortável de leitura: 5,5s por camada)
+  const proofCarousel = document.getElementById('proofCarousel');
+  const proofTrack = document.getElementById('proofTrack');
+  const proofDots = document.getElementById('proofDots');
+  const proofPrev = document.getElementById('proofPrev');
+  const proofNext = document.getElementById('proofNext');
+
+  if (proofCarousel && proofTrack) {
+    const originals = Array.from(proofTrack.children);
+    const total = originals.length;
+    const CLONE_COUNT = 3; // Clones suficientes para loop contínuo perfeito em 3 colunas no PC e 1 no Mobile
+    const READ_INTERVAL_MS = 5500; // 5,5 segundos por camada: ritmo calmo e totalmente legível
+
+    // Garante que todos os cards do carrossel fiquem visíveis imediatamente sem depender de scroll reveal
+    originals.forEach(function (card) {
+      card.classList.add('is-visible');
+    });
+
+    // Clona últimos cards no início (na ordem correta 4,5,6) e primeiros no final (1,2,3) para giro contínuo sem salto
+    const preFrag = document.createDocumentFragment();
+    for (let i = total - CLONE_COUNT; i < total; i++) {
+      const clonePre = originals[i].cloneNode(true);
+      clonePre.setAttribute('aria-hidden', 'true');
+      preFrag.appendChild(clonePre);
+    }
+    proofTrack.insertBefore(preFrag, proofTrack.firstChild);
+
+    const postFrag = document.createDocumentFragment();
+    for (let i = 0; i < CLONE_COUNT; i++) {
+      const clonePost = originals[i].cloneNode(true);
+      clonePost.setAttribute('aria-hidden', 'true');
+      postFrag.appendChild(clonePost);
+    }
+    proofTrack.appendChild(postFrag);
+
+    let index = CLONE_COUNT; // Começa exatamente na Camada 01
+    let timer = null;
+    let unlockTimer = null;
+    let isPaused = false;
+    let isTransitioning = false;
+
+    // Cria os 6 indicadores clicáveis
+    const dotButtons = [];
+    if (proofDots) {
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'proof-carousel__dot' + (i === 0 ? ' is-active' : '');
+        dot.setAttribute('aria-label', 'Ir para Camada ' + (i + 1));
+        dot.addEventListener('click', function () {
+          goTo(CLONE_COUNT + i);
+          restartAuto();
+        });
+        proofDots.appendChild(dot);
+        dotButtons.push(dot);
+      }
+    }
+
+    function getStepPx() {
+      const firstCard = proofTrack.children[0];
+      if (!firstCard) return 0;
+      const gap = parseFloat(window.getComputedStyle(proofTrack).gap) || 0;
+      return firstCard.getBoundingClientRect().width + gap;
+    }
+
+    function updateDots() {
+      const realIdx = ((index - CLONE_COUNT) % total + total) % total;
+      dotButtons.forEach(function (btn, idx) {
+        btn.classList.toggle('is-active', idx === realIdx);
+      });
+    }
+
+    function applyTransform(instant) {
+      const step = getStepPx();
+      if (instant) {
+        proofTrack.classList.add('is-instant');
+      } else {
+        proofTrack.classList.remove('is-instant');
+      }
+      proofTrack.style.transform = 'translate3d(' + (-index * step) + 'px, 0, 0)';
+      if (instant) {
+        void proofTrack.offsetWidth;
+        proofTrack.classList.remove('is-instant');
+      }
+      updateDots();
+    }
+
+    function finishTransition() {
+      if (unlockTimer) {
+        window.clearTimeout(unlockTimer);
+        unlockTimer = null;
+      }
+      isTransitioning = false;
+      if (index >= total + CLONE_COUNT) {
+        index = CLONE_COUNT;
+        applyTransform(true);
+      } else if (index < CLONE_COUNT) {
+        index = total + CLONE_COUNT - 1;
+        applyTransform(true);
+      }
+    }
+
+    function goTo(nextIdx) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      index = nextIdx;
+      applyTransform(false);
+      if (unlockTimer) window.clearTimeout(unlockTimer);
+      unlockTimer = window.setTimeout(finishTransition, 950);
+    }
+
+    proofTrack.addEventListener('transitionend', function (e) {
+      if (e.target === proofTrack) finishTransition();
+    });
+
+    function startAuto() {
+      stopAuto();
+      if (isPaused) return;
+      timer = window.setInterval(function () {
+        if (!document.hidden && !isPaused) {
+          goTo(index + 1);
+        }
+      }, READ_INTERVAL_MS);
+    }
+
+    function stopAuto() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function restartAuto() {
+      if (!isPaused) startAuto();
+    }
+
+    if (proofPrev) {
+      proofPrev.addEventListener('click', function () {
+        goTo(index - 1);
+        restartAuto();
+      });
+    }
+    if (proofNext) {
+      proofNext.addEventListener('click', function () {
+        goTo(index + 1);
+        restartAuto();
+      });
+    }
+
+    // Pausa automaticamente para leitura ao passar o mouse ou tocar
+    proofCarousel.addEventListener('mouseenter', function () {
+      isPaused = true;
+      stopAuto();
+    });
+    proofCarousel.addEventListener('mouseleave', function () {
+      isPaused = false;
+      startAuto();
+    });
+
+    // Suporte a swipe (arrastar com o dedo no celular)
+    let touchStartX = 0;
+    proofCarousel.addEventListener('touchstart', function (e) {
+      isPaused = true;
+      stopAuto();
+      if (e.touches && e.touches.length) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    proofCarousel.addEventListener('touchend', function (e) {
+      if (e.changedTouches && e.changedTouches.length) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (dx > 45) goTo(index - 1);
+        else if (dx < -45) goTo(index + 1);
+      }
+      isPaused = false;
+      startAuto();
+    }, { passive: true });
+
+    window.addEventListener('resize', function () {
+      applyTransform(true);
+    });
+
+    applyTransform(true);
+    startAuto();
+  }
+
+  // 5. FAQ Accordion (CSS Grid — nunca corta ao redimensionar)
   document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
     trigger.addEventListener('click', function () {
       const item = trigger.closest('.faq-item');
