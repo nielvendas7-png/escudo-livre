@@ -41,6 +41,8 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  height: auto;
 }
 
 body {
@@ -48,7 +50,10 @@ body {
   background-color: var(--g-color-base);
   color: var(--g-color-base-text);
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: auto;
+  min-height: 100dvh;
+  height: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -89,7 +94,7 @@ button {
 .block {
   position: relative;
   width: 100%;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .block--light {
@@ -199,8 +204,8 @@ button {
    BLOCO 1 — HERO (height ~770px, fundo claro com textura + fumaça + topo dividido + VSL 853x434)
    ========================================================================== */
 .hero-block {
-  min-height: 750px;
-  padding: 20px 0 54px;
+  min-height: auto;
+  padding: 20px 0 44px;
   background-color: var(--g-color-base);
   position: relative;
 }
@@ -476,20 +481,40 @@ button {
 }
 
 /* ==========================================================================
-   BLOCO 2 — 6 CARDS COM VÍDEO/DEMO (3x2 fiel ao #b_...9a669)
+   BLOCO 2 — CARROSSEL GIRATÓRIO AUTOMÁTICO (6 CAMADAS DE PROTEÇÃO)
    ========================================================================== */
 .block-proof {
-  padding: 58px 0 74px;
+  padding: 46px 0 54px;
 }
 
-.proof-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  margin-top: 38px;
+.proof-carousel {
+  margin-top: 24px;
+  position: relative;
+  touch-action: pan-y;
+}
+
+.proof-carousel__viewport {
+  overflow: hidden;
+  padding: 12px 14px 24px 14px;
+  margin: 0 -14px;
+}
+
+.proof-grid,
+.proof-carousel__track {
+  display: flex;
+  gap: 28px;
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+  align-items: stretch;
+}
+
+.proof-carousel__track.is-instant {
+  transition: none !important;
 }
 
 .proof-card {
+  flex: 0 0 calc((100% - 56px) / 3);
+  min-width: 0;
   background-color: var(--g-color-base);
   border: 1px solid var(--g-color-custom-1);
   border-radius: var(--g-radius-lg);
@@ -497,11 +522,73 @@ button {
   padding: 20px 22px 26px;
   display: flex;
   flex-direction: column;
-  transition: transform var(--transition);
+  transition: transform var(--transition), border-color var(--transition);
 }
 
 .proof-card:hover {
   transform: translateY(-4px);
+  border-color: rgba(111, 196, 20, 0.55);
+}
+
+.proof-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.proof-carousel__btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--g-color-custom-1);
+  background: #ffffff;
+  color: var(--g-color-base-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(19, 22, 23, 0.08);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.proof-carousel__btn:hover {
+  background: var(--g-color-accent);
+  border-color: var(--g-color-accent);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.proof-carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.proof-carousel__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 0;
+  background: #c5c9cb;
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.proof-carousel__dot.is-active {
+  width: 30px;
+  background: var(--g-color-accent);
+}
+
+.proof-carousel__hint {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #5b6265;
+  margin-top: 10px;
 }
 
 .proof-card__video {
@@ -621,21 +708,21 @@ button {
    BLOCO 3 — FAIXA ESCURA COM 4 CARDS CLAROS (#b_...9a66d)
    ========================================================================== */
 .block-pillars {
-  padding: 64px 0 74px;
+  padding: 52px 0 58px;
 }
 
 .pillars-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: 20px;
 }
 
 .pillar-card {
   background-color: var(--g-color-base);
   color: var(--g-color-base-text);
   border-radius: var(--g-radius-lg);
-  padding: 24px 22px 26px;
-  min-height: 240px;
+  padding: 22px 20px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -673,14 +760,14 @@ button {
    BLOCO 4 — 2 CARDS PARA QUEM É (455x402, #b_...9a672)
    ========================================================================== */
 .block-audience {
-  padding: 58px 0 68px;
+  padding: 48px 0 54px;
 }
 
 .audience-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 44px;
-  margin-top: 36px;
+  gap: 32px;
+  margin-top: 28px;
 }
 
 .audience-card {
@@ -688,8 +775,8 @@ button {
   border: 1px solid var(--g-color-custom-1);
   border-radius: var(--g-radius-lg);
   filter: var(--g-shadow-card);
-  padding: 32px 30px 36px;
-  min-height: 402px;
+  padding: 28px 26px 30px;
+  min-height: 0;
 }
 
 .audience-card__icon {
@@ -741,15 +828,15 @@ button {
    BLOCO 5 — OFERTA CAKTO 1-CLIQUE (2 colunas + card 546x414 com caixa preta 482x84)
    ========================================================================== */
 .block-offer {
-  padding: 60px 0 74px;
+  padding: 48px 0 58px;
 }
 
 .offer-layout {
   display: grid;
-  grid-template-columns: 1fr 546px;
-  gap: 44px;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 510px);
+  gap: 36px;
   align-items: center;
-  margin-top: 38px;
+  margin-top: 28px;
 }
 
 .offer-left__title {
@@ -852,15 +939,15 @@ button {
    Showcase vertical 537px + História | 4 Módulos #353535 (2x2) | FAQ Accordion
    ========================================================================== */
 .block-deep-dark {
-  padding: 78px 0 84px;
+  padding: 56px 0 60px;
 }
 
 .story-split {
   display: grid;
-  grid-template-columns: 460px 1fr;
-  gap: 54px;
+  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  gap: 44px;
   align-items: center;
-  margin-bottom: 80px;
+  margin-bottom: 54px;
 }
 
 .story-photo-wrap {
@@ -930,8 +1017,8 @@ button {
 .modules-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin: 34px 0 76px;
+  gap: 20px;
+  margin: 26px 0 52px;
 }
 
 .module-card {
@@ -941,8 +1028,8 @@ button {
     var(--g-color-secondary);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--g-radius-lg);
-  min-height: 174px;
-  padding: 26px 28px;
+  min-height: 0;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1047,14 +1134,14 @@ button {
    BLOCO 7 — EXPLICAÇÃO 2 COLUNAS + FAIXA VERDE 1140x96 COM TEXTO ESCURO (#b_...9a67b)
    ========================================================================== */
 .block-why {
-  padding: 66px 0 70px;
+  padding: 48px 0 52px;
 }
 
 .why-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 48px;
-  margin: 38px 0 46px;
+  gap: 22px 40px;
+  margin: 28px 0 34px;
 }
 
 .why-point h3 {
@@ -1092,21 +1179,21 @@ button {
    BLOCO 8 — COMPARATIVO (CARD ESCURO 423x408 vs CLARO 424x408) + BANNER VERDE 768x112
    ========================================================================== */
 .block-compare {
-  padding: 36px 0 74px;
+  padding: 24px 0 54px;
 }
 
 .compare-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 424px));
+  grid-template-columns: repeat(2, minmax(0, 440px));
   justify-content: center;
-  gap: 32px;
-  margin-bottom: 36px;
+  gap: 28px;
+  margin-bottom: 28px;
 }
 
 .compare-card {
   border-radius: var(--g-radius-lg);
-  min-height: 408px;
-  padding: 34px 30px;
+  min-height: 0;
+  padding: 28px 26px;
 }
 
 .compare-card--dark {
@@ -1271,11 +1358,13 @@ button {
 .vsl-modal__box {
   width: 100%;
   max-width: 720px;
+  max-height: 92dvh;
+  overflow-y: auto;
   background: #131617;
   color: #eaeaea;
   border: 1px solid rgba(111, 196, 20, 0.45);
   border-radius: 14px;
-  padding: 28px;
+  padding: 24px 22px;
   position: relative;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
 }
@@ -1345,8 +1434,11 @@ button {
   .story-text {
     max-width: 100%;
   }
-  .proof-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .proof-carousel__track {
+    gap: 24px;
+  }
+  .proof-card {
+    flex: 0 0 calc((100% - 24px) / 2);
   }
   .pillars-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1406,7 +1498,16 @@ button {
     max-width: 100%;
     padding: 0 4px;
   }
-  .proof-grid,
+  .proof-carousel__viewport {
+    padding: 10px 8px 20px 8px;
+    margin: 0 -8px;
+  }
+  .proof-carousel__track {
+    gap: 16px;
+  }
+  .proof-card {
+    flex: 0 0 100%;
+  }
   .pillars-grid,
   .audience-grid,
   .story-split,
@@ -1431,11 +1532,24 @@ button {
   .offer-card,
   .audience-card,
   .compare-card {
-    padding: 26px 20px;
+    padding: 22px 18px;
+  }
+  .story-photo {
+    aspect-ratio: 4 / 3;
+    max-height: 310px;
+    object-position: center 26%;
+  }
+  .story-split {
+    margin-bottom: 42px;
+  }
+  .modules-grid {
+    margin: 22px 0 42px;
   }
   .gp-btn {
     font-size: 0.96rem;
-    padding: 12px 18px;
+    min-height: 52px;
+    height: auto;
+    padding: 13px 18px;
   }
   .block-proof,
   .block-pillars,
@@ -1445,6 +1559,6 @@ button {
   .block-why,
   .block-compare,
   .block-final {
-    padding: 52px 0;
+    padding: 40px 0;
   }
 }

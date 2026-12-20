@@ -68,7 +68,7 @@
 
       <div class="hero-bottom">
         <p class="hero-bottom__text">
-          Chega de depender apenas de promessas. Ative hoje uma barreira real no celular e no computador com pagamento único e <strong>7 dias de garantia incondicional pela Cakto</strong>.
+          Pare de depender só de promessas. Blinde PC, Android e iPhone em 2 minutos com pagamento único e <strong>7 dias de garantia na Cakto</strong>.
         </p>
         <a href="#oferta" class="gp-btn gp-btn--hero">
           QUERO BLINDAR MEUS APARELHOS AGORA
@@ -78,7 +78,7 @@
   </header>
 
   <!-- =====================================================================
-       BLOCO 2 — GRADE 3x2 (6 CARDS ELEVADOS COM VÍDEO/DEMO E SOMBRA DESLOCADA)
+       BLOCO 2 — CARROSSEL GIRATÓRIO AUTOMÁTICO (6 CAMADAS DE PROTEÇÃO)
        ===================================================================== -->
   <section class="block block--light block-proof" id="como-funciona">
     <div class="wrap">
@@ -86,7 +86,9 @@
         Veja na prática as 6 camadas que fecham as portas das apostas
       </h2>
 
-      <div class="proof-grid">
+      <div class="proof-carousel" id="proofCarousel" aria-roledescription="carousel" aria-label="As 6 camadas de proteção do Cartada Final">
+        <div class="proof-carousel__viewport">
+          <div class="proof-grid proof-carousel__track" id="proofTrack">
         <article class="proof-card reveal">
           <div class="proof-card__video proof-card__video--dns" data-demo-title="Camada 1: Bloqueio Offline de +736.000 Domínios">
             <span class="proof-card__tag">Camada 01 · DNS / VPN Local</span>
@@ -98,7 +100,7 @@
           </div>
           <h3 class="proof-card__title">Bloqueio em todos os navegadores</h3>
           <p class="proof-card__desc">
-            Filtra IPv4 e IPv6 sem root e barra até tentativas na aba anônima ou com DNS Seguro ativado.
+            Filtra a rede do aparelho e bloqueia apostas até na aba anônima e em apps de bets.
           </p>
         </article>
 
@@ -113,7 +115,7 @@
           </div>
           <h3 class="proof-card__title">Fim dos sites clandestinos e clones</h3>
           <p class="proof-card__desc">
-            Identifica telas de jogos mesmo em links recém-criados, fecha o acesso na hora e salva o endereço para nunca mais abrir.
+            Detecta jogos em links novos, fecha na hora e aprende o endereço para não abrir mais.
           </p>
         </article>
 
@@ -128,7 +130,7 @@
           </div>
           <h3 class="proof-card__title">Apoio imediato do Guardião</h3>
           <p class="proof-card__desc">
-            Cadastre esposa, pai, mãe ou amigo de confiança para receber alertas no WhatsApp sempre que houver tentativa.
+            Esposa, pai ou familiar recebe aviso no WhatsApp a qualquer tentativa de acesso.
           </p>
         </article>
 
@@ -143,7 +145,7 @@
           </div>
           <h3 class="proof-card__title">Proteção contra desativação</h3>
           <p class="proof-card__desc">
-            Uma vez configurado com o PIN do familiar, não é possível simplesmente pausar o escudo na hora da ansiedade.
+            Com o PIN do Guardião ativo, ninguém consegue pausar o escudo na hora da ansiedade.
           </p>
         </article>
 
@@ -158,7 +160,7 @@
           </div>
           <h3 class="proof-card__title">Blindagem contínua 24 horas</h3>
           <p class="proof-card__desc">
-            Volta sozinho ao ligar o computador ou celular e protege principalmente durante a madrugada e fins de semana.
+            Religa sozinho com o aparelho e protege sobretudo na madrugada e fins de semana.
           </p>
         </article>
 
@@ -173,9 +175,18 @@
           </div>
           <h3 class="proof-card__title">Quebra imediata do gatilho</h3>
           <p class="proof-card__desc">
-            Substitui a tela do jogo por uma pausa guiada que lembra o que realmente importa: sua família e sua tranquilidade.
+            Troca a tela do jogo por uma pausa guiada que lembra sua família e sua paz.
           </p>
         </article>
+          </div>
+        </div>
+
+        <div class="proof-carousel__controls">
+          <button type="button" class="proof-carousel__btn" id="proofPrev" aria-label="Camada anterior">‹</button>
+          <div class="proof-carousel__dots" id="proofDots" role="tablist" aria-label="Selecionar camada"></div>
+          <button type="button" class="proof-carousel__btn" id="proofNext" aria-label="Próxima camada">›</button>
+        </div>
+        <p class="proof-carousel__hint">Passe o mouse ou toque para pausar a leitura</p>
       </div>
     </div>
   </section>
@@ -346,26 +357,20 @@
             Por que confiar no Cartada Final?
           </h2>
           <p>
-            O projeto <strong>A cartada Final das BETS</strong> nasceu acompanhando de perto a realidade de milhares de famílias brasileiras que lutam contra o ciclo das apostas digitais. Ao longo dessa jornada, ouvimos histórias muito parecidas com pensamentos que quase todo mundo já repetiu:
+            O projeto <strong>A cartada Final das BETS</strong> nasceu acompanhando famílias brasileiras cansadas das mesmas promessas:
           </p>
 
           <div class="story-quotes">
             <span>“Eu consigo parar quando quiser.”</span>
             <span>“É só uma fase, eu vou me controlar.”</span>
-            <span>“Dessa vez é diferente, eu vou recuperar tudo.”</span>
+            <span>“Dessa vez eu vou recuperar tudo.”</span>
           </div>
 
           <p>
-            Mas a verdade é que, sozinho e com dezenas de plataformas abertas 24 horas no bolso, tentar segurar apenas na promessa quase sempre termina em recaída — trazendo mais dívidas, culpa e noites sem dormir. E isso nunca atinge só uma pessoa: a cada queda, a família inteira sofre junto em silêncio.
+            Com dezenas de sites de apostas a um toque no celular 24h por dia, <strong>só força de vontade quase sempre falha na madrugada</strong> — e a família inteira sofre junto.
           </p>
           <p>
-            Foi olhando para essas histórias que ficou claro: <strong>informação e força de vontade sozinhas não bastam.</strong> É preciso aplicar na prática o controle de ambiente e o corte imediato de gatilhos — princípios reconhecidos para interromper hábitos compulsivos.
-          </p>
-          <p>
-            <strong>Foi assim que nasceu o software Cartada Final.</strong>
-          </p>
-          <p>
-            Uma blindagem técnica completa para PC Windows, Android e iPhone que bloqueia mais de 736 mil sites, fecha links clandestinos na hora com a Sentinela Visual e envolve quem você ama pelo Modo Guardião — criada para devolver o controle para você e aliviar o peso que a família carrega em silêncio.
+            Por isso criamos o <strong>Cartada Final</strong>: uma barreira real para PC, Android e iPhone que bloqueia +736 mil bets, fecha links clandestinos na hora e traz o apoio do Modo Guardião para dentro de casa.
           </p>
         </div>
       </div>
@@ -377,30 +382,30 @@
 
       <div class="modules-grid">
         <article class="module-card reveal">
-          <h3 class="module-card__title">01. Blindagem de Rede Multiplataforma</h3>
+          <h3 class="module-card__title">01. Blindagem PC, Android e iPhone</h3>
           <p class="module-card__text">
-            Protege PC Windows, celular Android e iPhone contra mais de 736 mil sites de apostas e cassinos, incluindo aba anônima e conexões Wi-Fi ou 4G/5G.
+            Bloqueia +736 mil sites e apps de apostas em qualquer navegador, aba anônima, Wi-Fi ou 4G/5G.
           </p>
         </article>
 
         <article class="module-card reveal">
           <h3 class="module-card__title">02. Sentinela Visual Anti-Clones</h3>
           <p class="module-card__text">
-            Reconhece interfaces de jogos mesmo em links totalmente fora do padrão, fecha a página na hora e grava o domínio automaticamente no bloqueio.
+            Identifica cassinos novos em links disfarçados, fecha na hora e bloqueia o domínio para sempre.
           </p>
         </article>
 
         <article class="module-card reveal">
-          <h3 class="module-card__title">03. Central do Guardião & Alertas</h3>
+          <h3 class="module-card__title">03. Modo Guardião + WhatsApp</h3>
           <p class="module-card__text">
-            Trava o escudo com senha PIN do familiar e envia alertas automáticos no WhatsApp em caso de tentativa de acesso ou remoção do aplicativo.
+            Trava o escudo com PIN do familiar e avisa no WhatsApp em tentativas de acesso ou remoção.
           </p>
         </article>
 
         <article class="module-card reveal">
-          <h3 class="module-card__title">04. Atualização Contínua & Suporte</h3>
+          <h3 class="module-card__title">04. Atualizações & Suporte</h3>
           <p class="module-card__text">
-            Inicia automaticamente com o sistema, mantém a lista sempre forte contra novos links e conta com suporte direto em português pelo WhatsApp.
+            Inicia sozinho com o aparelho, atualiza a lista automaticamente e inclui suporte no WhatsApp.
           </p>
         </article>
       </div>
@@ -485,28 +490,28 @@
 
       <div class="why-columns">
         <div class="why-point reveal">
-          <h3>Zero burocracia para instalar</h3>
-          <p>Nada de configurações técnicas complicadas: você baixa, abre e ativa toda a blindagem seguindo instruções claras em português.</p>
+          <h3>Instalação em 2 minutos</h3>
+          <p>Baixe, abra e ative com guia passo a passo em português, sem complicação técnica.</p>
         </div>
         <div class="why-point reveal">
           <h3>Protege o orçamento da casa</h3>
-          <p>Um único valor de R$ 69,90 que evita prejuízos repetidos e ajuda a devolver a tranquilidade financeira no fim do mês.</p>
+          <p>Pagamento único de R$ 69,90 que evita prejuízos repetidos e traz paz no fim do mês.</p>
         </div>
         <div class="why-point reveal">
-          <h3>Leve e discreto no uso diário</h3>
-          <p>Não trava o celular, não consome bateria em excesso e não atrapalha aplicativos de bancos, trabalho ou redes sociais.</p>
+          <h3>Leve e invisível no dia a dia</h3>
+          <p>Não trava o aparelho e não interfere em bancos, trabalho ou redes sociais.</p>
         </div>
         <div class="why-point reveal">
-          <h3>Firme nos horários mais críticos</h3>
-          <p>O bloqueio permanece ativo à noite, de madrugada e nos fins de semana — justamente quando o impulso costuma aparecer.</p>
+          <h3>Firme na madrugada</h3>
+          <p>Segue ativo à noite e nos fins de semana — justamente quando o impulso aperta.</p>
         </div>
         <div class="why-point reveal">
-          <h3>Aprende novos links clandestinos</h3>
-          <p>Quando um site muda de endereço para tentar escapar, a Sentinela Visual detecta, fecha e salva o novo link automaticamente.</p>
+          <h3>Bloqueia apps e links novos</h3>
+          <p>Barra sites clandestinos e impede até baixar aplicativos de apostas na Play Store.</p>
         </div>
         <div class="why-point reveal">
-          <h3>Suporte humano de verdade</h3>
-          <p>Qualquer dúvida na instalação no PC, Android ou iPhone é resolvida diretamente com a equipe A cartada Final das BETS no WhatsApp.</p>
+          <h3>Suporte humano no WhatsApp</h3>
+          <p>Precisou de ajuda no PC, Android ou iPhone? Nossa equipe atende direto no WhatsApp.</p>
         </div>
       </div>
 
@@ -566,7 +571,7 @@
         Pagamento único de R$ 69,90 · Acesso imediato · 7 dias de garantia na Cakto
       </p>
       <p class="final-body reveal">
-        Em poucos minutos você ativa as 6 camadas de proteção do <strong>Cartada Final</strong>, fecha o acesso a mais de 736 mil sites de apostas e traz tranquilidade de volta para dentro da sua casa.
+        Ative em minutos as 6 camadas do <strong>Cartada Final</strong> e traga tranquilidade de volta para dentro da sua casa.
       </p>
       <a href="#oferta" data-cakto-cta class="gp-btn gp-btn--final reveal">
         GARANTIR MEU ACESSO PELA CAKTO AGORA
@@ -587,6 +592,7 @@
         <a href="#como-funciona">Como funciona</a>
         <a href="#oferta">Garantir Acesso</a>
         <a href="#faq">Perguntas Frequentes</a>
+        <a href="/privacidade">Política de Privacidade</a>
         <a href="https://wa.me/5537991377565" target="_blank" rel="noopener">Suporte WhatsApp</a>
       </div>
       <p class="footer-copy">

@@ -154,6 +154,25 @@
           </div>
         </div>
 
+        <!-- Medalhas de Conquista de Tempo Limpo (inspirado nos melhores apps de recuperacao, sem valores em R$) -->
+        <section id="milestonesCard" class="milestones-card">
+          <div class="milestones-head">
+            <strong>Conquistas de Superação</strong>
+            <span id="milestoneNextLabel" class="milestone-next">Próxima: 24h · 1º Passo</span>
+          </div>
+          <div class="milestones-bar" aria-hidden="true">
+            <div id="milestoneBarFill" class="milestones-bar-fill" style="width: 6%;"></div>
+          </div>
+          <div id="milestonesGrid" class="milestones-grid">
+            <div class="milestone-badge" data-hours="24"><span class="m-dot"></span><strong>24h</strong><span>1º Passo</span></div>
+            <div class="milestone-badge" data-hours="72"><span class="m-dot"></span><strong>3 dias</strong><span>Firme</span></div>
+            <div class="milestone-badge" data-hours="168"><span class="m-dot"></span><strong>7 dias</strong><span>1 Semana</span></div>
+            <div class="milestone-badge" data-hours="360"><span class="m-dot"></span><strong>15 dias</strong><span>Controle</span></div>
+            <div class="milestone-badge" data-hours="720"><span class="m-dot"></span><strong>30 dias</strong><span>1 Mês</span></div>
+            <div class="milestone-badge" data-hours="2160"><span class="m-dot"></span><strong>90 dias</strong><span>Vida Nova</span></div>
+          </div>
+        </section>
+
         <!-- Conselho direto (curto e objetivo) -->
         <section id="homeAdviceCard" class="advice-card">
           <div class="advice-head">
@@ -203,15 +222,22 @@
           </form>
         </section>
 
-        <!-- Barra discreta de apoio humano -->
-        <div class="help-bar">
-          <a href="tel:188" class="help-chip"><strong>CVV</strong> 188 (24h)</a>
-          <a href="https://jogadoresanonimos.com.br" target="_blank" rel="noopener" class="help-chip">Jogadores Anônimos</a>
-          <a href="tel:136" class="help-chip">SUS 136</a>
-          <span id="guardianAutoChip" class="help-chip help-chip-accent hidden">
-            Aviso automático: <strong id="guardianQuickName">Guardião</strong>
-          </span>
-        </div>
+        <!-- Cartão de Apoio Emocional & Ajuda Gratuita (CVV 188, Jogadores Anônimos e CAPS/SUS) -->
+        <section class="support-card" aria-label="Apoio emocional gratuito">
+          <div class="support-card-head">
+            <strong>Apoio Emocional Gratuito e Sigiloso</strong>
+            <span>Você não precisa passar por isso sozinho</span>
+          </div>
+          <div class="help-bar">
+            <a href="tel:188" class="help-chip"><strong>CVV 188</strong> · 24h</a>
+            <a href="https://jogadoresanonimos.com.br" target="_blank" rel="noopener" class="help-chip">Jogadores Anônimos</a>
+            <a href="tel:136" class="help-chip">CAPS / SUS 136</a>
+            <a href="/privacidade" target="_blank" rel="noopener" class="help-chip">Privacidade</a>
+            <span id="guardianAutoChip" class="help-chip help-chip-accent hidden">
+              Aviso automático: <strong id="guardianQuickName">Guardião</strong>
+            </span>
+          </div>
+        </section>
       </section>
 
       <!-- ABA 2: BLOQUEAR (link único: verificar ou denunciar) -->

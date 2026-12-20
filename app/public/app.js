@@ -471,6 +471,43 @@ function updateLiveCounter() {
   $('tHours').textContent = String(hours).padStart(2, '0');
   $('tMins').textContent = String(mins).padStart(2, '0');
   $('tSecs').textContent = String(secs).padStart(2, '0');
+  updateMilestones(diffSec);
+}
+
+function updateMilestones(diffSec) {
+  const grid = $('milestonesGrid');
+  if (!grid) return;
+  const elapsedHours = diffSec / 3600;
+  const badges = grid.querySelectorAll('.milestone-badge');
+  let nextGoal = null;
+  let prevGoalHours = 0;
+
+  badges.forEach((el) => {
+    const reqHours = Number(el.getAttribute('data-hours')) || 24;
+    const unlocked = elapsedHours >= reqHours;
+    el.classList.toggle('is-unlocked', unlocked);
+    if (unlocked) {
+      prevGoalHours = reqHours;
+    } else if (!nextGoal) {
+      const title = (el.querySelector('strong') && el.querySelector('strong').textContent) || `${reqHours}h`;
+      const sub = (el.querySelector('span:last-child') && el.querySelector('span:last-child').textContent) || '';
+      nextGoal = { reqHours, title, sub };
+    }
+  });
+
+  const fill = $('milestoneBarFill');
+  const lbl = $('milestoneNextLabel');
+  if (!nextGoal) {
+    if (fill) fill.style.width = '100%';
+    if (lbl) lbl.textContent = 'Todas as 6 conquistas desbloqueadas!';
+    return;
+  }
+  const span = Math.max(1, nextGoal.reqHours - prevGoalHours);
+  const pct = Math.max(4, Math.min(99, Math.round(((elapsedHours - prevGoalHours) / span) * 100)));
+  if (fill) fill.style.width = `${pct}%`;
+  const remHours = Math.max(1, Math.ceil(nextGoal.reqHours - elapsedHours));
+  const remText = remHours >= 24 ? `${Math.ceil(remHours / 24)}d` : `${remHours}h`;
+  if (lbl) lbl.textContent = `Próxima: ${nextGoal.title} (${nextGoal.sub}) · faltam ${remText}`;
 }
 
 function populateHourSelects() {
