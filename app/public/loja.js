@@ -12,8 +12,11 @@
   const WHATSAPP_FALLBACK_URL =
     'https://wa.me/5537991377565?text=Ol%C3%A1%20A%20cartada%20Final%20das%20BETS%2C%20quero%20garantir%20meu%20acesso%20ao%20Escudo%20Livre%20pela%20Cakto.';
 
-  // >>> OPCIONAL: COLE AQUI A URL DE EMBED DO SEU VÍDEO VSL (ex: https://www.youtube.com/embed/ID) <<<
+  // >>> OPCIONAL: COLE AQUI A URL DE EMBED DO SEU VÍDEO VSL (YouTube/Vimeo/Panda) <<<
+  // Se deixar vazio, o player toca automaticamente o vídeo VSL oficial em MP4 gerado para o Cartada Final!
   const VSL_EMBED_URL = '';
+  const LOCAL_VSL_MP4 = window.ESCUDO_VSL_MP4 || '/cartada-final-vsl.mp4';
+  const LOCAL_VSL_POSTER = window.ESCUDO_VSL_POSTER || '/vsl-capa.jpg';
 
   // 1. Conecta todos os botões de compra diretamente ao link da Cakto (ou WhatsApp enquanto não colar)
   document.querySelectorAll('[data-cakto-cta]').forEach(function (link) {
@@ -71,16 +74,28 @@
   }
 
   if (heroVsl) {
-    heroVsl.addEventListener('click', function () {
+    function startHeroVideo() {
+      if (heroVsl.dataset.playing === '1') return;
+      heroVsl.dataset.playing = '1';
+      heroVsl.style.padding = '0';
       if (VSL_EMBED_URL && VSL_EMBED_URL.startsWith('http')) {
         heroVsl.innerHTML =
           '<iframe src="' +
           VSL_EMBED_URL +
           '" title="Apresentação Cartada Final" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-        heroVsl.style.padding = '0';
         return;
       }
-      openDemoModal('Como o Cartada Final protege seu celular e PC em 3 passos');
+      heroVsl.innerHTML =
+        '<video controls autoplay playsinline poster="' + LOCAL_VSL_POSTER + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0f10;">' +
+        '<source src="' + LOCAL_VSL_MP4 + '" type="video/mp4">' +
+        '</video>';
+    }
+    heroVsl.addEventListener('click', startHeroVideo);
+    heroVsl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        startHeroVideo();
+      }
     });
   }
 

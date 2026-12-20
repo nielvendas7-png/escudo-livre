@@ -311,11 +311,11 @@ button {
   margin: 0 auto 30px;
   border-radius: var(--g-radius-md);
   background:
-    linear-gradient(180deg, rgba(11, 15, 16, 0.56) 0%, rgba(11, 15, 16, 0.44) 48%, rgba(11, 15, 16, 0.72) 100%),
-    url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20620%22%20fill%3D%22none%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22heroGlow%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2258%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.34%22%2F%3E%20%3Cstop%20offset%3D%2248%25%22%20stop-color%3D%22%232c5308%22%20stop-opacity%3D%220.16%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230a0d0e%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3CradialGradient%20id%3D%22redChaosL%22%20cx%3D%2212%25%22%20cy%3D%2248%25%22%20r%3D%2236%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ef4444%22%20stop-opacity%3D%220.22%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ef4444%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3CradialGradient%20id%3D%22redChaosR%22%20cx%3D%2288%25%22%20cy%3D%2252%25%22%20r%3D%2236%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f59e0b%22%20stop-opacity%3D%220.18%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f59e0b%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3ClinearGradient%20id%3D%22shieldRim%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23a8f552%22%20stop-opacity%3D%220.85%22%2F%3E%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.45%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.08%22%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22glassDevice%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23263033%22%20stop-opacity%3D%220.9%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f1416%22%20stop-opacity%3D%220.95%22%2F%3E%20%3C%2FlinearGradient%3E%20%3Cfilter%20id%3D%22blurSoft%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22140%25%22%3E%20%3CfeGaussianBlur%20stdDeviation%3D%2214%22%2F%3E%20%3C%2Ffilter%3E%20%3Cfilter%20id%3D%22blurLight%22%20x%3D%22-20%25%22%20y%3D%22-20%25%22%20width%3D%22140%25%22%20height%3D%22140%25%22%3E%20%3CfeGaussianBlur%20stdDeviation%3D%224%22%2F%3E%20%3C%2Ffilter%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%221200%22%20height%3D%22620%22%20fill%3D%22%230b0f10%22%2F%3E%20%3Crect%20width%3D%221200%22%20height%3D%22620%22%20fill%3D%22url(%23heroGlow)%22%2F%3E%20%3Crect%20width%3D%221200%22%20height%3D%22620%22%20fill%3D%22url(%23redChaosL)%22%2F%3E%20%3Crect%20width%3D%221200%22%20height%3D%22620%22%20fill%3D%22url(%23redChaosR)%22%2F%3E%20%3C!--%20Deflected%20%2F%20shattered%20betting%20elements%20(left%20side%2C%20outside%20barrier)%20--%3E%20%3Cg%20opacity%3D%220.42%22%20transform%3D%22translate(88%20140)%20rotate(-18)%22%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2296%22%20height%3D%22136%22%20rx%3D%2212%22%20fill%3D%22%231b1416%22%20stroke%3D%22%23ef4444%22%20stroke-opacity%3D%220.45%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20d%3D%22M48%2042C36%2056%2026%2066%2026%2078C26%2088%2034%2094%2043%2092C45%2091.5%2047%2090%2048%2088C49%2090%2051%2091.5%2053%2092C62%2094%2070%2088%2070%2078C70%2066%2060%2056%2048%2042Z%22%20fill%3D%22%23ef4444%22%20fill-opacity%3D%220.45%22%2F%3E%20%3Cline%20x1%3D%22-10%22%20y1%3D%22-10%22%20x2%3D%22106%22%20y2%3D%22146%22%20stroke%3D%22%23ef4444%22%20stroke-opacity%3D%220.55%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%228%208%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20opacity%3D%220.34%22%20transform%3D%22translate(175%20350)%20rotate(14)%22%3E%20%3Ccircle%20cx%3D%2252%22%20cy%3D%2252%22%20r%3D%2246%22%20fill%3D%22%23181214%22%20stroke%3D%22%23ef4444%22%20stroke-opacity%3D%220.5%22%20stroke-width%3D%223%22%20stroke-dasharray%3D%2214%208%22%2F%3E%20%3Ccircle%20cx%3D%2252%22%20cy%3D%2252%22%20r%3D%2228%22%20fill%3D%22none%22%20stroke%3D%22%23ef4444%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%222%22%2F%3E%20%3Cline%20x1%3D%2220%22%20y1%3D%2220%22%20x2%3D%2284%22%20y2%3D%2284%22%20stroke%3D%22%23ef4444%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%223%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Deflected%20%2F%20shattered%20betting%20elements%20(right%20side%2C%20outside%20barrier)%20--%3E%20%3Cg%20opacity%3D%220.38%22%20transform%3D%22translate(970%20120)%20rotate(16)%22%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22128%22%20height%3D%2292%22%20rx%3D%2212%22%20fill%3D%22%231a1510%22%20stroke%3D%22%23f59e0b%22%20stroke-opacity%3D%220.42%22%20stroke-width%3D%222%22%2F%3E%20%3Crect%20x%3D%2216%22%20y%3D%2218%22%20width%3D%2226%22%20height%3D%2256%22%20rx%3D%225%22%20fill%3D%22%23f59e0b%22%20fill-opacity%3D%220.22%22%2F%3E%20%3Crect%20x%3D%2251%22%20y%3D%2218%22%20width%3D%2226%22%20height%3D%2256%22%20rx%3D%225%22%20fill%3D%22%23f59e0b%22%20fill-opacity%3D%220.22%22%2F%3E%20%3Crect%20x%3D%2286%22%20y%3D%2218%22%20width%3D%2226%22%20height%3D%2256%22%20rx%3D%225%22%20fill%3D%22%23f59e0b%22%20fill-opacity%3D%220.22%22%2F%3E%20%3Cline%20x1%3D%22-8%22%20y1%3D%2288%22%20x2%3D%22136%22%20y2%3D%224%22%20stroke%3D%22%23ef4444%22%20stroke-opacity%3D%220.55%22%20stroke-width%3D%223%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20opacity%3D%220.34%22%20transform%3D%22translate(995%20365)%20rotate(-14)%22%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2290%22%20height%3D%22126%22%20rx%3D%2212%22%20fill%3D%22%23181416%22%20stroke%3D%22%23ef4444%22%20stroke-opacity%3D%220.4%22%20stroke-width%3D%222%22%2F%3E%20%3Cpolygon%20points%3D%2245%2C34%2066%2C63%2045%2C92%2024%2C63%22%20fill%3D%22%23ef4444%22%20fill-opacity%3D%220.4%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Protective%20Energy%20Barrier%20Arcs%20--%3E%20%3Cellipse%20cx%3D%22600%22%20cy%3D%22320%22%20rx%3D%22410%22%20ry%3D%22265%22%20fill%3D%22none%22%20stroke%3D%22url(%23shieldRim)%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%2210%2010%22%20opacity%3D%220.55%22%2F%3E%20%3Cellipse%20cx%3D%22600%22%20cy%3D%22320%22%20rx%3D%22340%22%20ry%3D%22220%22%20fill%3D%22none%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%221.5%22%2F%3E%20%3C!--%20Left%20Laptop%20Silhouette%20(Protected%20inside%20dome)%20--%3E%20%3Cg%20transform%3D%22translate(195%20255)%22%20opacity%3D%220.58%22%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22260%22%20height%3D%22168%22%20rx%3D%2214%22%20fill%3D%22url(%23glassDevice)%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.5%22%20stroke-width%3D%222%22%2F%3E%20%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22232%22%20height%3D%22140%22%20rx%3D%228%22%20fill%3D%22%230c1213%22%2F%3E%20%3Cpath%20d%3D%22M-24%20176H284L266%20196H-6L-24%20176Z%22%20fill%3D%22%231b2325%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.3%22%2F%3E%20%3Cpath%20d%3D%22M130%2046L96%2060V88C96%20111%20111%20131%20130%20138C149%20131%20164%20111%20164%2088V60L130%2046Z%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%222.5%22%2F%3E%20%3Cpath%20d%3D%22M116%2090L126%20100L146%2078%22%20stroke%3D%22%23b6f76a%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Right%20Smartphone%20Silhouette%20(Protected%20inside%20dome)%20--%3E%20%3Cg%20transform%3D%22translate(835%20235)%22%20opacity%3D%220.62%22%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22132%22%20height%3D%22232%22%20rx%3D%2224%22%20fill%3D%22url(%23glassDevice)%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.55%22%20stroke-width%3D%222%22%2F%3E%20%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%22112%22%20height%3D%22200%22%20rx%3D%2216%22%20fill%3D%22%230b1112%22%2F%3E%20%3Crect%20x%3D%2244%22%20y%3D%2224%22%20width%3D%2244%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%232b373a%22%2F%3E%20%3Cpath%20d%3D%22M66%2078L42%2088V108C42%20125%2052%20139%2066%20144C80%20139%2090%20125%2090%20108V88L66%2078Z%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.2%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%222.2%22%2F%3E%20%3Cpath%20d%3D%22M56%20110L63%20117L77%20102%22%20stroke%3D%22%23b6f76a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Crect%20x%3D%2226%22%20y%3D%22164%22%20width%3D%2280%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.35%22%2F%3E%20%3Crect%20x%3D%2238%22%20y%3D%22180%22%20width%3D%2256%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.16%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Central%20Large%20Translucent%20Shield%20Watermark%20--%3E%20%3Cg%20transform%3D%22translate(600%20310)%22%20opacity%3D%220.26%22%3E%20%3Cpath%20d%3D%22M0%20-195L-155%20-132V-8C-155%20102%20-88%20192%200%20225C88%20192%20155%20102%20155%20-8V-132L0%20-195Z%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.12%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%223%22%20filter%3D%22url(%23blurLight)%22%2F%3E%20%3Cpath%20d%3D%22M0%20-160L-124%20-108V-8C-124%2080%20-70%20152%200%20178C70%20152%20124%2080%20124%20-8V-108L0%20-160Z%22%20fill%3D%22none%22%20stroke%3D%22%23b6f76a%22%20stroke-opacity%3D%220.45%22%20stroke-width%3D%221.5%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Luminous%20Particles%20--%3E%20%3Cg%20fill%3D%22%2394ea39%22%20opacity%3D%220.55%22%20filter%3D%22url(%23blurLight)%22%3E%20%3Ccircle%20cx%3D%22310%22%20cy%3D%22145%22%20r%3D%224%22%2F%3E%20%3Ccircle%20cx%3D%22880%22%20cy%3D%22160%22%20r%3D%223.5%22%2F%3E%20%3Ccircle%20cx%3D%22465%22%20cy%3D%22495%22%20r%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%22745%22%20cy%3D%22485%22%20r%3D%224%22%2F%3E%20%3Ccircle%20cx%3D%22240%22%20cy%3D%22495%22%20r%3D%222.5%22%2F%3E%20%3Ccircle%20cx%3D%22955%22%20cy%3D%22290%22%20r%3D%223%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") center / cover no-repeat,
+    linear-gradient(180deg, rgba(10, 13, 14, 0.56) 0%, rgba(10, 13, 14, 0.42) 45%, rgba(10, 13, 14, 0.80) 100%),
+    url("/vsl-capa.jpg") center 45% / cover no-repeat,
     #0d1112;
-  border: 1px solid rgba(111, 196, 20, 0.28);
-  box-shadow: 0 22px 44px -18px rgba(19, 22, 23, 0.48);
+  border: 1px solid rgba(111, 196, 20, 0.34);
+  box-shadow: 0 22px 44px -18px rgba(19, 22, 23, 0.52);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -326,13 +326,25 @@ button {
   padding: 28px 32px;
   cursor: pointer;
   color: #ffffff;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.hero-vsl:hover {
+  border-color: rgba(111, 196, 20, 0.65);
+  box-shadow: 0 26px 52px -18px rgba(19, 22, 23, 0.62);
+}
+
+.hero-vsl[data-playing="1"] {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  background: #0b0f10;
 }
 
 .hero-vsl::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 68% 64% at 50% 50%, rgba(11, 15, 16, 0.38) 0%, rgba(11, 15, 16, 0.14) 100%);
+  background: radial-gradient(ellipse 72% 66% at 50% 50%, rgba(10, 13, 14, 0.42) 0%, rgba(10, 13, 14, 0.14) 100%);
   pointer-events: none;
 }
 
@@ -341,15 +353,17 @@ button {
   z-index: 2;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: #c2f584;
-  background: rgba(111, 196, 20, 0.15);
-  border: 1px solid rgba(111, 196, 20, 0.4);
-  padding: 5px 14px;
+  background: rgba(13, 18, 16, 0.74);
+  border: 1px solid rgba(111, 196, 20, 0.52);
+  backdrop-filter: blur(4px);
+  padding: 6px 15px;
   border-radius: 999px;
   margin-bottom: 18px;
 }
@@ -359,41 +373,88 @@ button {
   z-index: 2;
   font-family: "Roboto", "Inter", sans-serif;
   font-weight: 700;
-  font-size: clamp(1.35rem, 2.8vw, 2.25rem);
-  line-height: 1.2;
+  font-size: clamp(1.35rem, 2.8vw, 2.22rem);
+  line-height: 1.22;
   max-width: 680px;
   color: #ffffff;
-  margin-bottom: 22px;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.82);
+  margin-bottom: 24px;
+}
+
+@keyframes playPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(111, 196, 20, 0.24), 0 14px 30px rgba(0, 0, 0, 0.52);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 16px rgba(111, 196, 20, 0.12), 0 18px 34px rgba(111, 196, 20, 0.34);
+  }
+}
+
+@keyframes playSonar {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.78);
+    opacity: 0;
+  }
 }
 
 .hero-vsl__play {
   position: relative;
   z-index: 2;
-  width: 78px;
-  height: 78px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
-  background: var(--g-color-accent);
+  background: linear-gradient(145deg, #7be016 0%, #5da80d 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 0 0 12px rgba(111, 196, 20, 0.2), 0 14px 28px rgba(0, 0, 0, 0.45);
-  transition: transform var(--transition), background-color var(--transition);
+  box-shadow: 0 0 0 10px rgba(111, 196, 20, 0.24), 0 14px 30px rgba(0, 0, 0, 0.52);
+  transition: transform var(--transition), background var(--transition);
+  animation: playPulse 2s ease-in-out infinite;
   margin-bottom: 18px;
 }
 
+.hero-vsl__play::before,
+.hero-vsl__play::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(111, 196, 20, 0.78);
+  pointer-events: none;
+  animation: playSonar 2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.hero-vsl__play::after {
+  animation-delay: 1s;
+}
+
+.hero-vsl__play svg {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+
 .hero-vsl:hover .hero-vsl__play {
-  transform: scale(1.07);
-  background: var(--g-color-custom-2);
+  animation-play-state: paused;
+  transform: scale(1.11);
+  background: linear-gradient(145deg, #84ee1a 0%, #56a005 100%);
 }
 
 .hero-vsl__caption {
   position: relative;
   z-index: 2;
-  font-size: 0.9rem;
-  color: #cdd3d6;
+  font-size: 0.92rem;
+  color: #e4e9eb;
   font-weight: 500;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
 .hero-vsl__caption strong {
@@ -475,12 +536,12 @@ button {
   opacity: 0.78;
 }
 
-.proof-card__video--dns { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20344%22%20fill%3D%22none%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22g1%22%20cx%3D%2272%25%22%20cy%3D%2248%25%22%20r%3D%2260%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.34%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230d1112%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3CradialGradient%20id%3D%22r1%22%20cx%3D%2218%25%22%20cy%3D%2245%25%22%20r%3D%2242%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ef4444%22%20stop-opacity%3D%220.24%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ef4444%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22%230e1314%22%2F%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22url(%23g1)%22%2F%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22url(%23r1)%22%2F%3E%20%3C!--%20Blocked%20red%20network%20paths%20hitting%20lime%20firewall%20wall%20--%3E%20%3Cg%20stroke%3D%22%23ef4444%22%20stroke-opacity%3D%220.55%22%20stroke-width%3D%222.5%22%20stroke-dasharray%3D%227%207%22%3E%20%3Cpath%20d%3D%22M25%2090H275%22%2F%3E%20%3Cpath%20d%3D%22M25%20172H275%22%2F%3E%20%3Cpath%20d%3D%22M25%20254H275%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%22%23ef4444%22%20fill-opacity%3D%220.55%22%3E%20%3Ccircle%20cx%3D%22275%22%20cy%3D%2290%22%20r%3D%226%22%2F%3E%20%3Ccircle%20cx%3D%22275%22%20cy%3D%22172%22%20r%3D%226%22%2F%3E%20%3Ccircle%20cx%3D%22275%22%20cy%3D%22254%22%20r%3D%226%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Vertical%20Glowing%20Firewall%20Shield%20Barrier%20--%3E%20%3Crect%20x%3D%22292%22%20y%3D%2234%22%20width%3D%228%22%20height%3D%22276%22%20rx%3D%224%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.75%22%2F%3E%20%3Crect%20x%3D%22280%22%20y%3D%2224%22%20width%3D%2232%22%20height%3D%22296%22%20rx%3D%2216%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.14%22%2F%3E%20%3C!--%20Protected%20Nodes%20on%20Right%20--%3E%20%3Cg%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.55%22%20stroke-width%3D%222%22%3E%20%3Cpath%20d%3D%22M316%20172H430%22%2F%3E%20%3Cpath%20d%3D%22M316%20172L420%20105%22%2F%3E%20%3Cpath%20d%3D%22M316%20172L420%20240%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20transform%3D%22translate(430%2062)%22%20opacity%3D%220.82%22%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22128%22%20height%3D%2284%22%20rx%3D%2210%22%20fill%3D%22%23161f21%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.55%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20d%3D%22M64%2020L46%2028V44C46%2056%2054%2066%2064%2070C74%2066%2082%2056%2082%2044V28L64%2020Z%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.22%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%222%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20transform%3D%22translate(462%20174)%22%20opacity%3D%220.82%22%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2266%22%20height%3D%22114%22%20rx%3D%2214%22%20fill%3D%22%23161f21%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.55%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20d%3D%22M33%2038L20%2044V56C20%2065%2026%2073%2033%2076C40%2073%2046%2065%2046%2056V44L33%2038Z%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.22%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%221.8%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E"); }
-.proof-card__video--sentinel { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20344%22%20fill%3D%22none%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22g2%22%20cx%3D%2265%25%22%20cy%3D%2250%25%22%20r%3D%2255%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.34%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230d1112%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3ClinearGradient%20id%3D%22scanBeam%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220%22%2F%3E%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.45%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22%230d1213%22%2F%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22url(%23g2)%22%2F%3E%20%3C!--%20Blurred%20Slot%20Reel%20Screen%20Being%20Intercepted%20--%3E%20%3Cg%20transform%3D%22translate(290%2054)%22%20opacity%3D%220.72%22%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22250%22%20height%3D%22236%22%20rx%3D%2218%22%20fill%3D%22%23181214%22%20stroke%3D%22%23ef4444%22%20stroke-opacity%3D%220.45%22%20stroke-width%3D%222%22%2F%3E%20%3Crect%20x%3D%2224%22%20y%3D%2242%22%20width%3D%2258%22%20height%3D%22110%22%20rx%3D%228%22%20fill%3D%22%23ef4444%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%23ef4444%22%20stroke-opacity%3D%220.35%22%2F%3E%20%3Crect%20x%3D%2296%22%20y%3D%2242%22%20width%3D%2258%22%20height%3D%22110%22%20rx%3D%228%22%20fill%3D%22%23f59e0b%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%23f59e0b%22%20stroke-opacity%3D%220.35%22%2F%3E%20%3Crect%20x%3D%22168%22%20y%3D%2242%22%20width%3D%2258%22%20height%3D%22110%22%20rx%3D%228%22%20fill%3D%22%23ef4444%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%23ef4444%22%20stroke-opacity%3D%220.35%22%2F%3E%20%3C!--%20Scanner%20Overlay%20%26%20Corner%20Brackets%20--%3E%20%3Crect%20x%3D%2212%22%20y%3D%22102%22%20width%3D%22226%22%20height%3D%2244%22%20fill%3D%22url(%23scanBeam)%22%2F%3E%20%3Cline%20x1%3D%2212%22%20y1%3D%22124%22%20x2%3D%22238%22%20y2%3D%22124%22%20stroke%3D%22%2394ea39%22%20stroke-width%3D%222.5%22%2F%3E%20%3Cpath%20d%3D%22M18%2040V18H40M210%2018H232V40M18%20196V218H40M210%20218H232V196%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C!--%20Blocked%20Cross%20Stamp%20--%3E%20%3Ccircle%20cx%3D%22125%22%20cy%3D%22124%22%20r%3D%2234%22%20fill%3D%22%230d1213%22%20fill-opacity%3D%220.88%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%223%22%2F%3E%20%3Cpath%20d%3D%22M111%20110L139%20138M139%20110L111%20138%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Left%20Radar%20Eye%20%2F%20Lens%20--%3E%20%3Cg%20transform%3D%22translate(150%20172)%22%20opacity%3D%220.55%22%3E%20%3Ccircle%20r%3D%2286%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%228%208%22%2F%3E%20%3Ccircle%20r%3D%2254%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.45%22%20stroke-width%3D%222%22%2F%3E%20%3Ccircle%20r%3D%2218%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.25%22%20stroke%3D%22%2394ea39%22%20stroke-width%3D%222%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E"); }
-.proof-card__video--guardian { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20344%22%20fill%3D%22none%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22g3%22%20cx%3D%2274%25%22%20cy%3D%2250%25%22%20r%3D%2255%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.36%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230d1112%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22%230d1213%22%2F%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22url(%23g3)%22%2F%3E%20%3C!--%20Pulse%20Rings%20Around%20Guardian%20Phone%20--%3E%20%3Cg%20transform%3D%22translate(435%20172)%22%3E%20%3Ccircle%20r%3D%22145%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.16%22%20stroke-width%3D%221.5%22%2F%3E%20%3Ccircle%20r%3D%22105%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%228%206%22%2F%3E%20%3Ccircle%20r%3D%2268%22%20stroke%3D%22%2394ea39%22%20stroke-opacity%3D%220.42%22%20stroke-width%3D%222%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Guardian%20Smartphone%20%26%20WhatsApp-style%20Alert%20Bubble%20--%3E%20%3Cg%20transform%3D%22translate(382%2058)%22%20opacity%3D%220.88%22%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22114%22%20height%3D%22224%22%20rx%3D%2222%22%20fill%3D%22%23151d1f%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%222%22%2F%3E%20%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%2294%22%20height%3D%22192%22%20rx%3D%2214%22%20fill%3D%22%230b1011%22%2F%3E%20%3C!--%20Notification%20Card%20--%3E%20%3Crect%20x%3D%2218%22%20y%3D%2242%22%20width%3D%2278%22%20height%3D%2254%22%20rx%3D%2210%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.2%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%221.6%22%2F%3E%20%3Ccircle%20cx%3D%2234%22%20cy%3D%2269%22%20r%3D%229%22%20fill%3D%22%236fc414%22%2F%3E%20%3Crect%20x%3D%2249%22%20y%3D%2261%22%20width%3D%2238%22%20height%3D%226%22%20rx%3D%223%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.75%22%2F%3E%20%3Crect%20x%3D%2249%22%20y%3D%2273%22%20width%3D%2228%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%23b4f26b%22%20fill-opacity%3D%220.6%22%2F%3E%20%3C!--%20Message%20Bubbles%20--%3E%20%3Crect%20x%3D%2218%22%20y%3D%22114%22%20width%3D%2266%22%20height%3D%2224%22%20rx%3D%228%22%20fill%3D%22%231e2a2d%22%2F%3E%20%3Crect%20x%3D%2230%22%20y%3D%22148%22%20width%3D%2266%22%20height%3D%2224%22%20rx%3D%228%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.24%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Signal%20Beam%20from%20Left%20--%3E%20%3Cpath%20d%3D%22M55%20172C155%20172%20225%20110%20365%20110%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.48%22%20stroke-width%3D%222.5%22%20stroke-dasharray%3D%226%208%22%2F%3E%20%3Ccircle%20cx%3D%22145%22%20cy%3D%22158%22%20r%3D%2224%22%20fill%3D%22%23151d1f%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.4%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20d%3D%22M145%20146L134%20151V160C134%20167%20139%20172%20145%20174C151%20172%20156%20167%20156%20160V151L145%20146Z%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.3%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%221.8%22%2F%3E%20%3C%2Fsvg%3E"); }
-.proof-card__video--pin { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20344%22%20fill%3D%22none%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22g4%22%20cx%3D%2272%25%22%20cy%3D%2250%25%22%20r%3D%2255%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.34%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230d1112%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22%230d1213%22%2F%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22url(%23g4)%22%2F%3E%20%3C!--%20PIN%20Keypad%20Matrix%20Background%20--%3E%20%3Cg%20transform%3D%22translate(88%2076)%22%20opacity%3D%220.32%22%20fill%3D%22%236fc414%22%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%236fc414%22%2F%3E%20%3Crect%20x%3D%2258%22%20y%3D%220%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%236fc414%22%2F%3E%20%3Crect%20x%3D%22116%22%20y%3D%220%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%236fc414%22%2F%3E%20%3Crect%20x%3D%220%22%20y%3D%2258%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%236fc414%22%2F%3E%20%3Crect%20x%3D%2258%22%20y%3D%2258%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill-opacity%3D%220.35%22%20stroke%3D%22%2394ea39%22%2F%3E%20%3Crect%20x%3D%22116%22%20y%3D%2258%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%236fc414%22%2F%3E%20%3Crect%20x%3D%220%22%20y%3D%22116%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%236fc414%22%2F%3E%20%3Crect%20x%3D%2258%22%20y%3D%22116%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%236fc414%22%2F%3E%20%3Crect%20x%3D%22116%22%20y%3D%22116%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill-opacity%3D%220.35%22%20stroke%3D%22%2394ea39%22%2F%3E%20%3C%2Fg%3E%20%3C!--%203D%20Dark%20Metallic%20Padlock%20with%20Lime%20Rim%20Light%20--%3E%20%3Cg%20transform%3D%22translate(362%2066)%22%20opacity%3D%220.9%22%3E%20%3Cpath%20d%3D%22M36%2090V56C36%2025%2060%202%2090%202C120%202%20144%2025%20144%2056V90%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Crect%20x%3D%2214%22%20y%3D%2288%22%20width%3D%22152%22%20height%3D%22128%22%20rx%3D%2222%22%20fill%3D%22%23171f21%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%223%22%2F%3E%20%3Ccircle%20cx%3D%2290%22%20cy%3D%22144%22%20r%3D%2218%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.24%22%20stroke%3D%22%2394ea39%22%20stroke-width%3D%222.5%22%2F%3E%20%3Crect%20x%3D%2285%22%20y%3D%22156%22%20width%3D%2210%22%20height%3D%2228%22%20rx%3D%225%22%20fill%3D%22%2394ea39%22%2F%3E%20%3C!--%204%20PIN%20Dots%20--%3E%20%3Cg%20transform%3D%22translate(46%20232)%22%3E%20%3Ccircle%20cx%3D%2210%22%20cy%3D%220%22%20r%3D%226%22%20fill%3D%22%236fc414%22%2F%3E%20%3Ccircle%20cx%3D%2238%22%20cy%3D%220%22%20r%3D%226%22%20fill%3D%22%236fc414%22%2F%3E%20%3Ccircle%20cx%3D%2266%22%20cy%3D%220%22%20r%3D%226%22%20fill%3D%22%236fc414%22%2F%3E%20%3Ccircle%20cx%3D%2294%22%20cy%3D%220%22%20r%3D%226%22%20fill%3D%22%236fc414%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E"); }
-.proof-card__video--night { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20344%22%20fill%3D%22none%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22g5%22%20cx%3D%2270%25%22%20cy%3D%2242%25%22%20r%3D%2258%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.32%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230b0f11%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22%230b0f11%22%2F%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22url(%23g5)%22%2F%3E%20%3C!--%20Night%20Stars%20--%3E%20%3Cg%20fill%3D%22%23ffffff%22%20opacity%3D%220.35%22%3E%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2254%22%20r%3D%222%22%2F%3E%20%3Ccircle%20cx%3D%22155%22%20cy%3D%2296%22%20r%3D%221.5%22%2F%3E%20%3Ccircle%20cx%3D%22240%22%20cy%3D%2248%22%20r%3D%222.2%22%2F%3E%20%3Ccircle%20cx%3D%22520%22%20cy%3D%2264%22%20r%3D%222%22%2F%3E%20%3Ccircle%20cx%3D%22490%22%20cy%3D%22118%22%20r%3D%221.5%22%2F%3E%20%3Ccircle%20cx%3D%22115%22%20cy%3D%22240%22%20r%3D%221.8%22%2F%3E%20%3C%2Fg%3E%20%3C!--%2024h%20Continuous%20Orbit%20Clock%20%2B%20Crescent%20Moon%20%2B%20Shield%20--%3E%20%3Cg%20transform%3D%22translate(425%20168)%22%3E%20%3Ccircle%20r%3D%22118%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%2210%208%22%2F%3E%20%3Ccircle%20r%3D%2286%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.45%22%20stroke-width%3D%222.5%22%2F%3E%20%3C!--%20Crescent%20Moon%20top-left%20of%20orbit%20--%3E%20%3Cpath%20d%3D%22M-28%20-36C-44%20-20%20-44%2010%20-24%2028C-6%2044%2022%2044%2038%2028C14%2032%20-12%2018%20-18%20-4C-22%20-16%20-22%20-27%20-28%20-36Z%22%20fill%3D%22%2394ea39%22%20fill-opacity%3D%220.45%22%20stroke%3D%22%2394ea39%22%20stroke-width%3D%222%22%2F%3E%20%3C!--%20Shield%20center%20--%3E%20%3Cpath%20d%3D%22M22%20-28L-4%20-17V3C-4%2020%208%2034%2022%2040C36%2034%2048%2020%2048%203V-17L22%20-28Z%22%20fill%3D%22%23131a1c%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%222.5%22%2F%3E%20%3Cpath%20d%3D%22M12%206L19%2013L33%20-2%22%20stroke%3D%22%2394ea39%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Background%20Sleep%20Mode%20Wave%20--%3E%20%3Cpath%20d%3D%22M0%20280C120%20245%20210%20310%20340%20278C450%20250%20520%20288%20600%20264V344H0V280Z%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.08%22%2F%3E%20%3C%2Fsvg%3E"); }
-.proof-card__video--sos { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20344%22%20fill%3D%22none%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22g6%22%20cx%3D%2268%25%22%20cy%3D%2252%25%22%20r%3D%2258%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.38%22%2F%3E%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23295209%22%20stop-opacity%3D%220.16%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230c1012%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22%230c1012%22%2F%3E%20%3Crect%20width%3D%22600%22%20height%3D%22344%22%20fill%3D%22url(%23g6)%22%2F%3E%20%3C!--%20Calm%20Breathing%20Concentric%20Aura%20Rings%20--%3E%20%3Cg%20transform%3D%22translate(415%20172)%22%3E%20%3Ccircle%20r%3D%22158%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.14%22%20stroke-width%3D%221.5%22%2F%3E%20%3Ccircle%20r%3D%22122%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.24%22%20stroke-width%3D%222%22%2F%3E%20%3Ccircle%20r%3D%2286%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.1%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.45%22%20stroke-width%3D%222%22%2F%3E%20%3Ccircle%20r%3D%2248%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.2%22%20stroke%3D%22%2394ea39%22%20stroke-width%3D%222.5%22%2F%3E%20%3C!--%20Calm%20Pause%20Icon%20--%3E%20%3Crect%20x%3D%22-14%22%20y%3D%22-18%22%20width%3D%229%22%20height%3D%2236%22%20rx%3D%224.5%22%20fill%3D%22%23d4fb9d%22%2F%3E%20%3Crect%20x%3D%225%22%20y%3D%22-18%22%20width%3D%229%22%20height%3D%2236%22%20rx%3D%224.5%22%20fill%3D%22%23d4fb9d%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Gentle%20Mindful%20Waves%20--%3E%20%3Cpath%20d%3D%22M0%20245C110%20210%20190%20275%20310%20240C430%20205%20510%20262%20600%20225%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%20%3Cpath%20d%3D%22M0%20275C120%20245%20200%20305%20320%20270C440%20235%20515%20290%20600%20255%22%20stroke%3D%22%2394ea39%22%20stroke-opacity%3D%220.2%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%2F%3E%20%3C%2Fsvg%3E"); }
+.proof-card__video--dns { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzQ0IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZzEiIGN4PSI3MiUiIGN5PSI0OCUiIHI9IjYwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2ZmM0MTQiIHN0b3Atb3BhY2l0eT0iMC4zNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZDExMTIiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icjEiIGN4PSIxOCUiIGN5PSI0NSUiIHI9IjQyJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlZjQ0NDQiIHN0b3Atb3BhY2l0eT0iMC4yNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlZjQ0NDQiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzNDQiIGZpbGw9IiMwZTEzMTQiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM0NCIgZmlsbD0idXJsKCNnMSkiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM0NCIgZmlsbD0idXJsKCNyMSkiLz4KICA8IS0tIEJsb2NrZWQgcmVkIG5ldHdvcmsgcGF0aHMgaGl0dGluZyBsaW1lIGZpcmV3YWxsIHdhbGwgLS0+CiAgPGcgc3Ryb2tlPSIjZWY0NDQ0IiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNyI+CiAgICA8cGF0aCBkPSJNMjUgOTBIMjc1Ii8+CiAgICA8cGF0aCBkPSJNMjUgMTcySDI3NSIvPgogICAgPHBhdGggZD0iTTI1IDI1NEgyNzUiLz4KICA8L2c+CiAgPGcgZmlsbD0iI2VmNDQ0NCIgZmlsbC1vcGFjaXR5PSIwLjU1Ij4KICAgIDxjaXJjbGUgY3g9IjI3NSIgY3k9IjkwIiByPSI2Ii8+CiAgICA8Y2lyY2xlIGN4PSIyNzUiIGN5PSIxNzIiIHI9IjYiLz4KICAgIDxjaXJjbGUgY3g9IjI3NSIgY3k9IjI1NCIgcj0iNiIvPgogIDwvZz4KICA8IS0tIFZlcnRpY2FsIEdsb3dpbmcgRmlyZXdhbGwgU2hpZWxkIEJhcnJpZXIgLS0+CiAgPHJlY3QgeD0iMjkyIiB5PSIzNCIgd2lkdGg9IjgiIGhlaWdodD0iMjc2IiByeD0iNCIgZmlsbD0iIzZmYzQxNCIgZmlsbC1vcGFjaXR5PSIwLjc1Ii8+CiAgPHJlY3QgeD0iMjgwIiB5PSIyNCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjI5NiIgcng9IjE2IiBmaWxsPSIjNmZjNDE0IiBmaWxsLW9wYWNpdHk9IjAuMTQiLz4KICA8IS0tIFByb3RlY3RlZCBOb2RlcyBvbiBSaWdodCAtLT4KICA8ZyBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS1vcGFjaXR5PSIwLjU1IiBzdHJva2Utd2lkdGg9IjIiPgogICAgPHBhdGggZD0iTTMxNiAxNzJINDMwIi8+CiAgICA8cGF0aCBkPSJNMzE2IDE3Mkw0MjAgMTA1Ii8+CiAgICA8cGF0aCBkPSJNMzE2IDE3Mkw0MjAgMjQwIi8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQzMCA2MikiIG9wYWNpdHk9IjAuODIiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEyOCIgaGVpZ2h0PSI4NCIgcng9IjEwIiBmaWxsPSIjMTYxZjIxIiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS1vcGFjaXR5PSIwLjU1IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxwYXRoIGQ9Ik02NCAyMEw0NiAyOFY0NEM0NiA1NiA1NCA2NiA2NCA3MEM3NCA2NiA4MiA1NiA4MiA0NFYyOEw2NCAyMFoiIGZpbGw9IiM2ZmM0MTQiIGZpbGwtb3BhY2l0eT0iMC4yMiIgc3Ryb2tlPSIjNmZjNDE0IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDYyIDE3NCkiIG9wYWNpdHk9IjAuODIiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjY2IiBoZWlnaHQ9IjExNCIgcng9IjE0IiBmaWxsPSIjMTYxZjIxIiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS1vcGFjaXR5PSIwLjU1IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxwYXRoIGQ9Ik0zMyAzOEwyMCA0NFY1NkMyMCA2NSAyNiA3MyAzMyA3NkM0MCA3MyA0NiA2NSA0NiA1NlY0NEwzMyAzOFoiIGZpbGw9IiM2ZmM0MTQiIGZpbGwtb3BhY2l0eT0iMC4yMiIgc3Ryb2tlPSIjNmZjNDE0IiBzdHJva2Utd2lkdGg9IjEuOCIvPgogIDwvZz4KPC9zdmc+Cg=="); }
+.proof-card__video--sentinel { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzQ0IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZzIiIGN4PSI2NSUiIGN5PSI1MCUiIHI9IjU1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2ZmM0MTQiIHN0b3Atb3BhY2l0eT0iMC4zNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZDExMTIiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2NhbkJlYW0iIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzZmYzQxNCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjNmZjNDE0IiBzdG9wLW9wYWNpdHk9IjAuNDUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNmZjNDE0IiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzQ0IiBmaWxsPSIjMGQxMjEzIi8+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzNDQiIGZpbGw9InVybCgjZzIpIi8+CiAgPCEtLSBCbHVycmVkIFNsb3QgUmVlbCBTY3JlZW4gQmVpbmcgSW50ZXJjZXB0ZWQgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwIDU0KSIgb3BhY2l0eT0iMC43MiI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjIzNiIgcng9IjE4IiBmaWxsPSIjMTgxMjE0IiBzdHJva2U9IiNlZjQ0NDQiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxyZWN0IHg9IjI0IiB5PSI0MiIgd2lkdGg9IjU4IiBoZWlnaHQ9IjExMCIgcng9IjgiIGZpbGw9IiNlZjQ0NDQiIGZpbGwtb3BhY2l0eT0iMC4xNiIgc3Ryb2tlPSIjZWY0NDQ0IiBzdHJva2Utb3BhY2l0eT0iMC4zNSIvPgogICAgPHJlY3QgeD0iOTYiIHk9IjQyIiB3aWR0aD0iNTgiIGhlaWdodD0iMTEwIiByeD0iOCIgZmlsbD0iI2Y1OWUwYiIgZmlsbC1vcGFjaXR5PSIwLjE2IiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS1vcGFjaXR5PSIwLjM1Ii8+CiAgICA8cmVjdCB4PSIxNjgiIHk9IjQyIiB3aWR0aD0iNTgiIGhlaWdodD0iMTEwIiByeD0iOCIgZmlsbD0iI2VmNDQ0NCIgZmlsbC1vcGFjaXR5PSIwLjE2IiBzdHJva2U9IiNlZjQ0NDQiIHN0cm9rZS1vcGFjaXR5PSIwLjM1Ii8+CiAgICA8IS0tIFNjYW5uZXIgT3ZlcmxheSAmIENvcm5lciBCcmFja2V0cyAtLT4KICAgIDxyZWN0IHg9IjEyIiB5PSIxMDIiIHdpZHRoPSIyMjYiIGhlaWdodD0iNDQiIGZpbGw9InVybCgjc2NhbkJlYW0pIi8+CiAgICA8bGluZSB4MT0iMTIiIHkxPSIxMjQiIHgyPSIyMzgiIHkyPSIxMjQiIHN0cm9rZT0iIzk0ZWEzOSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxwYXRoIGQ9Ik0xOCA0MFYxOEg0ME0yMTAgMThIMjMyVjQwTTE4IDE5NlYyMThINDBNMjEwIDIxOEgyMzJWMTk2IiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDwhLS0gQmxvY2tlZCBDcm9zcyBTdGFtcCAtLT4KICAgIDxjaXJjbGUgY3g9IjEyNSIgY3k9IjEyNCIgcj0iMzQiIGZpbGw9IiMwZDEyMTMiIGZpbGwtb3BhY2l0eT0iMC44OCIgc3Ryb2tlPSIjNmZjNDE0IiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxwYXRoIGQ9Ik0xMTEgMTEwTDEzOSAxMzhNMTM5IDExMEwxMTEgMTM4IiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgogIDwhLS0gTGVmdCBSYWRhciBFeWUgLyBMZW5zIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MCAxNzIpIiBvcGFjaXR5PSIwLjU1Ij4KICAgIDxjaXJjbGUgcj0iODYiIHN0cm9rZT0iIzZmYzQxNCIgc3Ryb2tlLW9wYWNpdHk9IjAuMjgiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI4IDgiLz4KICAgIDxjaXJjbGUgcj0iNTQiIHN0cm9rZT0iIzZmYzQxNCIgc3Ryb2tlLW9wYWNpdHk9IjAuNDUiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGNpcmNsZSByPSIxOCIgZmlsbD0iIzZmYzQxNCIgZmlsbC1vcGFjaXR5PSIwLjI1IiBzdHJva2U9IiM5NGVhMzkiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwvZz4KPC9zdmc+Cg=="); }
+.proof-card__video--guardian { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzQ0IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZzMiIGN4PSI3NCUiIGN5PSI1MCUiIHI9IjU1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2ZmM0MTQiIHN0b3Atb3BhY2l0eT0iMC4zNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZDExMTIiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzNDQiIGZpbGw9IiMwZDEyMTMiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM0NCIgZmlsbD0idXJsKCNnMykiLz4KICA8IS0tIFB1bHNlIFJpbmdzIEFyb3VuZCBHdWFyZGlhbiBQaG9uZSAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MzUgMTcyKSI+CiAgICA8Y2lyY2xlIHI9IjE0NSIgc3Ryb2tlPSIjNmZjNDE0IiBzdHJva2Utb3BhY2l0eT0iMC4xNiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDxjaXJjbGUgcj0iMTA1IiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS1vcGFjaXR5PSIwLjI4IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2Ii8+CiAgICA8Y2lyY2xlIHI9IjY4IiBzdHJva2U9IiM5NGVhMzkiIHN0cm9rZS1vcGFjaXR5PSIwLjQyIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8L2c+CiAgPCEtLSBHdWFyZGlhbiBTbWFydHBob25lICYgV2hhdHNBcHAtc3R5bGUgQWxlcnQgQnViYmxlIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM4MiA1OCkiIG9wYWNpdHk9IjAuODgiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjExNCIgaGVpZ2h0PSIyMjQiIHJ4PSIyMiIgZmlsbD0iIzE1MWQxZiIgc3Ryb2tlPSIjNmZjNDE0IiBzdHJva2Utb3BhY2l0eT0iMC42IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxNiIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjE5MiIgcng9IjE0IiBmaWxsPSIjMGIxMDExIi8+CiAgICA8IS0tIE5vdGlmaWNhdGlvbiBDYXJkIC0tPgogICAgPHJlY3QgeD0iMTgiIHk9IjQyIiB3aWR0aD0iNzgiIGhlaWdodD0iNTQiIHJ4PSIxMCIgZmlsbD0iIzZmYzQxNCIgZmlsbC1vcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzZmYzQxNCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgIDxjaXJjbGUgY3g9IjM0IiBjeT0iNjkiIHI9IjkiIGZpbGw9IiM2ZmM0MTQiLz4KICAgIDxyZWN0IHg9IjQ5IiB5PSI2MSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuNzUiLz4KICAgIDxyZWN0IHg9IjQ5IiB5PSI3MyIgd2lkdGg9IjI4IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNiNGYyNmIiIGZpbGwtb3BhY2l0eT0iMC42Ii8+CiAgICA8IS0tIE1lc3NhZ2UgQnViYmxlcyAtLT4KICAgIDxyZWN0IHg9IjE4IiB5PSIxMTQiIHdpZHRoPSI2NiIgaGVpZ2h0PSIyNCIgcng9IjgiIGZpbGw9IiMxZTJhMmQiLz4KICAgIDxyZWN0IHg9IjMwIiB5PSIxNDgiIHdpZHRoPSI2NiIgaGVpZ2h0PSIyNCIgcng9IjgiIGZpbGw9IiM2ZmM0MTQiIGZpbGwtb3BhY2l0eT0iMC4yNCIvPgogIDwvZz4KICA8IS0tIFNpZ25hbCBCZWFtIGZyb20gTGVmdCAtLT4KICA8cGF0aCBkPSJNNTUgMTcyQzE1NSAxNzIgMjI1IDExMCAzNjUgMTEwIiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS1vcGFjaXR5PSIwLjQ4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA4Ii8+CiAgPGNpcmNsZSBjeD0iMTQ1IiBjeT0iMTU4IiByPSIyNCIgZmlsbD0iIzE1MWQxZiIgc3Ryb2tlPSIjNmZjNDE0IiBzdHJva2Utb3BhY2l0eT0iMC40IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMTQ1IDE0NkwxMzQgMTUxVjE2MEMxMzQgMTY3IDEzOSAxNzIgMTQ1IDE3NEMxNTEgMTcyIDE1NiAxNjcgMTU2IDE2MFYxNTFMMTQ1IDE0NloiIGZpbGw9IiM2ZmM0MTQiIGZpbGwtb3BhY2l0eT0iMC4zIiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS13aWR0aD0iMS44Ii8+Cjwvc3ZnPgo="); }
+.proof-card__video--pin { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzQ0IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZzQiIGN4PSI3MiUiIGN5PSI1MCUiIHI9IjU1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2ZmM0MTQiIHN0b3Atb3BhY2l0eT0iMC4zNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZDExMTIiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzNDQiIGZpbGw9IiMwZDEyMTMiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM0NCIgZmlsbD0idXJsKCNnNCkiLz4KICA8IS0tIFBJTiBLZXlwYWQgTWF0cml4IEJhY2tncm91bmQgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODggNzYpIiBvcGFjaXR5PSIwLjMyIiBmaWxsPSIjNmZjNDE0Ij4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEwIiBmaWxsLW9wYWNpdHk9IjAuMTYiIHN0cm9rZT0iIzZmYzQxNCIvPgogICAgPHJlY3QgeD0iNTgiIHk9IjAiIHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEwIiBmaWxsLW9wYWNpdHk9IjAuMTYiIHN0cm9rZT0iIzZmYzQxNCIvPgogICAgPHJlY3QgeD0iMTE2IiB5PSIwIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMCIgZmlsbC1vcGFjaXR5PSIwLjE2IiBzdHJva2U9IiM2ZmM0MTQiLz4KICAgIDxyZWN0IHg9IjAiIHk9IjU4IiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMCIgZmlsbC1vcGFjaXR5PSIwLjE2IiBzdHJva2U9IiM2ZmM0MTQiLz4KICAgIDxyZWN0IHg9IjU4IiB5PSI1OCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByeD0iMTAiIGZpbGwtb3BhY2l0eT0iMC4zNSIgc3Ryb2tlPSIjOTRlYTM5Ii8+CiAgICA8cmVjdCB4PSIxMTYiIHk9IjU4IiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMCIgZmlsbC1vcGFjaXR5PSIwLjE2IiBzdHJva2U9IiM2ZmM0MTQiLz4KICAgIDxyZWN0IHg9IjAiIHk9IjExNiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByeD0iMTAiIGZpbGwtb3BhY2l0eT0iMC4xNiIgc3Ryb2tlPSIjNmZjNDE0Ii8+CiAgICA8cmVjdCB4PSI1OCIgeT0iMTE2IiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMCIgZmlsbC1vcGFjaXR5PSIwLjE2IiBzdHJva2U9IiM2ZmM0MTQiLz4KICAgIDxyZWN0IHg9IjExNiIgeT0iMTE2IiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMCIgZmlsbC1vcGFjaXR5PSIwLjM1IiBzdHJva2U9IiM5NGVhMzkiLz4KICA8L2c+CiAgPCEtLSAzRCBEYXJrIE1ldGFsbGljIFBhZGxvY2sgd2l0aCBMaW1lIFJpbSBMaWdodCAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNjIgNjYpIiBvcGFjaXR5PSIwLjkiPgogICAgPHBhdGggZD0iTTM2IDkwVjU2QzM2IDI1IDYwIDIgOTAgMkMxMjAgMiAxNDQgMjUgMTQ0IDU2VjkwIiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHJlY3QgeD0iMTQiIHk9Ijg4IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjEyOCIgcng9IjIyIiBmaWxsPSIjMTcxZjIxIiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGNpcmNsZSBjeD0iOTAiIGN5PSIxNDQiIHI9IjE4IiBmaWxsPSIjNmZjNDE0IiBmaWxsLW9wYWNpdHk9IjAuMjQiIHN0cm9rZT0iIzk0ZWEzOSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxyZWN0IHg9Ijg1IiB5PSIxNTYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyOCIgcng9IjUiIGZpbGw9IiM5NGVhMzkiLz4KICAgIDwhLS0gNCBQSU4gRG90cyAtLT4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2IDIzMikiPgogICAgICA8Y2lyY2xlIGN4PSIxMCIgY3k9IjAiIHI9IjYiIGZpbGw9IiM2ZmM0MTQiLz4KICAgICAgPGNpcmNsZSBjeD0iMzgiIGN5PSIwIiByPSI2IiBmaWxsPSIjNmZjNDE0Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjY2IiBjeT0iMCIgcj0iNiIgZmlsbD0iIzZmYzQxNCIvPgogICAgICA8Y2lyY2xlIGN4PSI5NCIgY3k9IjAiIHI9IjYiIGZpbGw9IiM2ZmM0MTQiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo="); }
+.proof-card__video--night { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzQ0IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZzUiIGN4PSI3MCUiIGN5PSI0MiUiIHI9IjU4JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2ZmM0MTQiIHN0b3Atb3BhY2l0eT0iMC4zMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwYjBmMTEiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzNDQiIGZpbGw9IiMwYjBmMTEiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM0NCIgZmlsbD0idXJsKCNnNSkiLz4KICA8IS0tIE5pZ2h0IFN0YXJzIC0tPgogIDxnIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMzUiPgogICAgPGNpcmNsZSBjeD0iODAiIGN5PSI1NCIgcj0iMiIvPgogICAgPGNpcmNsZSBjeD0iMTU1IiBjeT0iOTYiIHI9IjEuNSIvPgogICAgPGNpcmNsZSBjeD0iMjQwIiBjeT0iNDgiIHI9IjIuMiIvPgogICAgPGNpcmNsZSBjeD0iNTIwIiBjeT0iNjQiIHI9IjIiLz4KICAgIDxjaXJjbGUgY3g9IjQ5MCIgY3k9IjExOCIgcj0iMS41Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMTUiIGN5PSIyNDAiIHI9IjEuOCIvPgogIDwvZz4KICA8IS0tIDI0aCBDb250aW51b3VzIE9yYml0IENsb2NrICsgQ3Jlc2NlbnQgTW9vbiArIFNoaWVsZCAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MjUgMTY4KSI+CiAgICA8Y2lyY2xlIHI9IjExOCIgc3Ryb2tlPSIjNmZjNDE0IiBzdHJva2Utb3BhY2l0eT0iMC4yMiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSIxMCA4Ii8+CiAgICA8Y2lyY2xlIHI9Ijg2IiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPCEtLSBDcmVzY2VudCBNb29uIHRvcC1sZWZ0IG9mIG9yYml0IC0tPgogICAgPHBhdGggZD0iTS0yOCAtMzZDLTQ0IC0yMCAtNDQgMTAgLTI0IDI4Qy02IDQ0IDIyIDQ0IDM4IDI4QzE0IDMyIC0xMiAxOCAtMTggLTRDLTIyIC0xNiAtMjIgLTI3IC0yOCAtMzZaIiBmaWxsPSIjOTRlYTM5IiBmaWxsLW9wYWNpdHk9IjAuNDUiIHN0cm9rZT0iIzk0ZWEzOSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8IS0tIFNoaWVsZCBjZW50ZXIgLS0+CiAgICA8cGF0aCBkPSJNMjIgLTI4TC00IC0xN1YzQy00IDIwIDggMzQgMjIgNDBDMzYgMzQgNDggMjAgNDggM1YtMTdMMjIgLTI4WiIgZmlsbD0iIzEzMWExYyIgc3Ryb2tlPSIjNmZjNDE0IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPHBhdGggZD0iTTEyIDZMMTkgMTNMMzMgLTIiIHN0cm9rZT0iIzk0ZWEzOSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L2c+CiAgPCEtLSBCYWNrZ3JvdW5kIFNsZWVwIE1vZGUgV2F2ZSAtLT4KICA8cGF0aCBkPSJNMCAyODBDMTIwIDI0NSAyMTAgMzEwIDM0MCAyNzhDNDUwIDI1MCA1MjAgMjg4IDYwMCAyNjRWMzQ0SDBWMjgwWiIgZmlsbD0iIzZmYzQxNCIgZmlsbC1vcGFjaXR5PSIwLjA4Ii8+Cjwvc3ZnPgo="); }
+.proof-card__video--sos { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzQ0IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZzYiIGN4PSI2OCUiIGN5PSI1MiUiIHI9IjU4JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2ZmM0MTQiIHN0b3Atb3BhY2l0eT0iMC4zOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzI5NTIwOSIgc3RvcC1vcGFjaXR5PSIwLjE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBjMTAxMiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM0NCIgZmlsbD0iIzBjMTAxMiIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzQ0IiBmaWxsPSJ1cmwoI2c2KSIvPgogIDwhLS0gQ2FsbSBCcmVhdGhpbmcgQ29uY2VudHJpYyBBdXJhIFJpbmdzIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxNSAxNzIpIj4KICAgIDxjaXJjbGUgcj0iMTU4IiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS1vcGFjaXR5PSIwLjE0IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgPGNpcmNsZSByPSIxMjIiIHN0cm9rZT0iIzZmYzQxNCIgc3Ryb2tlLW9wYWNpdHk9IjAuMjQiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGNpcmNsZSByPSI4NiIgZmlsbD0iIzZmYzQxNCIgZmlsbC1vcGFjaXR5PSIwLjEiIHN0cm9rZT0iIzZmYzQxNCIgc3Ryb2tlLW9wYWNpdHk9IjAuNDUiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGNpcmNsZSByPSI0OCIgZmlsbD0iIzZmYzQxNCIgZmlsbC1vcGFjaXR5PSIwLjIiIHN0cm9rZT0iIzk0ZWEzOSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDwhLS0gQ2FsbSBQYXVzZSBJY29uIC0tPgogICAgPHJlY3QgeD0iLTE0IiB5PSItMTgiIHdpZHRoPSI5IiBoZWlnaHQ9IjM2IiByeD0iNC41IiBmaWxsPSIjZDRmYjlkIi8+CiAgICA8cmVjdCB4PSI1IiB5PSItMTgiIHdpZHRoPSI5IiBoZWlnaHQ9IjM2IiByeD0iNC41IiBmaWxsPSIjZDRmYjlkIi8+CiAgPC9nPgogIDwhLS0gR2VudGxlIE1pbmRmdWwgV2F2ZXMgLS0+CiAgPHBhdGggZD0iTTAgMjQ1QzExMCAyMTAgMTkwIDI3NSAzMTAgMjQwQzQzMCAyMDUgNTEwIDI2MiA2MDAgMjI1IiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS1vcGFjaXR5PSIwLjM1IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMCAyNzVDMTIwIDI0NSAyMDAgMzA1IDMyMCAyNzBDNDQwIDIzNSA1MTUgMjkwIDYwMCAyNTUiIHN0cm9rZT0iIzk0ZWEzOSIgc3Ryb2tlLW9wYWNpdHk9IjAuMiIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiLz4KPC9zdmc+Cg=="); }
 
 .proof-card__video::after {
   content: "";
@@ -742,7 +803,7 @@ button {
 .offer-lock-box {
   background:
     linear-gradient(90deg, rgba(19, 22, 23, 0.9) 0%, rgba(19, 22, 23, 0.72) 100%),
-    url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20420%20260%22%20fill%3D%22none%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22wmGlow%22%20cx%3D%2285%25%22%20cy%3D%2250%25%22%20r%3D%2255%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.22%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22420%22%20height%3D%22260%22%20fill%3D%22url(%23wmGlow)%22%2F%3E%20%3Cg%20transform%3D%22translate(340%20130)%22%20opacity%3D%220.28%22%3E%20%3Ccircle%20r%3D%22112%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%227%207%22%2F%3E%20%3Cpath%20d%3D%22M0%20-84L-66%20-56V-4C-66%2044%20-37%2082%200%2096C37%2082%2066%2044%2066%20-4V-56L0%20-84Z%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.1%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20d%3D%22M-20%204L-5%2019L26%20-14%22%20stroke%3D%22%2394ea39%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") right center / cover no-repeat,
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMjYwIiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0id21HbG93IiBjeD0iODUlIiBjeT0iNTAlIiByPSI1NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNmZjNDE0IiBzdG9wLW9wYWNpdHk9IjAuMjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNmZjNDE0IiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0MjAiIGhlaWdodD0iMjYwIiBmaWxsPSJ1cmwoI3dtR2xvdykiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNDAgMTMwKSIgb3BhY2l0eT0iMC4yOCI+CiAgICA8Y2lyY2xlIHI9IjExMiIgc3Ryb2tlPSIjNmZjNDE0IiBzdHJva2Utb3BhY2l0eT0iMC4zNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNyIvPgogICAgPHBhdGggZD0iTTAgLTg0TC02NiAtNTZWLTRDLTY2IDQ0IC0zNyA4MiAwIDk2QzM3IDgyIDY2IDQ0IDY2IC00Vi01NkwwIC04NFoiIGZpbGw9IiM2ZmM0MTQiIGZpbGwtb3BhY2l0eT0iMC4xIiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTS0yMCA0TC01IDE5TDI2IC0xNCIgc3Ryb2tlPSIjOTRlYTM5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg==") right center / cover no-repeat,
     var(--g-color-custom-4);
   border: 1px solid rgba(111, 196, 20, 0.24);
   border-radius: var(--g-radius-md);
@@ -796,108 +857,73 @@ button {
 
 .story-split {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 48px;
+  grid-template-columns: 460px 1fr;
+  gap: 54px;
   align-items: center;
-  margin-bottom: 76px;
+  margin-bottom: 80px;
 }
 
-.story-poster {
-  min-height: 520px;
+.story-photo-wrap {
+  width: 100%;
   border-radius: var(--g-radius-md);
-  background:
-    linear-gradient(180deg, rgba(11, 15, 16, 0.68) 0%, rgba(11, 15, 16, 0.45) 48%, rgba(11, 15, 16, 0.84) 100%),
-    url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20880%22%20fill%3D%22none%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22pGlow%22%20cx%3D%2250%25%22%20cy%3D%2256%25%22%20r%3D%2254%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.34%22%2F%3E%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23223e08%22%20stop-opacity%3D%220.14%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230b0f10%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3CradialGradient%20id%3D%22pRed%22%20cx%3D%2250%25%22%20cy%3D%2218%25%22%20r%3D%2248%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ef4444%22%20stop-opacity%3D%220.24%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ef4444%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3ClinearGradient%20id%3D%22pShield%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23b4f766%22%20stop-opacity%3D%220.9%22%2F%3E%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.45%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231c3506%22%20stop-opacity%3D%220.2%22%2F%3E%20%3C%2FlinearGradient%3E%20%3Cfilter%20id%3D%22pBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%228%22%2F%3E%3C%2Ffilter%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22640%22%20height%3D%22880%22%20fill%3D%22%230b0f10%22%2F%3E%20%3Crect%20width%3D%22640%22%20height%3D%22880%22%20fill%3D%22url(%23pRed)%22%2F%3E%20%3Crect%20width%3D%22640%22%20height%3D%22880%22%20fill%3D%22url(%23pGlow)%22%2F%3E%20%3C!--%20Upper%20chaotic%20blurred%20betting%20shapes%20fading%20away%20--%3E%20%3Cg%20opacity%3D%220.28%22%20filter%3D%22url(%23pBlur)%22%3E%20%3Crect%20x%3D%2285%22%20y%3D%2275%22%20width%3D%22110%22%20height%3D%22150%22%20rx%3D%2214%22%20transform%3D%22rotate(-16%2085%2075)%22%20fill%3D%22%23ef4444%22%20fill-opacity%3D%220.35%22%2F%3E%20%3Ccircle%20cx%3D%22515%22%20cy%3D%22145%22%20r%3D%2264%22%20fill%3D%22%23f59e0b%22%20fill-opacity%3D%220.26%22%2F%3E%20%3Crect%20x%3D%22330%22%20y%3D%2265%22%20width%3D%22130%22%20height%3D%2290%22%20rx%3D%2214%22%20transform%3D%22rotate(11%20330%2065)%22%20fill%3D%22%23ef4444%22%20fill-opacity%3D%220.24%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Crisp%20Shield%20Radar%20Rings%20--%3E%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22480%22%20r%3D%22245%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%2210%2010%22%2F%3E%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22480%22%20r%3D%22190%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.26%22%20stroke-width%3D%221.5%22%2F%3E%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22480%22%20r%3D%22135%22%20stroke%3D%22%2394ea39%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%221%22%2F%3E%20%3C!--%20Central%20Geometric%20Sculptural%20Shield%20--%3E%20%3Cg%20transform%3D%22translate(320%20475)%22%3E%20%3Cpath%20d%3D%22M0%20-205L-165%20-136V-10C-165%20106%20-94%20198%200%20232C94%20198%20165%20106%20165%20-10V-136L0%20-205Z%22%20fill%3D%22%2312191b%22%20fill-opacity%3D%220.72%22%20stroke%3D%22url(%23pShield)%22%20stroke-width%3D%223.5%22%2F%3E%20%3Cpath%20d%3D%22M0%20-162L-128%20-108V-8C-128%2082%20-73%20153%200%20180C73%20153%20128%2082%20128%20-8V-108L0%20-162Z%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.1%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.45%22%20stroke-width%3D%221.8%22%2F%3E%20%3Cpath%20d%3D%22M-46%206L-12%2040L58%20-36%22%20stroke%3D%22%2394ea39%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%220.65%22%2F%3E%20%3C%2Fg%3E%20%3C!--%20Bottom%20Perspective%20Tech%20Horizon%20--%3E%20%3Cg%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.14%22%20stroke-width%3D%221%22%3E%20%3Cline%20x1%3D%220%22%20y1%3D%22740%22%20x2%3D%22640%22%20y2%3D%22740%22%2F%3E%20%3Cline%20x1%3D%220%22%20y1%3D%22785%22%20x2%3D%22640%22%20y2%3D%22785%22%2F%3E%20%3Cline%20x1%3D%220%22%20y1%3D%22835%22%20x2%3D%22640%22%20y2%3D%22835%22%2F%3E%20%3Cline%20x1%3D%22120%22%20y1%3D%22700%22%20x2%3D%2220%22%20y2%3D%22880%22%2F%3E%20%3Cline%20x1%3D%22320%22%20y1%3D%22700%22%20x2%3D%22320%22%20y2%3D%22880%22%2F%3E%20%3Cline%20x1%3D%22520%22%20y1%3D%22700%22%20x2%3D%22620%22%20y2%3D%22880%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") center / cover no-repeat,
-    #0d1011;
-  border: 1px solid rgba(111, 196, 20, 0.38);
-  padding: 36px 30px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
   overflow: hidden;
+  box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1b2022;
 }
 
-.story-poster__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--g-color-accent);
-  background: rgba(111, 196, 20, 0.14);
-  border: 1px solid rgba(111, 196, 20, 0.35);
-  padding: 6px 12px;
-  border-radius: 999px;
-}
-
-.story-poster__center {
-  margin: 26px 0;
-}
-
-.story-poster__shield {
-  width: 76px;
-  height: 76px;
-  border-radius: 18px;
-  background: rgba(111, 196, 20, 0.14);
-  border: 1px solid rgba(111, 196, 20, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-
-.story-poster__title {
-  font-family: "Lora", Georgia, serif;
-  font-size: 1.75rem;
-  line-height: 1.24;
-  color: #ffffff;
-  margin-bottom: 12px;
-}
-
-.story-poster__sub {
-  font-size: 0.94rem;
-  color: #c5cbce;
-  line-height: 1.58;
-}
-
-.story-poster__stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.poster-stat {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 10px;
-  padding: 12px 14px;
-}
-
-.poster-stat strong {
+.story-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center 45%;
   display: block;
-  font-size: 1.15rem;
-  color: var(--g-color-accent);
 }
 
-.poster-stat span {
-  font-size: 0.78rem;
-  color: #cdd3d6;
+.story-text {
+  max-width: 560px;
+}
+
+.story-text__heading {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+  line-height: 1.2;
+  color: #eaeaea;
+  margin-bottom: 24px;
+  text-align: left;
 }
 
 .story-text p {
-  color: var(--g-color-base);
-  font-size: 1rem;
-  line-height: 1.7;
-  margin-bottom: 16px;
-  opacity: 0.92;
+  color: #d8dddf;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  margin-bottom: 18px;
+}
+
+.story-text p:last-child {
+  margin-bottom: 0;
 }
 
 .story-text p strong {
   color: #ffffff;
+}
+
+.story-quotes {
+  margin: 22px 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--g-color-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.story-quotes span {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #f3f6f7;
+  font-weight: 500;
 }
 
 /* 4 Módulos #353535 (560x174, Grid 2x2) */
@@ -911,7 +937,7 @@ button {
 .module-card {
   background:
     linear-gradient(100deg, rgba(42, 44, 45, 0.92) 0%, rgba(42, 44, 45, 0.72) 100%),
-    url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20420%20260%22%20fill%3D%22none%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22wmGlow%22%20cx%3D%2285%25%22%20cy%3D%2250%25%22%20r%3D%2255%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.22%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22420%22%20height%3D%22260%22%20fill%3D%22url(%23wmGlow)%22%2F%3E%20%3Cg%20transform%3D%22translate(340%20130)%22%20opacity%3D%220.28%22%3E%20%3Ccircle%20r%3D%22112%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%227%207%22%2F%3E%20%3Cpath%20d%3D%22M0%20-84L-66%20-56V-4C-66%2044%20-37%2082%200%2096C37%2082%2066%2044%2066%20-4V-56L0%20-84Z%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.1%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20d%3D%22M-20%204L-5%2019L26%20-14%22%20stroke%3D%22%2394ea39%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") right center / cover no-repeat,
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMjYwIiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0id21HbG93IiBjeD0iODUlIiBjeT0iNTAlIiByPSI1NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNmZjNDE0IiBzdG9wLW9wYWNpdHk9IjAuMjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNmZjNDE0IiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0MjAiIGhlaWdodD0iMjYwIiBmaWxsPSJ1cmwoI3dtR2xvdykiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNDAgMTMwKSIgb3BhY2l0eT0iMC4yOCI+CiAgICA8Y2lyY2xlIHI9IjExMiIgc3Ryb2tlPSIjNmZjNDE0IiBzdHJva2Utb3BhY2l0eT0iMC4zNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNyIvPgogICAgPHBhdGggZD0iTTAgLTg0TC02NiAtNTZWLTRDLTY2IDQ0IC0zNyA4MiAwIDk2QzM3IDgyIDY2IDQ0IDY2IC00Vi01NkwwIC04NFoiIGZpbGw9IiM2ZmM0MTQiIGZpbGwtb3BhY2l0eT0iMC4xIiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTS0yMCA0TC01IDE5TDI2IC0xNCIgc3Ryb2tlPSIjOTRlYTM5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg==") right center / cover no-repeat,
     var(--g-color-secondary);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--g-radius-lg);
@@ -1086,7 +1112,7 @@ button {
 .compare-card--dark {
   background:
     linear-gradient(155deg, rgba(19, 22, 23, 0.88) 0%, rgba(19, 22, 23, 0.72) 100%),
-    url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20420%20260%22%20fill%3D%22none%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22wmGlow%22%20cx%3D%2285%25%22%20cy%3D%2250%25%22%20r%3D%2255%25%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220.22%22%2F%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236fc414%22%20stop-opacity%3D%220%22%2F%3E%20%3C%2FradialGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22420%22%20height%3D%22260%22%20fill%3D%22url(%23wmGlow)%22%2F%3E%20%3Cg%20transform%3D%22translate(340%20130)%22%20opacity%3D%220.28%22%3E%20%3Ccircle%20r%3D%22112%22%20stroke%3D%22%236fc414%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%227%207%22%2F%3E%20%3Cpath%20d%3D%22M0%20-84L-66%20-56V-4C-66%2044%20-37%2082%200%2096C37%2082%2066%2044%2066%20-4V-56L0%20-84Z%22%20fill%3D%22%236fc414%22%20fill-opacity%3D%220.1%22%20stroke%3D%22%236fc414%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20d%3D%22M-20%204L-5%2019L26%20-14%22%20stroke%3D%22%2394ea39%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E") right bottom / cover no-repeat,
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMjYwIiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0id21HbG93IiBjeD0iODUlIiBjeT0iNTAlIiByPSI1NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNmZjNDE0IiBzdG9wLW9wYWNpdHk9IjAuMjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNmZjNDE0IiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI0MjAiIGhlaWdodD0iMjYwIiBmaWxsPSJ1cmwoI3dtR2xvdykiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNDAgMTMwKSIgb3BhY2l0eT0iMC4yOCI+CiAgICA8Y2lyY2xlIHI9IjExMiIgc3Ryb2tlPSIjNmZjNDE0IiBzdHJva2Utb3BhY2l0eT0iMC4zNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNyIvPgogICAgPHBhdGggZD0iTTAgLTg0TC02NiAtNTZWLTRDLTY2IDQ0IC0zNyA4MiAwIDk2QzM3IDgyIDY2IDQ0IDY2IC00Vi01NkwwIC04NFoiIGZpbGw9IiM2ZmM0MTQiIGZpbGwtb3BhY2l0eT0iMC4xIiBzdHJva2U9IiM2ZmM0MTQiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHBhdGggZD0iTS0yMCA0TC01IDE5TDI2IC0xNCIgc3Ryb2tlPSIjOTRlYTM5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg==") right bottom / cover no-repeat,
     var(--g-color-custom-4);
   border: 1px solid rgba(111, 196, 20, 0.32);
   color: var(--g-color-base);
@@ -1308,8 +1334,16 @@ button {
    RESPONSIVIDADE MOBILE (<= 800px fiel ao css_mobile)
    ========================================================================== */
 @media (max-width: 1024px) {
-  .offer-layout {
+  .offer-layout,
+  .story-split {
     grid-template-columns: 1fr;
+  }
+  .story-photo-wrap {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .story-text {
+    max-width: 100%;
   }
   .proof-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1342,17 +1376,35 @@ button {
   }
   .hero-vsl {
     aspect-ratio: auto;
-    min-height: 235px;
+    min-height: 248px;
     padding: 22px 18px;
   }
+  .hero-vsl__top {
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+    max-width: 100%;
+  }
   .hero-vsl__play {
-    width: 62px;
-    height: 62px;
+    width: 64px;
+    height: 64px;
     margin-bottom: 14px;
   }
   .hero-vsl__h1 {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
+    line-height: 1.28;
+    max-width: 100%;
+    width: 100%;
+    padding: 0 4px;
     margin-bottom: 16px;
+    overflow-wrap: break-word;
+  }
+  .hero-vsl__caption {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    max-width: 100%;
+    padding: 0 4px;
   }
   .proof-grid,
   .pillars-grid,
