@@ -32,6 +32,15 @@
     link.setAttribute('href', finalCheckoutUrl);
     link.setAttribute('target', '_blank');
     link.setAttribute('rel', 'noopener');
+    link.addEventListener('click', function () {
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'InitiateCheckout', {
+          content_name: 'Cartada Final',
+          value: 69.90,
+          currency: 'BRL'
+        });
+      }
+    });
   });
 
   // 2. Scroll Reveal suave
@@ -81,6 +90,9 @@
       if (heroVsl.dataset.playing === '1') return;
       heroVsl.dataset.playing = '1';
       heroVsl.style.padding = '0';
+      if (typeof window.fbq === 'function') {
+        window.fbq('trackCustom', 'PlayVSL', { content_name: 'Cartada Final VSL' });
+      }
       if (VSL_EMBED_URL && VSL_EMBED_URL.startsWith('http')) {
         heroVsl.innerHTML =
           '<iframe src="' +
