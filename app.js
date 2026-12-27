@@ -1990,6 +1990,30 @@ async function init() {
   }
 
   setInterval(updateLiveCounter, 1000);
+
+  // Sinalizacao leve de presenca online para o painel ADM (/admin)
+  function sendPresenceHeartbeat() {
+    if (document.visibilityState === 'hidden') return;
+    const ua = navigator.userAgent || '';
+    const plat = nativeBridge
+      ? 'android'
+      : /android/i.test(ua)
+        ? 'android'
+        : /iphone|ipad/i.test(ua)
+          ? 'ios'
+          : /windows/i.test(ua)
+            ? 'windows'
+            : 'web';
+    const payload = {
+      platform: plat,
+      armed: Boolean(currentState && currentState.protectionActive),
+      licenseCode: (currentState && currentState.licenseCode) || localStorage.getItem('escudo_license_code') || ''
+    };
+    api('/api/heartbeat', { method: 'POST', body: JSON.stringify(payload) }).catch(() => {});
+  }
+  sendPresenceHeartbeat();
+  setInterval(sendPresenceHeartbeat, 60000);
+
   if ('serviceWorker' in navigator && !nativeBridge) {
     const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     if (isLocal) {
