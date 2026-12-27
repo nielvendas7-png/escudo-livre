@@ -29,8 +29,180 @@ const DEFAULT_REMOTE_LICENSE_SERVER = String(process.env.REMOTE_LICENSE_SERVER |
 const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
 const HEARTBEAT_OFFLINE_THRESHOLD_MS = 15 * 60 * 1000;
 const HEARTBEAT_CHECK_INTERVAL_MS = 2 * 60 * 1000;
+const ONLINE_PRESENCE_WINDOW_MS = 15 * 60 * 1000;
 const CLOCK_ROLLBACK_TOLERANCE_MS = 10 * 60 * 1000;
 const LICENSE_HMAC_SECRET = process.env.LICENSE_HMAC_SECRET || 'escudo-livre-dm-2026-hmac-v1';
+
+// Rastreador em tempo real de dispositivos/usuarios usando o app (ultimos 15 min)
+const livePresence = new Map();
+
+function normalizePresencePlatform(rawPlatform, userAgent) {
+  const p = String(rawPlatform || '').trim().toLowerCase();
+  const ua = String(userAgent || '').toLowerCase();
+  if (p.includes('android') || ua.includes('android')) return 'android';
+  if (p.includes('ios') || p.includes('iphone') || p.includes('ipad') || ua.includes('iphone') || ua.includes('ipad')) return 'ios';
+  if (p.includes('win') || p === 'pc' || p.includes('desktop') || p.includes('sentinel') || ua.includes('windows')) return 'windows';
+  if (p.includes('mac') || ua.includes('macintosh')) return 'windows';
+  return 'web';
+}
+
+function recordClientPresence(db, info) {
+  try {
+    const now = Date.now();
+    const deviceId = String(info.deviceId || '').trim().slice(0, 80);
+    const profileId = String(info.profileId || '').trim().slice(0, 80);
+    const licenseCode = normalizeLicenseCode(info.licenseCode || '');
+    const platform = normalizePresencePlatform(info.platform, info.userAgent);
+    const key = deviceId || (licenseCode ? `lic:${licenseCode}:${platform}` : '') || (profileId ? `prof:${profileId}:${platform}` : '');
+    if (!key) return;
+
+    const lic = licenseCode && db && db.licenses ? db.licenses[licenseCode] : null;
+    if (lic && lic.status === 'active') {
+      lic.lastCheckAt = new Date(now).toISOString();
+    }
+
+    const prev = livePresence.get(key) || {};
+    livePresence.set(key, {
+      id: key,
+      deviceId: deviceId || prev.deviceId || '',
+      profileId: profileId || prev.profileId || '',
+      licenseCode: licenseCode || prev.licenseCode || '',
+      buyerName: (lic && lic.buyerName) || info.buyerName || prev.buyerName || '',
+      email: (lic && lic.email) || prev.email || '',
+      platform,
+      source: String(info.source || prev.source || 'app').slice(0, 32),
+      version: String(info.version || prev.version || '').slice(0, 24),
+      vpnRunning: info.vpnRunning !== undefined ? Boolean(info.vpnRunning) : Boolean(prev.vpnRunning),
+      visualSentinelActive: info.visualSentinelActive !== undefined ? Boolean(info.visualSentinelActive) : Boolean(prev.visualSentinelActive),
+      lastSeenAt: now
+    });
+
+    // Limpeza leve de sessoes muito antigas (> 60 min)
+    if (livePresence.size > 500) {
+      const cutoff = now - 60 * 60 * 1000;
+      for (const [k, v] of livePresence.entries()) {
+        if (!v || v.lastSeenAt < cutoff) livePresence.delete(k);
+      }
+    }
+  } catch (_err) {
+    // Telemetria de presenca nunca deve quebrar o fluxo principal
+  }
+}
+
+function buildOnlineSnapshot(db, nowMs) {
+  const now = nowMs || Date.now();
+  const cutoff = now - ONLINE_PRESENCE_WINDOW_MS;
+  const merged = new Map();
+
+  // 1. Sessoes em memoria (tempo real: heartbeat, trial/check, state, validate)
+  const seenProfilePlatform = new Set();
+  for (const [k, item] of livePresence.entries()) {
+    if (item && item.lastSeenAt >= cutoff) {
+      merged.set(k, Object.assign({}, item));
+      if (item.profileId) seenProfilePlatform.add(`${item.profileId}:${item.platform}`);
+    }
+  }
+
+  // 2. Heartbeats persistidos nos perfis (sobrevive a reinicios do servidor, sem duplicar sessoes em memoria)
+  const profiles = (db && db.profiles) || {};
+  for (const prof of Object.values(profiles)) {
+    if (!prof || !prof.deviceHeartbeats) continue;
+    for (const [platKey, hb] of Object.entries(prof.deviceHeartbeats)) {
+      const ts = Number(hb && hb.lastSeenAt) || 0;
+      if (ts < cutoff) continue;
+      const platform = normalizePresencePlatform(platKey, '');
+      if (seenProfilePlatform.has(`${prof.profileId}:${platform}`)) continue;
+      const key = `prof:${prof.profileId}:${platform}`;
+      const existing = merged.get(key);
+      if (!existing || ts > existing.lastSeenAt) {
+        const licCode = normalizeLicenseCode(prof.licenseCode || '');
+        const lic = licCode && db.licenses ? db.licenses[licCode] : null;
+        merged.set(key, {
+          id: key,
+          deviceId: '',
+          profileId: prof.profileId,
+          licenseCode: licCode,
+          buyerName: (lic && lic.buyerName) || prof.userName || '',
+          email: (lic && lic.email) || '',
+          platform,
+          source: 'heartbeat',
+          version: (hb && hb.version) || '',
+          vpnRunning: Boolean(hb && hb.vpnRunning),
+          visualSentinelActive: Boolean(hb && hb.visualSentinelActive),
+          lastSeenAt: ts
+        });
+      }
+    }
+  }
+
+  // 3. Licencas com lastCheckAt recente (caso nao exista entrada ainda)
+  const onlineLicenseCodes = new Set();
+  const onlineLicenseDeviceCounts = {};
+  for (const item of merged.values()) {
+    if (item.licenseCode) {
+      onlineLicenseCodes.add(item.licenseCode);
+      onlineLicenseDeviceCounts[item.licenseCode] = (onlineLicenseDeviceCounts[item.licenseCode] || 0) + 1;
+    }
+  }
+  const licenses = (db && db.licenses) || {};
+  for (const lic of Object.values(licenses)) {
+    if (!lic || !lic.lastCheckAt) continue;
+    const ts = Date.parse(lic.lastCheckAt);
+    if (!Number.isFinite(ts) || ts < cutoff) continue;
+    onlineLicenseCodes.add(lic.code);
+    if (!onlineLicenseDeviceCounts[lic.code]) {
+      const lastDev = Array.isArray(lic.devices) && lic.devices.length ? lic.devices[lic.devices.length - 1] : null;
+      const platform = normalizePresencePlatform(lastDev && lastDev.platform, '');
+      const key = (lastDev && lastDev.deviceId) || `lic:${lic.code}:${platform}`;
+      if (!merged.has(key)) {
+        merged.set(key, {
+          id: key,
+          deviceId: (lastDev && lastDev.deviceId) || '',
+          profileId: '',
+          licenseCode: lic.code,
+          buyerName: lic.buyerName || '',
+          email: lic.email || '',
+          platform,
+          source: 'license-check',
+          version: '',
+          vpnRunning: false,
+          visualSentinelActive: false,
+          lastSeenAt: ts
+        });
+        onlineLicenseDeviceCounts[lic.code] = 1;
+      }
+    }
+  }
+
+  const onlineByPlatform = { android: 0, windows: 0, ios: 0, web: 0 };
+  const onlineUsers = Array.from(merged.values())
+    .sort((a, b) => b.lastSeenAt - a.lastSeenAt)
+    .map((u) => {
+      const plat = onlineByPlatform[u.platform] !== undefined ? u.platform : 'web';
+      onlineByPlatform[plat] += 1;
+      return {
+        id: u.id,
+        label: u.buyerName || (u.licenseCode ? u.licenseCode : `Visitante #${String(u.deviceId || u.profileId || u.id).slice(-6).toUpperCase()}`),
+        email: u.email || '',
+        licenseCode: u.licenseCode || '',
+        platform: plat,
+        source: u.source || 'app',
+        version: u.version || '',
+        vpnRunning: Boolean(u.vpnRunning),
+        visualSentinelActive: Boolean(u.visualSentinelActive),
+        lastSeenAt: new Date(u.lastSeenAt).toISOString(),
+        agoSeconds: Math.max(0, Math.round((now - u.lastSeenAt) / 1000))
+      };
+    });
+
+  return {
+    onlineNow: onlineUsers.length,
+    onlineByPlatform,
+    onlineUsers: onlineUsers.slice(0, 100),
+    onlineLicenseCodes,
+    onlineLicenseDeviceCounts
+  };
+}
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -1533,6 +1705,15 @@ function createServer(options = {}) {
         statePayload.developer = DEVELOPER_NAME;
         statePayload.whatsappReactivationUrl = trial.whatsappUrl;
         statePayload.trial = trial;
+        recordClientPresence(db, {
+          deviceId: effectiveDeviceId,
+          profileId: profile.profileId,
+          licenseCode: (trial && trial.licenseCode) || profile.licenseCode,
+          buyerName: profile.userName || '',
+          platform: isLocalHost ? 'windows' : '',
+          userAgent: req.headers['user-agent'],
+          source: 'app-web'
+        });
         return sendJson(res, 200, statePayload);
       }
 
@@ -2367,6 +2548,18 @@ function createServer(options = {}) {
           lastOfflineAlertAt: prev ? (prev.lastOfflineAlertAt || 0) : 0
         };
         saveDb(dataPath, db);
+        recordClientPresence(db, {
+          deviceId: body.deviceId || '',
+          profileId: profile.profileId,
+          licenseCode: body.licenseCode || profile.licenseCode,
+          buyerName: profile.userName || '',
+          platform,
+          userAgent: req.headers['user-agent'],
+          version: body.version || '',
+          vpnRunning: Boolean(body.vpnRunning),
+          visualSentinelActive: Boolean(body.visualSentinelActive),
+          source: 'heartbeat'
+        });
         return sendJson(res, 200, {
           ok: true,
           serverTime: Date.now(),
@@ -2710,6 +2903,15 @@ function createServer(options = {}) {
           checkLocalTamper: Boolean(body.checkLocalTamper)
         });
         if (trial.dbChanged) saveDb(dataPath, db);
+        recordClientPresence(db, {
+          deviceId: devId,
+          profileId: profile.profileId,
+          licenseCode: (trial && trial.licenseCode) || body.licenseCode || profile.licenseCode,
+          buyerName: profile.userName || '',
+          platform: plat,
+          userAgent: req.headers['user-agent'],
+          source: 'trial-check'
+        });
         return sendJson(res, 200, trial);
       }
 
@@ -2720,6 +2922,17 @@ function createServer(options = {}) {
           return sendJson(res, 404, { valid: false, error: 'Chave de ativação não encontrada.' });
         }
         const valid = license.status === 'active';
+        if (valid) {
+          recordClientPresence(db, {
+            deviceId: parsedUrl.searchParams.get('deviceId') || '',
+            profileId: profile.profileId,
+            licenseCode: license.code,
+            buyerName: license.buyerName || '',
+            platform: parsedUrl.searchParams.get('platform') || '',
+            userAgent: req.headers['user-agent'],
+            source: 'license-validate'
+          });
+        }
         const usedDevices = (license.devices || []).length;
         const maxDevices = license.maxDevices || 2;
         const baseUrl = getPublicBaseUrl(req);
@@ -2863,7 +3076,13 @@ function createServer(options = {}) {
         }
 
         if (pathname === '/api/admin/summary' && req.method === 'GET') {
-          const licenses = Object.values(db.licenses || {}).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+          const onlineSnap = buildOnlineSnapshot(db, Date.now());
+          const licenses = Object.values(db.licenses || {})
+            .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+            .map((l) => Object.assign({}, l, {
+              isOnline: onlineSnap.onlineLicenseCodes.has(l.code),
+              onlineDevicesCount: onlineSnap.onlineLicenseDeviceCounts[l.code] || 0
+            }));
           const activeLicenses = licenses.filter((l) => l.status === 'active');
           const revokedLicenses = licenses.filter((l) => l.status !== 'active');
           const totalRevenueBRL = Number(activeLicenses.reduce((acc, l) => acc + (Number(l.amountBRL) || 0), 0).toFixed(2));
@@ -2872,13 +3091,17 @@ function createServer(options = {}) {
 
           return sendJson(res, 200, {
             ok: true,
+            serverTime: new Date().toISOString(),
             stats: {
+              onlineNow: onlineSnap.onlineNow,
+              onlineByPlatform: onlineSnap.onlineByPlatform,
               totalLicenses: licenses.length,
               activeLicenses: activeLicenses.length,
               revokedLicenses: revokedLicenses.length,
               totalRevenueBRL,
               totalDevicesActivated
             },
+            onlineUsers: onlineSnap.onlineUsers,
             licenses,
             orders
           });
